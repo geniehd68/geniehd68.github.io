@@ -213,6 +213,301 @@
       margin: 0 auto;
     }
 
+    /* Toss Shopping Carousel Banner */
+    .toss-wrapper {
+      margin-top: -10px;
+    }
+
+    .toss-carousel {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #e8f2ff;
+      touch-action: pan-y;
+      box-shadow: 0 2px 8px rgba(27, 100, 218, 0.14);
+    }
+
+    .toss-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+      will-change: transform;
+    }
+
+    .toss-slide {
+      flex: 0 0 100%;
+      min-width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      min-height: 156px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    /* Promo slides (4 fixed Toss Shopping exhibitions) */
+    .toss-promo {
+      color: #ffffff;
+    }
+
+    .toss-promo.p1 {
+      background: linear-gradient(135deg, #0b1f52 0%, #1b4dc4 55%, #3182f6 100%);
+    }
+
+    .toss-promo.p2 {
+      background: linear-gradient(135deg, #1b64da 0%, #2f7ef3 60%, #5aa0ff 100%);
+    }
+
+    .toss-promo.p3 {
+      background: linear-gradient(135deg, #123a9e 0%, #2563eb 50%, #38bdf8 100%);
+    }
+
+    .toss-promo.p4 {
+      background: linear-gradient(135deg, #1b3fa0 0%, #3182f6 55%, #7dd3fc 100%);
+    }
+
+    .toss-promo-icon {
+      flex: 0 0 auto;
+      font-size: 34px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+    }
+
+    .toss-promo-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toss-promo-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+
+    .toss-promo-name {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+
+    .toss-promo-desc {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      opacity: 0.96;
+    }
+
+    .toss-hl {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 7px;
+      background: #ffdd57;
+      color: #12306b;
+      font-weight: 800;
+    }
+
+    .toss-promo-cta {
+      flex: 0 0 auto;
+      align-self: center;
+      padding: 8px 12px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Product slides (random Toss Shopping items) */
+    .toss-prod {
+      background: #ffffff;
+    }
+
+    .toss-thumb {
+      flex: 0 0 84px;
+      width: 84px;
+      height: 84px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .toss-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .toss-prod-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toss-prod-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #1b64da;
+    }
+
+    .toss-prod-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .toss-prod-money {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .toss-pct {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #e8f2ff;
+      color: #1b64da;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .toss-won {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+
+    .toss-prod-link {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #3182f6;
+    }
+
+    /* Dots + arrows bar */
+    .toss-bar {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 2px 2px 2px;
+    }
+
+    .toss-dots {
+      flex: 1 1 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .toss-dot {
+      width: 5px;
+      height: 5px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .toss-dot.active {
+      width: 15px;
+      border-radius: 3px;
+      background: #3182f6;
+    }
+
+    .toss-nav {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .toss-nav:hover {
+      border-color: #3182f6;
+      color: #3182f6;
+    }
+
+    @media (max-width: 430px) {
+      .toss-slide {
+        padding: 16px 14px;
+        gap: 12px;
+        min-height: 148px;
+      }
+
+      .toss-promo-icon {
+        font-size: 28px;
+      }
+
+      .toss-promo-name {
+        font-size: 18px;
+      }
+
+      .toss-promo-desc {
+        font-size: 11.5px;
+      }
+
+      .toss-promo-cta {
+        padding: 6px 10px;
+        font-size: 11px;
+      }
+
+      .toss-thumb {
+        flex: 0 0 72px;
+        width: 72px;
+        height: 72px;
+      }
+
+      .toss-prod-title {
+        font-size: 13px;
+      }
+
+      .toss-won {
+        font-size: 15px;
+      }
+    }
+
     /* Search & Filter Section */
     .control-panel {
       position: sticky;
@@ -585,7 +880,7 @@
 
     <div class="price-note">
       📅 지난 핫딜 카드는 <b>카톡방에 올린 날의 가격·할인율</b>입니다. 지금 가격·재고는 각 카드의 링크에서 확인해 주세요.<br>
-      🛒 <b>토스쇼핑 카드는 앱에서만 가격이 보여</b> 카드에 가격 대신 평점·카테고리 순위·구성 수량을 적었습니다. 링크를 열면 토스 앱에서 바로 가격과 품절 여부를 볼 수 있어요.
+      🛒 <b>토스쇼핑 카드는 앱에서만 가격이 보이는 상품이 많아</b> 평점·카테고리 순위·구성 수량 위주로 적었고, 토스 앱에서 가격을 확인한 상품(토스 165·177·178)은 카드에 그 가격을 그대로 적었습니다. 링크를 열면 토스 앱에서 현재 가격과 품절 여부를 볼 수 있어요.
     </div>
 
     <!-- Coupang Partners Carousel Banner (Responsive Container) -->
@@ -598,6 +893,19 @@
              new PartnersCoupang.G({"id":1065733,"template":"carousel","trackingCode":"AF0924194","width":"680","height":"140","tsource":""});
           </script>
         </div>
+      </div>
+    </div>
+
+    <!-- Toss Shopping Carousel Banner (4 exhibitions + random Toss items) -->
+    <div class="ad-wrapper toss-wrapper">
+      <div class="ad-label">토스쇼핑 추천 기획전 · 오늘의 특가</div>
+      <div class="toss-carousel" id="tossCarousel">
+        <div class="toss-track" id="tossTrack"></div>
+      </div>
+      <div class="toss-bar">
+        <button class="toss-nav" id="tossPrev" type="button" aria-label="이전 배너">‹</button>
+        <div class="toss-dots" id="tossDots"></div>
+        <button class="toss-nav" id="tossNext" type="button" aria-label="다음 배너">›</button>
       </div>
     </div>
 
@@ -701,10 +1009,10 @@
         shopName: "토스쇼핑",
         title: "맛꾼 구운란, 대란, 30구, 1개",
         tag: "12/12 게시 · 구운계란·훈제란 1위",
-        specs: "구운계란·훈제란 1위 · 평점 4.7 · 리뷰 20,839건 · 대란 30구 · 베스트 판매자",
-        discount: "1위",
-        price: "토스 앱 특가",
-        unitPrice: "가격·품절 여부는 링크에서 확인",
+        specs: "구운계란·훈제란 1위 · 평점 4.7 · 리뷰 20,839건 · 대란 30구 · 정가 19,200원",
+        discount: "70%↓",
+        price: "5,900원",
+        unitPrice: "쿠폰할인가 · 1구당 약 197원",
         delivery: "내일 도착 예정 · 맛꾼",
         link: "https://toss.shopping/_m/Ta5zIHLA",
         image: "images/p165-matkkun-guwunran.jpg",
@@ -881,10 +1189,10 @@
         shopName: "토스쇼핑",
         title: "자동 변기세정제 맥스, 320g, 4개",
         tag: "12/12 게시 · 변기세정제 1위",
-        specs: "변기세정제 1위 · 평점 4.6 · 리뷰 11,617건 · 320g×4개 · 총 1.28kg · 베스트 판매자",
-        discount: "1위",
-        price: "토스 앱 특가",
-        unitPrice: "가격·품절 여부는 링크에서 확인",
+        specs: "변기세정제 1위 · 평점 4.6 · 리뷰 11,617건 · 320g×4개 · 총 1.28kg · 정가 14,900원",
+        discount: "96%↓",
+        price: "490원",
+        unitPrice: "선착순 특가 · 개당 약 123원",
         delivery: "내일 도착 예정 · 더스마티 (THE SMARTY)",
         link: "https://toss.shopping/_m/JKHIZ71",
         image: "images/p177-toilet-cleaner.png",
@@ -896,10 +1204,10 @@
         shopName: "토스쇼핑",
         title: "에브리워터 무라벨, 500ml, 40개",
         tag: "12/12 게시 · 국산생수 1위",
-        specs: "국산생수 1위 · 평점 4.8 · 리뷰 77,664건 · 500ml×40개 · 총 20L",
-        discount: "1위",
-        price: "토스 앱 특가",
-        unitPrice: "가격·품절 여부는 링크에서 확인",
+        specs: "국산생수 1위 · 평점 4.8 · 리뷰 77,664건 · 500ml×40개 · 총 20L · 정가 19,800원",
+        discount: "90%↓",
+        price: "1,870원",
+        unitPrice: "쿠폰할인가 · 1병당 약 47원",
         delivery: "12월 16일 도착 예정 · 쇼우몰",
         link: "https://toss.shopping/_m/z7LCZY63",
         image: "images/p178-everywater.jpg",
@@ -3436,6 +3744,185 @@
 
       renderProducts();
     });
+  </script>
+
+  <!-- Toss Shopping Carousel Banner Script (isolated so a failure here never blocks the product list) -->
+  <script>
+    // ===== Toss Shopping Carousel Banner =====
+    // 4 fixed exhibition slides + every Toss item on this page, shuffled once per load.
+    const TOSS_PROMOS = [
+      {
+        cls: "p1",
+        icon: "🌅",
+        name: "새벽특송",
+        desc: "아침 7시 전 문 앞 도착 · 신선식품 특가",
+        cta: "특송 보기 →",
+        link: "https://toss.shopping/_m/r3Hz9Rck"
+      },
+      {
+        cls: "p2",
+        icon: "🛡️",
+        name: "최저가보상",
+        desc: "최저가가 아니면 <b class=\"toss-hl\">10배</b>로 보상",
+        cta: "확인하기 →",
+        link: "https://toss.shopping/_m/7sJvoyEr"
+      },
+      {
+        cls: "p3",
+        icon: "⚡",
+        name: "선착순특가",
+        desc: "<b class=\"toss-hl\">최대 98% 할인</b> · 0원뽑기 & 5천원 쿠폰",
+        cta: "특가 보기 →",
+        link: "https://toss.shopping/_m/LdVaPst1"
+      },
+      {
+        cls: "p4",
+        icon: "💄",
+        name: "뷰티",
+        desc: "인기 스킨케어·화장품 특가전",
+        cta: "특가전 보기 →",
+        link: "https://toss.shopping/_m/Vwkv92qb"
+      }
+    ];
+
+    function initTossCarousel() {
+      const wrap = document.getElementById("tossCarousel");
+      const track = document.getElementById("tossTrack");
+      const dotsWrap = document.getElementById("tossDots");
+      const prevBtn = document.getElementById("tossPrev");
+      const nextBtn = document.getElementById("tossNext");
+      if (!wrap || !track || !dotsWrap) return;
+
+      // Shuffle this page's individual Toss items (exhibitions excluded)
+      const tossItems = products.filter(p => p.shop === "toss");
+      for (let i = tossItems.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = tossItems[i];
+        tossItems[i] = tossItems[j];
+        tossItems[j] = tmp;
+      }
+
+      const promoHTML = TOSS_PROMOS.map(p => `
+        <a class="toss-slide toss-promo ${p.cls}" href="${p.link}" target="_blank" rel="noopener noreferrer" aria-label="토스쇼핑 ${p.name} 기획전 열기">
+          <span class="toss-promo-icon">${p.icon}</span>
+          <span class="toss-promo-text">
+            <span class="toss-promo-kicker">토스쇼핑 기획전</span>
+            <span class="toss-promo-name">${p.name}</span>
+            <span class="toss-promo-desc">${p.desc}</span>
+          </span>
+          <span class="toss-promo-cta">${p.cta}</span>
+        </a>
+      `).join("");
+
+      const itemHTML = tossItems.map(item => {
+        const thumb = item.image
+          ? `<img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.onerror=null; this.parentElement.textContent='${item.emoji || "🛍️"}';">`
+          : `${item.emoji || "🛍️"}`;
+        return `
+        <a class="toss-slide toss-prod" href="${item.link}" target="_blank" rel="noopener noreferrer" aria-label="${item.id} ${item.title} 토스쇼핑에서 보기">
+          <span class="toss-thumb">${thumb}</span>
+          <span class="toss-prod-body">
+            <span class="toss-prod-tag">${item.id}</span>
+            <span class="toss-prod-title">${item.title}</span>
+            <span class="toss-prod-money"><span class="toss-pct">${item.discount}</span><span class="toss-won">${item.price}</span></span>
+            <span class="toss-prod-link">보러가기 →</span>
+          </span>
+        </a>`;
+      }).join("");
+
+      track.innerHTML = promoHTML + itemHTML;
+
+      const total = track.children.length;
+      dotsWrap.innerHTML = Array.from({ length: total }, (_, i) =>
+        `<button class="toss-dot${i === 0 ? " active" : ""}" type="button" data-index="${i}" aria-label="${i + 1}번째 배너 보기"></button>`
+      ).join("");
+      const dots = Array.from(dotsWrap.querySelectorAll(".toss-dot"));
+
+      let index = 0;
+      let timer = null;
+      let suppressClick = false;
+      const AUTO_MS = 5000;
+
+      function goTo(i) {
+        index = (i % total + total) % total;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((d, di) => d.classList.toggle("active", di === index));
+      }
+
+      function stop() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      function start() {
+        stop();
+        timer = setInterval(() => {
+          if (!document.hidden) goTo(index + 1);
+        }, AUTO_MS);
+      }
+
+      function step(dir) {
+        goTo(index + dir);
+        start();
+      }
+
+      prevBtn.addEventListener("click", () => step(-1));
+      nextBtn.addEventListener("click", () => step(1));
+
+      dotsWrap.addEventListener("click", (e) => {
+        const dot = e.target.closest(".toss-dot");
+        if (!dot) return;
+        goTo(Number(dot.dataset.index));
+        start();
+      });
+
+      wrap.addEventListener("mouseenter", stop);
+      wrap.addEventListener("mouseleave", start);
+      wrap.addEventListener("focusin", stop);
+      wrap.addEventListener("focusout", start);
+
+      // Swipe on mobile (horizontal only; a swipe does not open the link)
+      let startX = null;
+      let startY = null;
+
+      wrap.addEventListener("touchstart", (e) => {
+        const t = e.touches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        stop();
+      }, { passive: true });
+
+      wrap.addEventListener("touchend", (e) => {
+        if (startX === null) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        startX = null;
+        startY = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 400);
+          goTo(index + (dx < 0 ? 1 : -1));
+          start();
+        } else {
+          start();
+        }
+      }, { passive: true });
+
+      wrap.addEventListener("click", (e) => {
+        if (suppressClick) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+
+      goTo(0);
+      start();
+    }
+
+    initTossCarousel();
   </script>
 </body>
 </html>

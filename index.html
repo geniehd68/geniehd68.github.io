@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>지니의 핫딜 | 스마트 쇼핑 & 꿀팁 허브</title>
+  <meta name="description" content="매일 검증된 최저가 핫딜과 스타들의 살림·쇼핑 루틴을 모았습니다. 쿠팡, 토스쇼핑, 네이버쇼핑, 카카오 선물하기 특가 모음.">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #f43f5e;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 80px;
+    }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #2563eb, #ec4899);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+    }
+
+    .brand-text h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: var(--primary-light);
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-icon:hover {
+      background: #dbeafe;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Notice Banner */
+    .affiliate-notice {
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Banner Ad Container */
+    .ad-wrapper {
+      margin-bottom: 24px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      text-align: center;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ad-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .ad-content {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .ad-content a img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    /* Search & Filter Section */
+    .control-panel {
+      position: sticky;
+      top: 69px;
+      background: var(--bg);
+      padding: 12px 0 16px 0;
+      z-index: 40;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 16px 14px 44px;
+      font-size: 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+
+    /* Filter Tabs */
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Product Grid */
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 20px 0 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-count {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .item-id {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .item-shop {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .shop-coupang { background: #fee2e2; color: #dc2626; }
+    .shop-toss { background: #dbeafe; color: #2563eb; }
+    .shop-naver { background: #dcfce7; color: #16a34a; }
+    .shop-kakao { background: #fef9c3; color: #ca8a04; }
+    .shop-tips { background: #f3e8ff; color: #9333ea; }
+
+    .product-img-wrapper {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-model-tag {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .product-specs {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price-box {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .discount-badge {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    .final-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .unit-price {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .delivery-info {
+      font-size: 11px;
+      color: #16a34a;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Card Actions */
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 42px;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-buy {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .btn-buy:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-share {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .btn-share:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 840px;
+      margin: 40px auto 0 auto;
+      padding: 24px 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-channels {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .footer-channel-link {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+    }
+
+    .footer-disclaimer {
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo">ㅈ</div>
+        <div class="brand-text">
+          <h1>지니의 핫딜</h1>
+          <p>현명한 소비의 시작 · 최저가 검증 허브</p>
+        </div>
+      </a>
+      <div class="header-links">
+        <a href="https://open.kakao.com/o/ghP8bkXi" target="_blank" class="btn-icon" rel="noopener">💬 카톡방</a>
+        <a href="https://blog.naver.com/geniehd68" target="_blank" class="btn-icon" rel="noopener">📝 블로그</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <!-- Affiliate Notice -->
+    <div class="affiliate-notice">
+      <span>✱</span> 이 사이트의 제휴 링크를 통해 상품을 구매하면 사이트 운영자가 일정액의 수수료를 제공받습니다.
+    </div>
+
+    <!-- Coupang Partners Banner (Responsive Container) -->
+    <div class="ad-wrapper">
+      <div class="ad-label">쿠팡 파트너스 추천 기획전</div>
+      <div class="ad-content">
+        <a href="https://link.coupang.com/a/jnCU79MuPc" target="_blank" referrerpolicy="unsafe-url" rel="noopener">
+          <img src="https://ads-partners.coupang.com/banners/1065101?trackingCode=AF0924194&subId=&traceId=V0-301-879dd1202e5c73b2-I1065101&w=728&h=90" alt="쿠팡 파트너스 배너">
+        </a>
+      </div>
+    </div>
+
+    <!-- Control Panel: Search & Filter Tabs -->
+    <div class="control-panel">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="상품 찾기 · 예: 021번, 건전지, 딸기, 향수..." autocomplete="off">
+      </div>
+      <div class="tabs-scroll" id="tabsGroup">
+        <button class="tab-btn active" data-shop="all">전체보기</button>
+        <button class="tab-btn" data-shop="coupang">쿠팡</button>
+        <button class="tab-btn" data-shop="toss">토스쇼핑</button>
+        <button class="tab-btn" data-shop="naver">네이버쇼핑</button>
+        <button class="tab-btn" data-shop="kakao">카톡 선물하기</button>
+        <button class="tab-btn" data-shop="tips">스타·살림 꿀팁</button>
+      </div>
+    </div>
+
+    <!-- Product Section -->
+    <div class="section-title">
+      <span id="listTitle">전체 핫딜 & 꿀팁</span>
+      <span class="section-count" id="itemCount">24개 등록</span>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <!-- Items dynamically populated by JS -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-channels">
+      <a href="https://open.kakao.com/o/ghP8bkXi" target="_blank" class="footer-channel-link" rel="noopener">💬 카카오톡 오픈채팅</a>
+      <a href="https://blog.naver.com/geniehd68" target="_blank" class="footer-channel-link" rel="noopener">📝 네이버 블로그</a>
+      <a href="https://www.instagram.com/kimhc6807/" target="_blank" class="footer-channel-link" rel="noopener">📸 인스타그램</a>
+      <a href="https://www.threads.com/@kimhc6807" target="_blank" class="footer-channel-link" rel="noopener">🧵 스레드</a>
+      <a href="https://www.youtube.com/@지니의핫딜" target="_blank" class="footer-channel-link" rel="noopener">🎬 유튜브 쇼츠</a>
+    </div>
+    <p>지니의 핫딜 (geniehd68) · 매일 엄선한 알뜰 쇼핑 정보</p>
+    <div class="footer-disclaimer">
+      본 사이트는 쿠팡 파트너스, 토스쇼핑 쉐어링크, 네이버 쇼핑 커넥트, 카카오톡 선물하기 큐레이터 제휴 활동을 진행하며, 판매 발생 시 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격 및 재고는 쇼핑몰 사정에 따라 실시간으로 변동될 수 있습니다.
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">링크가 복사되었습니다!</div>
+
+  <!-- Data & Script -->
+  <script>
+    const products = [
+      {
+        id: "카톡 024",
+        shop: "kakao",
+        shopName: "카톡 선물하기",
+        title: "포맨트 퍼퓸 산뜻한 코튼향 50ml (2종 택1)",
+        tag: "박지훈 모델 · 립밤 증정 세트",
+        specs: "10ml당 7,400원 · 선물후기 889건 · 연말 선물 패키지 · 할인 2일 남음",
+        discount: "5%",
+        price: "37,000원",
+        unitPrice: "최대혜택가 30,600원",
+        delivery: "무료배송 · 모바일 선물하기",
+        link: "https://gift-link.kakao.com/c/3BhbIv08",
+        image: "images/forment.jpg",
+        emoji: "✨"
+      },
+      {
+        id: "네이버 021",
+        shop: "naver",
+        shopName: "네이버쇼핑",
+        title: "에버레디 알카라인 건전지 AA20입+AAA20입 (총 40입)",
+        tag: "해리 케인 모델 · 본사직영몰",
+        specs: "정가 31,960원에서 53% 할인 · 평점 4.88 · 리뷰 3,187건 · 최대 12년 보관",
+        discount: "53%",
+        price: "14,900원",
+        unitPrice: "1개당 373원 (40입 기준)",
+        delivery: "네이버 오늘배송 무료",
+        link: "https://naver.me/FlBKb609",
+        image: "images/eveready.jpg",
+        emoji: "🔋"
+      },
+      {
+        id: "쿠팡 022",
+        shop: "coupang",
+        shopName: "쿠팡",
+        title: "2026 크리스마스 트래블위크 기획전",
+        tag: "11.30 ~ 12.13 내일 마감 특가",
+        specs: "로맨틱 호캉스, 스키장, 겨울 테마파크, 레저 얼리버드 특가 총집합",
+        discount: "HOT",
+        price: "기획전 특가",
+        unitPrice: "쿠팡 와우 회원 즉시할인",
+        delivery: "티켓/예약 즉시 이용",
+        link: "https://link.coupang.com/a/jgp93TXhOm",
+        image: "images/travelweek.jpg",
+        emoji: "🎄"
+      },
+      {
+        id: "토스 023",
+        shop: "toss",
+        shopName: "토스쇼핑",
+        title: "토스쇼핑 선착순 특가 (매일 00시 오픈)",
+        tag: "60일 내 최저가 보장 기획전",
+        specs: "매일 한정수량 생필품·식품 선착순 특가 · 토스페이 결제 혜택",
+        discount: "최대 80%",
+        price: "토스 최저가",
+        unitPrice: "앱 전용 선착순 한정",
+        delivery: "전 상품 무료배송 지원",
+        link: "https://toss.shopping/_m/7sJvoyEr",
+        image: "images/toss-deals.jpg",
+        emoji: "⚡"
+      },
+      {
+        id: "쿠팡 018",
+        shop: "coupang",
+        shopName: "쿠팡",
+        title: "카템 3중 차단 마그네틱 성에방지 커버",
+        tag: "겨울 필수품 · 쇼핑쇼츠 추천",
+        specs: "아침마다 앞유리 긁지 말고 밤에 30초 덮어두는 강력 자석 커버 · 리뷰 4,469개",
+        discount: "35%",
+        price: "9,500원",
+        unitPrice: "세트 옵션 7,400원~",
+        delivery: "로켓배송",
+        link: "https://link.coupang.com/a/jpo1WzoE2u",
+        image: "images/catem.jpg",
+        emoji: "❄️"
+      },
+      {
+        id: "네이버 017",
+        shop: "naver",
+        shopName: "네이버쇼핑",
+        title: "더클래스 안티포그 김서림방지제 120ml × 2개",
+        tag: "겨울철 시야 확보 필수템",
+        specs: "차량 유리·욕실 거울·안경 김서림 원천 차단 · 평점 4.6 (10,937건)",
+        discount: "33%",
+        price: "19,900원",
+        unitPrice: "100ml당 8,292원",
+        delivery: "스마트스토어 특가",
+        link: "https://naver.me/FaelIUlu",
+        image: "images/theclass.jpg",
+        emoji: "🚗"
+      },
+      {
+        id: "카톡 020",
+        shop: "kakao",
+        shopName: "카톡 선물하기",
+        title: "BAS 국민 고체 탈취제 옐로우 선물세트 160g×2",
+        tag: "연말 선물 베스트셀러",
+        specs: "냄새를 덮지 않고 분해하는 프리미엄 탈취제 · 선물 패키지",
+        discount: "BEST",
+        price: "29,800원",
+        unitPrice: "고급 쇼핑백 동봉",
+        delivery: "무료배송 선물하기",
+        link: "https://gift-link.kakao.com/c/ZV1z2vlJ",
+        image: "images/bas.jpg",
+        emoji: "🍋"
+      },
+      {
+        id: "쿠팡 015",
+        shop: "coupang",
+        shopName: "쿠팡",
+        title: "스크럽대디 오리지널 수세미 3개입",
+        tag: "온도 반응형 스마트 수세미",
+        specs: "찬물엔 단단하게, 따뜻한 물엔 부드럽게 스크래치 제로 세척 · 미국 1위 수세미",
+        discount: "40%",
+        price: "15,900원",
+        unitPrice: "개당 5,300원 (정가 26,500원)",
+        delivery: "로켓배송 내일 도착",
+        link: "https://link.coupang.com/a/jn8ovbItpY",
+        image: "images/scrubdaddy.jpg",
+        emoji: "🧽"
+      },
+      {
+        id: "네이버 014",
+        shop: "naver",
+        shopName: "네이버쇼핑",
+        title: "아이더 남성 겨울 이너 브러쉬 터틀넥 티셔츠",
+        tag: "모다아울렛 천안아산점 특가",
+        specs: "정가 79,000원에서 68% 특가 · 오트밀그레이/카본/블랙 전 사이즈",
+        discount: "68%",
+        price: "25,000원",
+        unitPrice: "백화점 정품 이월특가",
+        delivery: "무료배송",
+        link: "https://naver.me/FIcu9chA",
+        image: "images/eider.png",
+        emoji: "👕"
+      },
+      {
+        id: "네이버 013",
+        shop: "naver",
+        shopName: "네이버쇼핑",
+        title: "아메리칸솔루션 벤토나이트 고양이모래 12.6kg",
+        tag: "집사 필수템 · 먼지 냄새 제로",
+        specs: "정가 59,300원 → 33,200원 (44%↓) · 평점 4.9점 · 누적리뷰 56,111건",
+        discount: "44%",
+        price: "33,200원",
+        unitPrice: "kg당 2,634원",
+        delivery: "네이버 오늘배송",
+        link: "https://naver.me/xxov0S4m",
+        image: "images/cat-litter.jpg",
+        emoji: "🐱"
+      },
+      {
+        id: "카톡 016",
+        shop: "kakao",
+        shopName: "카톡 선물하기",
+        title: "온브릭스 산청 금실 딸기 특대과 750g이상",
+        tag: "겨울 제철 고당도 산청 딸기",
+        specs: "백화점 납품 당도선별 금실 딸기 · 쿠폰 적용 시 최대혜택가 27,810원",
+        discount: "18%",
+        price: "33,900원",
+        unitPrice: "최대혜택가 27,810원",
+        delivery: "산지직송 신선배송",
+        link: "https://gift-link.kakao.com/c/yLfJqIzF",
+        image: "images/strawberry.jpg",
+        emoji: "🍓"
+      },
+      {
+        id: "카톡 012",
+        shop: "kakao",
+        shopName: "카톡 선물하기",
+        title: "비비앙 니치 퍼퓸 핸드크림 50ml + 홀리데이 캔들",
+        tag: "스타들의 핸드 향 레이어링",
+        specs: "끈적임 없는 보습과 감각적인 니치 향 · 홀리데이 캔들 한정 증정",
+        discount: "51%",
+        price: "18,900원",
+        unitPrice: "정가 38,900원 대비 반값",
+        delivery: "선물포장 무료배송",
+        link: "https://gift-link.kakao.com/c/EENQqqOh",
+        image: "images/vivian.jpg",
+        emoji: "🧴"
+      },
+      {
+        id: "네이버 010",
+        shop: "naver",
+        shopName: "네이버쇼핑",
+        title: "르파티에 반전 용돈박스 + 레트로 현수막 세트",
+        tag: "연말 부모님 감동 서프라이즈",
+        specs: "티슈처럼 돈이 술술 나오는 반전 이벤트 용돈박스 · 평점 4.88",
+        discount: "47%",
+        price: "17,900원",
+        unitPrice: "맞춤형 감동 현수막 포함",
+        delivery: "빠른 안심 배송",
+        link: "https://naver.me/5yh1uSas",
+        image: "images/moneybox.jpg",
+        emoji: "🎁"
+      },
+      {
+        id: "네이버 007",
+        shop: "naver",
+        shopName: "네이버쇼핑",
+        title: "보아르 아가맘마 휴대용 쪽쪽이살균기 UV-C",
+        tag: "육아맘 필수 휴대용 살균기",
+        specs: "열탕 소독 없이 외출 시 3분 완벽 살균 · 평점 4.85 (2,827건)",
+        discount: "5%",
+        price: "32,900원",
+        unitPrice: "휴대용 파우치 증정",
+        delivery: "무료배송",
+        link: "https://naver.me/x2YpAcXn",
+        image: "images/voar.jpg",
+        emoji: "👶"
+      },
+      {
+        id: "꿀팁 001",
+        shop: "tips",
+        shopName: "스타·살림 꿀팁",
+        title: "겨울에 향수가 1시간 만에 날아가는 이유 (스타 향 레이어링 3단계)",
+        tag: "스타의 루틴·꿀팁 연재",
+        specs: "건조한 겨울철 향수 지속력을 3배 늘리는 바디로션 베이스 & 맥박 레이어링 팁",
+        discount: "INFO",
+        price: "블로그 원문보기",
+        unitPrice: "지니의 핫딜 네이버 블로그",
+        delivery: "네이버 블로그 링크",
+        link: "https://blog.naver.com/geniehd68",
+        emoji: "📖"
+      },
+      {
+        id: "꿀팁 002",
+        shop: "tips",
+        shopName: "스타·살림 꿀팁",
+        title: "알카라인 건전지, 냉장고에 보관하면 수명 늘어난다는 오해와 진실",
+        tag: "생활·살림 정보 연재",
+        specs: "습기와 누액을 막는 상온 밀폐 보관법과 새 건전지 헌 건전지 혼용 금지 상식",
+        discount: "INFO",
+        price: "블로그 원문보기",
+        unitPrice: "지니의 핫딜 네이버 블로그",
+        delivery: "네이버 블로그 링크",
+        link: "https://blog.naver.com/geniehd68",
+        emoji: "💡"
+      },
+      {
+        id: "꿀팁 003",
+        shop: "tips",
+        shopName: "스타·살림 꿀팁",
+        title: "연말 부모님 선물, 용돈만 드리면 아쉬울 때 감동 2배 만드는 루틴",
+        tag: "스타의 루틴·꿀팁 연재",
+        specs: "스타 3명이 직접 밝힌 부모님 서프라이즈 이벤트와 손편지 타이밍 노하우",
+        discount: "INFO",
+        price: "블로그 원문보기",
+        unitPrice: "지니의 핫딜 네이버 블로그",
+        delivery: "네이버 블로그 링크",
+        link: "https://blog.naver.com/geniehd68",
+        emoji: "❤️"
+      },
+      {
+        id: "꿀팁 004",
+        shop: "tips",
+        shopName: "스타·살림 꿀팁",
+        title: "고양이 모래 4종 장단점 비교 (벤토나이트·두부·카사바·실리카겔)",
+        tag: "생활·살림 정보 연재",
+        specs: "응고력, 먼지 날림, 사막화, 냄새 탈취력 기준 수의학 가이드라인 완벽 분석",
+        discount: "INFO",
+        price: "블로그 원문보기",
+        unitPrice: "지니의 핫딜 네이버 블로그",
+        delivery: "네이버 블로그 링크",
+        link: "https://blog.naver.com/geniehd68",
+        emoji: "🐾"
+      }
+    ];
+
+    // DOM Elements
+    const grid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+    const tabsGroup = document.getElementById("tabsGroup");
+    const itemCount = document.getElementById("itemCount");
+    const listTitle = document.getElementById("listTitle");
+    const toast = document.getElementById("toast");
+
+    let currentShop = "all";
+    let searchQuery = "";
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2000);
+    }
+
+    function renderProducts() {
+      const filtered = products.filter(item => {
+        const matchesShop = (currentShop === "all") || (item.shop === currentShop);
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery = !q || 
+          item.title.toLowerCase().includes(q) ||
+          item.id.toLowerCase().includes(q) ||
+          item.tag.toLowerCase().includes(q) ||
+          item.specs.toLowerCase().includes(q);
+        return matchesShop && matchesQuery;
+      });
+
+      itemCount.textContent = `${filtered.length}개 등록`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>검색된 상품이 없습니다</h3>
+            <p>다른 검색어를 입력하거나 필터를 변경해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const shopClass = `shop-${item.shop}`;
+        const isTip = item.shop === "tips";
+        const btnText = isTip ? "원문 읽어보기" : "특가 보러가기";
+
+        return `
+          <article class="product-card" id="item-${item.id.replace(/\s+/g, '-')}">
+            <div class="card-top">
+              <span class="item-id">${item.id}</span>
+              <span class="item-shop ${shopClass}">${item.shopName}</span>
+            </div>
+            <div class="product-img-wrapper">
+              ${item.image ? `<img src="${item.image}" alt="${item.title}" class="product-img" onerror="this.onerror=null; this.parentElement.innerHTML='<span>${item.emoji || '🛍️'}</span>';">` : `<span>${item.emoji || '🛍️'}</span>`}
+            </div>
+            <div class="product-info">
+              <div class="product-model-tag">${item.tag}</div>
+              <h2 class="product-title">${item.title}</h2>
+              <p class="product-specs">${item.specs}</p>
+              <div class="price-box">
+                <div>
+                  <span class="discount-badge">${item.discount}</span>
+                  <span class="final-price">${item.price}</span>
+                </div>
+                <div class="unit-price">${item.unitPrice}</div>
+                <div class="delivery-info">✓ ${item.delivery}</div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="btn-buy">
+                ${btnText} <span>→</span>
+              </a>
+              <button class="btn-share" onclick="copyItemLink('${item.title}', '${item.link}', '${item.id}')" title="공유하기">
+                🔗
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function copyItemLink(title, link, id) {
+      const textToCopy = `[지니의 핫딜 ${id}] ${title}\n👉 바로가기: ${link}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          showToast(`[${id}] 링크가 복사되었습니다!`);
+        }).catch(() => {
+          fallbackCopy(textToCopy, id);
+        });
+      } else {
+        fallbackCopy(textToCopy, id);
+      }
+    }
+
+    function fallbackCopy(text, id) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast(`[${id}] 링크가 복사되었습니다!`);
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    tabsGroup.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      currentShop = btn.dataset.shop;
+      listTitle.textContent = btn.textContent + " 핫딜 & 꿀팁";
+      renderProducts();
+    });
+
+    // Check URL parameters (e.g. ?shop=toss or ?q=021)
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const shopParam = params.get("shop");
+      const queryParam = params.get("q");
+
+      if (shopParam) {
+        const targetBtn = document.querySelector(`.tab-btn[data-shop="${shopParam}"]`);
+        if (targetBtn) {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          targetBtn.classList.add("active");
+          currentShop = shopParam;
+          listTitle.textContent = targetBtn.textContent + " 핫딜 & 꿀팁";
+        }
+      }
+
+      if (queryParam) {
+        searchInput.value = queryParam;
+        searchQuery = queryParam;
+      }
+
+      renderProducts();
+    });
+  </script>
+</body>
+</html>

@@ -186,6 +186,33 @@
       border-radius: 8px;
     }
 
+    /* Coupang Partners Carousel Banner (680x140, responsive) */
+    .ad-carousel {
+      width: 100%;
+      max-width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ad-carousel-inner {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 680px;
+      line-height: 0;
+    }
+
+    .ad-carousel-inner iframe {
+      width: 100%;
+      max-width: 100%;
+      height: 140px;
+      border: 0;
+      display: block;
+      margin: 0 auto;
+    }
+
     /* Search & Filter Section */
     .control-panel {
       position: sticky;
@@ -560,13 +587,16 @@
       📅 지난 핫딜 카드는 <b>카톡방에 올린 날의 가격·할인율</b>입니다. 지금 가격·재고는 각 카드의 링크에서 확인해 주세요.
     </div>
 
-    <!-- Coupang Partners Banner (Responsive Container) -->
+    <!-- Coupang Partners Carousel Banner (Responsive Container) -->
     <div class="ad-wrapper">
       <div class="ad-label">쿠팡 파트너스 추천 기획전</div>
-      <div class="ad-content">
-        <a href="https://link.coupang.com/a/jnCU79MuPc" target="_blank" referrerpolicy="unsafe-url" rel="noopener">
-          <img src="https://ads-partners.coupang.com/banners/1065101?trackingCode=AF0924194&subId=&traceId=V0-301-879dd1202e5c73b2-I1065101&w=728&h=90" alt="쿠팡 파트너스 배너">
-        </a>
+      <div class="ad-content ad-carousel">
+        <div class="ad-carousel-inner">
+          <script src="https://ads-partners.coupang.com/g.js"></script>
+          <script>
+             new PartnersCoupang.G({"id":1065733,"template":"carousel","trackingCode":"AF0924194","width":"680","height":"140","tsource":""});
+          </script>
+        </div>
       </div>
     </div>
 

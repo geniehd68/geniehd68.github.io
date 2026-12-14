@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>shortcut check</title>
+<style>
+  html,body{margin:0;background:#0f172a;font:12px/1.4 system-ui;color:#e2e8f0}
+  .row{display:flex;gap:8px;padding:8px;align-items:flex-start}
+  .box{background:#111827;padding:4px}
+  iframe{display:block;border:0;background:#fff;height:760px}
+  pre{white-space:pre-wrap;margin:8px;font:11px/1.4 ui-monospace,monospace;color:#a5f3fc}
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="box"><iframe id="f320" src="./index.html?v=sc1" style="width:320px"></iframe></div>
+  <div class="box"><iframe id="f360" src="./index.html?v=sc1" style="width:360px"></iframe></div>
+  <div class="box"><iframe id="f390" src="./index.html?v=sc1" style="width:390px"></iframe></div>
+</div>
+<pre id="out">measuring…</pre>
+<script>
+function m(id){
+  var f = document.getElementById(id), w = f.contentWindow, d = f.contentDocument;
+  if(!d || !d.body || !d.querySelector('.product-card')) return id+': waiting';
+  var hi = d.querySelector('.header-inner').getBoundingClientRect();
+  var ib = d.getElementById('installBtn').getBoundingClientRect();
+  var links = d.querySelector('.header-links').getBoundingClientRect();
+  var brand = d.querySelector('.brand').getBoundingClientRect();
+  var card = d.querySelector('article.product-card').getBoundingClientRect();
+  var over = Math.max(0, Math.round(links.right - (d.documentElement.clientWidth - 12)));
+  return id + ' vw=' + w.innerWidth
+    + ' docW=' + d.documentElement.scrollWidth + '/' + d.documentElement.clientWidth
+    + ' headerH=' + Math.round(hi.height)
+    + ' brandW=' + Math.round(brand.width)
+    + ' btnW=' + Math.round(ib.width) + '×' + Math.round(ib.height)
+    + ' rightOver=' + over
+    + ' cardTop=' + Math.round(card.top)
+    + ' rows=' + (function(){var l=d.querySelector('.header-links');var ys=[].map.call(l.children,function(c){return Math.round(c.getBoundingClientRect().top)});return Math.max.apply(null,ys)-Math.min.apply(null,ys);})();
+}
+function tick(n){
+  var o = ['320','360','390'].map(function(w){return m('f'+w)}).join('\n');
+  var errs = [];
+  ['f320','f360','f390'].forEach(function(id){
+    var w = document.getElementById(id).contentWindow;
+    if (w && w.__err) errs.push(id+': '+w.__err);
+  });
+  document.getElementById('out').textContent = o + (errs.length ? '\nERR ' + errs.join(' | ') : '');
+  if(n < 12) setTimeout(function(){ tick(n+1); }, 800);
+}
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){ tick(0); }, 1200); });
+
+// hook errors inside iframes once loaded
+['f320','f360','f390'].forEach(function(id){
+  var f = document.getElementById(id);
+  f.addEventListener('load', function(){
+    try { f.contentWindow.addEventListener('error', function(e){ f.contentWindow.__err = e.message; }); } catch(e){}
+  });
+});
+
+// open modal in 390 frame for screenshot after a while
+setTimeout(function(){
+  try {
+    var d = document.getElementById('f390').contentDocument;
+    d.getElementById('installBtn').click();
+  } catch(e){}
+}, 2600);
+</script>
+</body>
+</html>

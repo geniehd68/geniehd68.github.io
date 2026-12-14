@@ -1,0 +1,61 @@
+{
+  "id": "/",
+  "name": "지니의 핫딜",
+  "short_name": "지니의핫딜",
+  "description": "매일 검증된 최저가 핫딜과 스타들의 살림·쇼핑 루틴을 모은 쇼핑 허브. 쿠팡·토스쇼핑·네이버쇼핑·카톡 선물하기 특가 모음.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "browser"],
+  "background_color": "#f8fafc",
+  "theme_color": "#ffffff",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "쿠팡 핫딜",
+      "short_name": "쿠팡",
+      "url": "/?shop=coupang",
+      "icons": [{ "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "토스쇼핑 핫딜",
+      "short_name": "토스",
+      "url": "/?shop=toss",
+      "icons": [{ "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "네이버쇼핑 핫딜",
+      "short_name": "네이버",
+      "url": "/?shop=naver",
+      "icons": [{ "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "카톡 선물하기 핫딜",
+      "short_name": "카톡",
+      "url": "/?shop=kakao",
+      "icons": [{ "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>width check</title>
+<style>
+  html,body{margin:0;background:#0f172a;font:12px/1.4 system-ui;color:#e2e8f0}
+  .dev{position:fixed;left:-4000px;top:0;background:#111827;padding:6px}
+  iframe{display:block;width:100%;height:800px;border:0;background:#fff}
+  pre{position:static;white-space:pre-wrap;margin:6px;font:11px/1.35 ui-monospace,monospace;color:#a5f3fc}
+</style>
+</head>
+<body>
+<div class="dev" id="w360" style="width:360px"><iframe id="m360" src="./index.html"></iframe></div>
+<div class="dev" id="w390" style="width:390px"><iframe id="m390" src="./index.html"></iframe></div>
+<pre id="out">measuring…</pre>
+<script>
+var ver = new URLSearchParams(location.search).get('v') || '0';
+document.getElementById('m360').src = './index.html?v=' + ver;
+document.getElementById('m390').src = './index.html?v=' + ver;
+function measure(id, label){
+  var f = document.getElementById(id), d = f.contentDocument;
+  if(!d || !d.body || !d.querySelector('.product-card')) return label + ': waiting';
+  var ad = d.querySelector('.ad-wrapper:not(.toss-wrapper) iframe');
+  var inner = d.querySelector('.ad-carousel-inner');
+  var z = parseFloat(d.defaultView.getComputedStyle(inner).zoom) || 1;
+  var r = ad ? ad.getBoundingClientRect() : null;
+  var card = d.querySelector('article.product-card').getBoundingClientRect();
+  return label + ' vw=' + d.defaultView.innerWidth
+    + ' zoom=' + z
+    + ' adW=' + (r ? Math.round(r.width / z) : '-')
+    + ' adH=' + (r ? Math.round(r.height) : '-')
+    + ' cardTop=' + Math.round(card.top)
+    + ' docScrollW=' + d.documentElement.scrollWidth
+    + ' clientW=' + d.documentElement.clientWidth;
+}
+function tick(n){
+  document.getElementById('out').textContent = measure('m360','360') + '\n' + measure('m390','390');
+  if(n < 10) setTimeout(function(){ tick(n + 1); }, 1000);
+}
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){ tick(0); }, 800); });
+</script>
+</body>
+</html>

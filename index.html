@@ -1211,6 +1211,28 @@
         font-size: 13.5px;
       }
 
+      /* 폭이 좀이 좁은 폰: 브랜드 설명을 한 줄로 줄여 헤더 높이 유지 */
+      @media (max-width: 380px) {
+        .brand {
+          min-width: 0;
+          flex: 1 1 auto;
+        }
+
+        .brand-text {
+          min-width: 0;
+        }
+
+        .brand-text h1 {
+          white-space: nowrap;
+        }
+
+        .brand-text p {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+
       .affiliate-notice {
         font-size: 9.5px;
         line-height: 1.3;

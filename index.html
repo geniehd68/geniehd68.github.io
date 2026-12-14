@@ -1020,6 +1020,7 @@
     .shop-naver { background: #dcfce7; color: #16a34a; }
     .shop-kakao { background: #fef9c3; color: #ca8a04; }
     .shop-tips { background: #f3e8ff; color: #9333ea; }
+    .shop-cheonhaemu { background: #ccfbf1; color: #0d9488; }
 
     .product-img-wrapper {
       width: 100%;
@@ -1062,6 +1063,15 @@
       line-height: 1.4;
       margin-bottom: 8px;
       color: var(--text);
+    }
+
+    /* 천해무 카드: 원가·할인율 없이 현단가만 */
+    .card-price {
+      font-size: 17px;
+      font-weight: 800;
+      color: #dc2626;
+      letter-spacing: -0.3px;
+      margin: -2px 0 6px;
     }
 
     .product-specs {
@@ -1554,7 +1564,7 @@
         font-size: 13px;
       }
 
-      /* 폰: 1줄째 전체·카카오 선물하기·쿠팡 / 2줄째 토스쇼핑·네이버쇼핑·스타·살림 꿀팁 */
+      /* 폰: 1줄째 전체·카카오 선물하기·쿠팡·토스쇼핑 / 2줄째 네이버쇼핑·천해무·스타·살림 꿀팁 */
       .tabs-scroll {
         flex-direction: column;
         flex-wrap: nowrap;
@@ -1664,6 +1674,11 @@
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
+      }
+
+      .card-price {
+        font-size: 14.5px;
+        margin: -1px 0 4px;
       }
 
       .product-specs {
@@ -2121,10 +2136,11 @@
             <button class="tab-btn active" data-shop="all">🔥 전체</button>
             <button class="tab-btn" data-shop="kakao">🎁 카카오 선물하기</button>
             <button class="tab-btn" data-shop="coupang">쿠팡</button>
+            <button class="tab-btn" data-shop="toss">토스쇼핑</button>
           </div>
           <div class="tabs-row">
-            <button class="tab-btn" data-shop="toss">토스쇼핑</button>
             <button class="tab-btn" data-shop="naver">네이버쇼핑</button>
+            <button class="tab-btn" data-shop="cheonhaemu">천해무</button>
             <button class="tab-btn" data-shop="tips">스타·살림 꿀팁</button>
           </div>
         </div>
@@ -2134,7 +2150,7 @@
     <!-- Product Section -->
     <div class="section-title">
       <span id="listTitle">🔥 전체 핫딜</span>
-      <span class="section-count" id="itemCount">190개</span>
+      <span class="section-count" id="itemCount">241개</span>
     </div>
 
     <div class="product-grid" id="productGrid">
@@ -2163,6 +2179,736 @@
   <!-- Data & Script -->
   <script>
     const products = [
+      // ↓ 천해무 51종 (12/14 게시 · 현단가만 표시)
+      {
+        id: "천해무 301",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "천해무 다시팩 15gX10개입",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "천해무 공식몰 · 평점 4.93 · 리뷰 213건",
+        price: "10,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/52a6ykye",
+        image: "images/chm301-soup.jpg",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 302",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "코인 육수 4gX50개입",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "천해무 공식몰 · 평점 4.93 · 리뷰 68건",
+        price: "14,900원",
+        originalPrice: "25,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/FDcrh8Ek",
+        image: "images/chm302-soup.jpg",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 303",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "코인육수 선물세트 40gX5개",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "천해무 공식몰 · 평점 5 · 리뷰 2건",
+        price: "27,000원",
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/xQJclX2s",
+        image: "images/chm303-soup.jpg",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 304",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "원물 다시팩 선물세트 150g X 2봉",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "온기닮다 공식몰 · 평점 5 · 리뷰 1건",
+        price: "16,000원",
+        originalPrice: "100,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/5PWdBnFd",
+        image: "images/chm304-soup.jpg",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 305",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "코인 육수 선물세트 40g X 5개",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "온기닮다 공식몰 · 평점 5 · 리뷰 2건",
+        price: "27,000원",
+        originalPrice: "30,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/I5wGfEGS",
+        image: "images/chm305-soup.jpg",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 306",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "다시팩 선물세트 150gX2봉",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "천해무 공식몰 · 평점 4.89 · 리뷰 9건",
+        price: "22,000원",
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/xvCfxVPP",
+        image: "images/chm306-soup.jpg",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 307",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "다시팩 선물세트 150gX4봉",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "천해무 공식몰 · 평점 5 · 리뷰 1건",
+        price: "42,000원",
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/xgX6Z1Y5",
+        image: "images/chm307-soup.jpg",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 308",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "원물 다시팩 육수팩 15g X 10개입",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "온기닮다 공식몰 · 평점 5 · 리뷰 5건",
+        price: "10,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/GRDWP3fw",
+        image: "images/chm308-soup.jpg",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 309",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "코인 육수 4g X 10개입",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "온기닮다 공식몰 · 리뷰 등록 전",
+        price: "5,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/5suNdtG4",
+        image: "images/chm309-soup.jpg",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 310",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "코인육수 선물세트 40gX3봉",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "17,000원",
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/FlBCItIJ",
+        image: "images/chm310-soup.png",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 311",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "코인육수 선물세트 40gX6개",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "32,000원",
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/xTyBDiqi",
+        image: "images/chm311-soup.png",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 312",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "다시팩 선물세트 150gX5봉",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "52,000원",
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/5p0zuCyj",
+        image: "images/chm312-soup.jpg",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 313",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "다시팩 선물세트 150gX3봉",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "32,000원",
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/FbV3JCL2",
+        image: "images/chm313-soup.jpg",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 314",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "스낵 3종 6봉 선물세트",
+        tag: "2026.12.14 게시 · 선물세트",
+        specs: "천해무 공식몰 · 평점 5 · 리뷰 1건",
+        price: "20,000원",
+        originalPrice: "24,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/5Qsyr9tY",
+        image: "images/chm314-gift.png",
+        emoji: "🎁"
+      },
+      {
+        id: "천해무 315",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "고구마스틱 선물세트 50gX5봉",
+        tag: "2026.12.14 게시 · 선물세트",
+        specs: "천해무 공식몰 · 평점 5 · 리뷰 3건",
+        price: "14,500원",
+        originalPrice: "20,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/G1pYoAil",
+        image: "images/chm315-gift.jpg",
+        emoji: "🎁"
+      },
+      {
+        id: "천해무 316",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "참마깨스틱 60g",
+        tag: "2026.12.14 게시 · 스낵",
+        specs: "천해무 공식몰 · 평점 5 · 리뷰 2건",
+        price: "2,500원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/GKIszS92",
+        image: "images/chm316-snack.jpg",
+        emoji: "🍪"
+      },
+      {
+        id: "천해무 317",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "현미 쌀과자 국내산 30g",
+        tag: "2026.12.14 게시 · 스낵",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "2,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/GCJrGVe7",
+        image: "images/chm317-snack.png",
+        emoji: "🍪"
+      },
+      {
+        id: "천해무 318",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "스낵 3종 선물세트",
+        tag: "2026.12.14 게시 · 선물세트",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "11,000원",
+        originalPrice: "14,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/Fae9cHmK",
+        image: "images/chm318-gift.png",
+        emoji: "🎁"
+      },
+      {
+        id: "천해무 319",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "참마깨스틱 선물세트 60gX3봉",
+        tag: "2026.12.14 게시 · 선물세트",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "9,500원",
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/F2LzRXhU",
+        image: "images/chm319-gift.png",
+        emoji: "🎁"
+      },
+      {
+        id: "천해무 320",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "고구마스틱 선물세트 50gX3봉",
+        tag: "2026.12.14 게시 · 선물세트",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "9,500원",
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/xpjGOmMO",
+        image: "images/chm320-gift.png",
+        emoji: "🎁"
+      },
+      {
+        id: "천해무 321",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "고구마스틱 선물세트 50gX6봉",
+        tag: "2026.12.14 게시 · 선물세트",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "17,000원",
+        originalPrice: "22,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/5QsyrUMa",
+        image: "images/chm321-gift.png",
+        emoji: "🎁"
+      },
+      {
+        id: "천해무 322",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "참마깨스틱 선물세트 60gX6봉",
+        tag: "2026.12.14 게시 · 선물세트",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "17,000원",
+        originalPrice: "22,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/5imKtWzR",
+        image: "images/chm322-gift.png",
+        emoji: "🎁"
+      },
+      {
+        id: "천해무 323",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "참마깨스틱 선물세트 60gX5봉",
+        tag: "2026.12.14 게시 · 선물세트",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "14,500원",
+        originalPrice: "20,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/x8k38rES",
+        image: "images/chm323-gift.jpg",
+        emoji: "🎁"
+      },
+      {
+        id: "천해무 324",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "스낵 3종+코인육수 선물세트",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "16,000원",
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/FvT6sc8P",
+        image: "images/chm324-soup.png",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 325",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "스낵 3종 6봉 + 코인육수 2봉 선물세트",
+        tag: "2026.12.14 게시 · 육수팩",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "30,000원",
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/58qnyrDm",
+        image: "images/chm325-soup.png",
+        emoji: "🍲"
+      },
+      {
+        id: "천해무 326",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "누룽지 스낵 60g",
+        tag: "2026.12.14 게시 · 스낵",
+        specs: "천해무 공식몰 · 평점 4.9 · 리뷰 110건",
+        price: "4,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/GrgTUk4R",
+        image: "images/chm326-snack.jpg",
+        emoji: "🍪"
+      },
+      {
+        id: "천해무 327",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "누룽지스낵 선물세트 60gX5봉",
+        tag: "2026.12.14 게시 · 선물세트",
+        specs: "천해무 공식몰 · 평점 5 · 리뷰 2건",
+        price: "22,000원",
+        originalPrice: "25,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/Fc6hBiVJ",
+        image: "images/chm327-gift.jpg",
+        emoji: "🎁"
+      },
+      {
+        id: "천해무 328",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "고구마스틱 50g",
+        tag: "2026.12.14 게시 · 스낵",
+        specs: "천해무 공식몰 · 평점 4.88 · 리뷰 16건",
+        price: "2,500원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/xrzJAVVc",
+        image: "images/chm328-snack.jpg",
+        emoji: "🍪"
+      },
+      {
+        id: "천해무 329",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "표고버섯칩 60g 건조 야채",
+        tag: "2026.12.14 게시 · 야채칩·과일칩",
+        specs: "천해무 공식몰 · 평점 5 · 리뷰 5건",
+        price: "5,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/IGsXkHyl",
+        image: "images/chm329-chip.png",
+        emoji: "🥕"
+      },
+      {
+        id: "천해무 330",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "누룽지스낵 선물세트 60gX6봉",
+        tag: "2026.12.14 게시 · 선물세트",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "26,000원",
+        originalPrice: "30,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/50Bys5Yi",
+        image: "images/chm330-gift.png",
+        emoji: "🎁"
+      },
+      {
+        id: "천해무 331",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "야채칩 믹스 60g 건조 야채",
+        tag: "2026.12.14 게시 · 야채칩·과일칩",
+        specs: "천해무 공식몰 · 평점 5 · 리뷰 4건",
+        price: "4,500원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/5imKtWFd",
+        image: "images/chm331-chip.png",
+        emoji: "🥕"
+      },
+      {
+        id: "천해무 332",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "누룽지스낵 선물세트 60gX3봉",
+        tag: "2026.12.14 게시 · 선물세트",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "14,000원",
+        originalPrice: "16,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 4,000원",
+        link: "https://naver.me/xTyBDXo6",
+        image: "images/chm332-gift.png",
+        emoji: "🎁"
+      },
+      {
+        id: "천해무 333",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "딸기칩 50g 건조 과일",
+        tag: "2026.12.14 게시 · 야채칩·과일칩",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "6,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/xVRiLkCg",
+        image: "images/chm333-chip.png",
+        emoji: "🥕"
+      },
+      {
+        id: "천해무 334",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "온닮이 누룽지 스낵 60g",
+        tag: "2026.12.14 게시 · 스낵",
+        specs: "온기닮다 공식몰 · 평점 5 · 리뷰 4건",
+        price: "4,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/50Bys54A",
+        image: "images/chm334-snack.jpg",
+        emoji: "🍪"
+      },
+      {
+        id: "천해무 335",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "지리 멸치 200g",
+        tag: "2026.12.14 게시 · 건어물",
+        specs: "천해무 공식몰 · 평점 5 · 리뷰 1건",
+        price: "10,000원",
+        originalPrice: "12,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/Fae9ch09",
+        image: "images/chm335-dried.jpg",
+        emoji: "🐟"
+      },
+      {
+        id: "천해무 336",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "황태채 100g 북어채 먹태채",
+        tag: "2026.12.14 게시 · 건어물",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "10,000원",
+        originalPrice: "12,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/G4dU29Bd",
+        image: "images/chm336-dried.jpg",
+        emoji: "🐟"
+      },
+      {
+        id: "천해무 337",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "구운 참마흑임자스틱 60g",
+        tag: "2026.12.14 게시 · 스낵",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "2,500원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/Fae9c2z5",
+        image: "images/chm337-snack.png",
+        emoji: "🍪"
+      },
+      {
+        id: "천해무 338",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "연근칩 50g 건조 야채",
+        tag: "2026.12.14 게시 · 야채칩·과일칩",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "5,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/xYNCGoDp",
+        image: "images/chm338-chip.png",
+        emoji: "🥕"
+      },
+      {
+        id: "천해무 339",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "자른 미역 100g",
+        tag: "2026.12.14 게시 · 건어물",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "6,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/FhueCq6u",
+        image: "images/chm339-dried.jpg",
+        emoji: "🐟"
+      },
+      {
+        id: "천해무 340",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "진미채 200g 오징어채 홍진미채 백진미채 오징어채 마른안주 국내 가공",
+        tag: "2026.12.14 게시 · 건어물",
+        specs: "천해무 공식몰 · 평점 5 · 리뷰 2건",
+        price: "10,000원",
+        originalPrice: "12,000원", // 기록용 · 화면 미표시
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/xKyTZiNv",
+        image: "images/chm340-dried.jpg",
+        emoji: "🐟"
+      },
+      {
+        id: "천해무 341",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "오징어맛칩 40g",
+        tag: "2026.12.14 게시 · 스낵",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "2,500원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/xEXmVRXw",
+        image: "images/chm341-snack.png",
+        emoji: "🍪"
+      },
+      {
+        id: "천해무 342",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "새싹보리 여주 뿔참마칩 50g",
+        tag: "2026.12.14 게시 · 야채칩·과일칩",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "2,500원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/IDk7HZHl",
+        image: "images/chm342-chip.png",
+        emoji: "🥕"
+      },
+      {
+        id: "천해무 343",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "커피땅콩 200g 견과",
+        tag: "2026.12.14 게시 · 견과류",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "3,500원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/xeFIhx9p",
+        image: "images/chm343-nut.png",
+        emoji: "🥜"
+      },
+      {
+        id: "천해무 344",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "단호박칩 40g",
+        tag: "2026.12.14 게시 · 야채칩·과일칩",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "2,500원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/xXnVBkHM",
+        image: "images/chm344-chip.png",
+        emoji: "🥕"
+      },
+      {
+        id: "천해무 345",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "무화과칩 30g 건조 과일",
+        tag: "2026.12.14 게시 · 야채칩·과일칩",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "4,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/FIcBx4X0",
+        image: "images/chm345-chip.png",
+        emoji: "🥕"
+      },
+      {
+        id: "천해무 346",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "비타민C 사탕 60g 무설탕",
+        tag: "2026.12.14 게시 · 스낵",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "2,500원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/5t7wSyyO",
+        image: "images/chm346-snack.png",
+        emoji: "🍪"
+      },
+      {
+        id: "천해무 347",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "서리태콩 150g 볶음",
+        tag: "2026.12.14 게시 · 견과류",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "4,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/5wrYuMF2",
+        image: "images/chm347-nut.png",
+        emoji: "🥜"
+      },
+      {
+        id: "천해무 348",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "황금 고구마칩 50g",
+        tag: "2026.12.14 게시 · 야채칩·과일칩",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "3,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/xpjGOe12",
+        image: "images/chm348-chip.png",
+        emoji: "🥕"
+      },
+      {
+        id: "천해무 349",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "아몬드 200g 볶음 견과",
+        tag: "2026.12.14 게시 · 견과류",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "9,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/5zUQWrYZ",
+        image: "images/chm349-nut.png",
+        emoji: "🥜"
+      },
+      {
+        id: "천해무 350",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "바나나칩 130g 건조 과일",
+        tag: "2026.12.14 게시 · 야채칩·과일칩",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "4,000원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/xLNGUTBs",
+        image: "images/chm350-chip.png",
+        emoji: "🥕"
+      },
+      {
+        id: "천해무 351",
+        shop: "cheonhaemu",
+        shopName: "천해무",
+        fresh: true,
+        title: "꿀땅콩 200g 견과",
+        tag: "2026.12.14 게시 · 견과류",
+        specs: "천해무 공식몰 · 리뷰 등록 전",
+        price: "3,500원",
+        delivery: "배송비 3,000원",
+        link: "https://naver.me/GfrWOxKX",
+        image: "images/chm351-nut.png",
+        emoji: "🥜"
+      },
       // ↓ 토스쇼핑 21종 (12/12 게시)
       //   ※ 아래 discount·price·originalPrice·unitPrice 값은 기록용입니다. 카드에는 표시하지 않습니다(2026-12-14).
       {
@@ -5216,6 +5962,7 @@
       toss: "토스쇼핑 핫딜",
       naver: "네이버쇼핑 핫딜",
       kakao: "🎁 카카오 선물하기 핫딜",
+      cheonhaemu: "천해무 특가",
       tips: "스타·살림 꿀팁"
     };
 
@@ -5239,6 +5986,7 @@
       { keys: ["토스", "토스쇼핑", "toss"], shop: "toss" },
       { keys: ["네이버", "네이버쇼핑", "naver"], shop: "naver" },
       { keys: ["카톡", "카카오", "카카오톡", "선물하기", "kakao"], shop: "kakao" },
+      { keys: ["천해무", "cheonhaemu"], shop: "cheonhaemu" },
       { keys: ["꿀팁", "정보", "tips"], shop: "tips" }
     ];
 
@@ -5370,6 +6118,7 @@
             <div class="product-info">
               <div class="product-model-tag">${item.tag}</div>
               <h2 class="product-title">${item.title}</h2>
+              ${item.shop === "cheonhaemu" && item.price ? `<div class="card-price">${item.price}</div>` : ""}
               <p class="product-specs">${item.specs}</p>
               <div class="card-meta">
                 <div class="delivery-info">${metaText}</div>

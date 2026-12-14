@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <!-- Google 애널리틱스 4 (GA4) — 방문자 수·유입 경로(Referrer)·UTM 자동 수집 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HNPDRPNMMT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-HNPDRPNMMT');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>지니의 핫딜 | 스마트 쇼핑 & 꿀팁 허브</title>
@@ -115,6 +123,21 @@
       font-size: 11px;
       color: var(--text-muted);
       font-weight: 500;
+    }
+
+    /* 희철 님 전용 숨김 버튼: 로고(지니의 핫딜) 바로 오른쪽에 붙어 있고, 다른 방문자에게는 보이지 않는다 */
+    .ga-hotspot {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 36px;
+      margin: 0 0 0 6px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      opacity: 0;
+      cursor: default;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .header-links {
@@ -1267,6 +1290,14 @@
           text-overflow: ellipsis;
         }
 
+        /* 폰에서는 숨김 버튼 폭을 줄여 헤더가 한 줄·원래 높이를 지키게 한다 */
+        .ga-hotspot {
+          flex: 0 0 20px;
+          width: 20px;
+          height: 30px;
+          margin-left: 4px;
+        }
+
         /* 버튼 간격·글자를 조금 줄여 '⭐ 홈추가 / 💬 카톡방 / 📝 블로그'가 한 줄에 */
         .header-links {
           gap: 4px;
@@ -2076,6 +2107,8 @@
           <p>현명한 소비의 시작 · 최저가 검증 허브</p>
         </div>
       </a>
+      <!-- 희철 님만 아는 투명 버튼: 로고 바로 오른쪽, 누르면 GA4 대시보드가 새 탭으로 열린다 -->
+      <button type="button" class="ga-hotspot" id="gaHotspot" aria-hidden="true" tabindex="-1"></button>
       <div class="header-links">
         <button type="button" class="btn-icon btn-install" id="installBtn" aria-haspopup="dialog" aria-controls="installModal" title="즐겨찾기·홈 화면에 추가"><span class="ib-star" aria-hidden="true">⭐</span><span class="ib-label">홈추가</span></button>
         <a href="https://open.kakao.com/o/ghP8bkXi" target="_blank" class="btn-icon" rel="noopener">💬 카톡방</a>
@@ -2083,6 +2116,18 @@
       </div>
     </div>
   </header>
+  <script>
+    // 숨김 버튼 → GA4 대시보드(analytics.google.com)를 새 탭으로 연다.
+    // 로그인된 구글 계정에서만 통계가 보이고, 다른 사람에게는 구글 로그인 화면만 뜬다.
+    (function () {
+      var hot = document.getElementById('gaHotspot');
+      if (!hot) return;
+      hot.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.open('https://analytics.google.com/', '_blank', 'noopener');
+      });
+    })();
+  </script>
 
   <!-- Main -->
   <main>
@@ -6053,10 +6098,10 @@
               </div>
             </div>
             <div class="card-actions">
-              <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="btn-buy" aria-label="${item.title} 실시간 가격 확인">
+              <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="btn-buy" data-ga-id="${item.id}" data-ga-title="${item.title}" data-ga-shop="${item.shop}" data-ga-shop-name="${item.shopName}" aria-label="${item.title} 실시간 가격 확인">
                 ${buyHTML}
               </a>
-              <button class="btn-share" onclick="copyItemLink('${item.title}', '${item.link}', '${item.id}')" title="공유하기">
+              <button class="btn-share" onclick="copyItemLink('${item.title}', '${item.link}', '${item.id}', '${item.shop}', '${item.shopName}')" title="공유하기">
                 🔗
               </button>
             </div>
@@ -6065,7 +6110,20 @@
       }).join("");
     }
 
-    function copyItemLink(title, link, id) {
+    // ── GA4 이벤트 전송 도우미 (gtag가 없거나 실패해도 페이지 동작은 그대로) ──
+    function trackGa(eventName, params) {
+      try {
+        if (typeof gtag === 'function') gtag('event', eventName, params);
+      } catch (err) { /* 통계 전송 실패는 무시 */ }
+    }
+
+    function copyItemLink(title, link, id, shop, shopName) {
+      trackGa('product_click', {
+        product_id: id,
+        product_title: title,
+        platform: shopName || shop || '',
+        click_action: 'copy_link'
+      });
       const textToCopy = `[지니의 핫딜 ${id}] ${title}\n👉 바로가기: ${link}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(textToCopy).then(() => {
@@ -6107,7 +6165,23 @@
       btn.classList.add("active");
 
       currentShop = btn.dataset.shop;
+      trackGa('tab_select', {
+        tab_name: btn.textContent.trim(),
+        tab_shop: btn.dataset.shop
+      });
       renderProducts();
+    });
+
+    // 상품 카드의 '실시간 특가 확인하기' 클릭 → GA4 product_click
+    grid.addEventListener("click", (e) => {
+      const buy = e.target.closest(".btn-buy");
+      if (!buy) return;
+      trackGa('product_click', {
+        product_id: buy.dataset.gaId || '',
+        product_title: buy.dataset.gaTitle || '',
+        platform: buy.dataset.gaShopName || buy.dataset.gaShop || '',
+        click_action: 'buy_link'
+      });
     });
 
     // Check URL parameters (e.g. ?shop=toss or ?q=021)

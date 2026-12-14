@@ -36,7 +36,7 @@ function measure(doc) {
   const h1w = Math.round(rng.getBoundingClientRect().width * 10) / 10;
   return 'clientW=' + doc.documentElement.clientWidth +
     '  headerH=' + Math.round(R(header).height * 100) / 100 +
-    'px  mainTop=' + Math.round(R(card ? card.top : inner.top)) +
+    'px  firstCardTop=' + Math.round(card ? R(card).top : R(inner).bottom) +
     '\n버튼: ' + btns.map(b => '"' + b.textContent.trim() + '" ' + Math.round(R(b).width) + 'px').join('  ') +
     '\nlabels=' + btns.map(b => { const l = b.querySelector('.ib-label'); return l ? getComputedStyle(l).display : '-'; }).join(',') +
     '  한줄=' + (new Set(btns.map(b => Math.round(R(b).top))).size === 1) +

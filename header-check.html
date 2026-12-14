@@ -12,11 +12,14 @@
 </style>
 </head>
 <body>
-<h1>header layout check (live index.html)</h1>
+<h1>header layout check v2 (live index.html)</h1>
 <pre id="out">loading…</pre>
 <div class="stage" id="stage"></div>
 <script>
 const WIDTHS = [390, 360, 320];
+
+/* 폰은 스크롤바가 화면을 덮으므로(오버레이) iframe에서도 스크롤바 폭을 빼지 않는다 */
+const NO_SCROLLBAR = 'html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}';
 
 const VARIANTS = {
   current: '',
@@ -36,23 +39,7 @@ const VARIANTS = {
       .btn-install .ib-star{font-size:11px}
       .brand{gap:6px}
     }`,
-  B: `
-    @media (max-width:640px){
-      .header-links{gap:4px}
-      .btn-icon{padding:5px 6px;font-size:11px}
-      .btn-install{padding:5px 6px}
-      .btn-install .ib-label{display:inline;margin-left:2px;font-size:11px}
-      .btn-install .ib-star{font-size:12px}
-    }
-    @media (max-width:420px){
-      .header-links{gap:3px}
-      .btn-icon{padding:5px 5px;font-size:10.5px}
-      .btn-install{padding:5px 5px}
-      .btn-install .ib-label{font-size:10.5px;margin-left:2px}
-      .btn-install .ib-star{font-size:11px}
-      .brand{gap:6px}
-    }`,
-  C: `
+  D: `
     @media (max-width:640px){
       .header-links{gap:5px}
       .btn-icon{padding:5px 7px;font-size:11px}
@@ -60,13 +47,23 @@ const VARIANTS = {
       .btn-install .ib-label{display:inline;margin-left:3px;font-size:11px}
       .btn-install .ib-star{font-size:12px}
     }
-    @media (max-width:400px){
+    @media (max-width:420px){
       .header-links{gap:4px}
       .btn-icon{padding:5px 6px;font-size:10.5px}
       .btn-install{padding:5px 6px}
       .btn-install .ib-label{font-size:10.5px;margin-left:2px}
       .btn-install .ib-star{font-size:11px}
       .brand{gap:6px}
+    }
+    @media (max-width:340px){
+      .header-inner{padding:6px 10px}
+      .header-links{gap:3px}
+      .btn-icon{padding:4px 5px;font-size:10px}
+      .btn-install{padding:4px 5px}
+      .btn-install .ib-label{font-size:10px;margin-left:2px}
+      .btn-install .ib-star{font-size:10.5px}
+      .brand{gap:5px}
+      .brand-logo-img{width:28px;height:28px;flex:0 0 28px}
     }`
 };
 
@@ -74,42 +71,41 @@ function measure(doc, w) {
   const q = s => doc.querySelector(s);
   const R = e => e.getBoundingClientRect();
   const header = q('header'), inner = q('.header-inner'), brand = q('.brand');
-  const links = q('.header-links');
+  const links = q('.header-links'), main = q('main');
   const btns = [...doc.querySelectorAll('.header-links > *')];
   const h1 = q('.brand-text h1'), p = q('.brand-text p');
   const label = q('.btn-install .ib-label');
   const ih = R(inner), br = R(brand), lk = R(links);
   const labelVisible = label ? getComputedStyle(label).display !== 'none' : false;
   const tops = new Set(btns.map(b => Math.round(R(b).top)));
-  const card = doc.querySelector('.product-card');
+  const h1Font = parseFloat(getComputedStyle(h1).fontSize);
   return {
     w: w,
+    clientW: doc.documentElement.clientWidth,
     headerH: Math.round(R(header).height * 100) / 100,
-    innerPad: getComputedStyle(inner).padding,
+    mainTop: Math.round(R(main).top * 10) / 10,
     brandW: Math.round(br.width * 10) / 10,
+    brandTextW: Math.round((br.width - parseFloat(getComputedStyle(brand).gap || 0) - (doc.querySelector('.brand-logo-img') ? R(doc.querySelector('.brand-logo-img')).width : 0)) * 10) / 10,
+    h1Font: h1Font,
+    h1Need: Math.round(h1.scrollWidth * 10) / 10,
+    h1Box: Math.round(h1.clientWidth * 10) / 10,
+    h1OverflowPx: Math.round((h1.scrollWidth - h1.clientWidth) * 10) / 10,
+    pEllipsis: p ? (p.scrollWidth > p.clientWidth + 1) : null,
     linksW: Math.round(lk.width * 10) / 10,
     linksRightGap: Math.round((ih.right - lk.right) * 10) / 10,
     btnW: btns.map(b => Math.round(R(b).width * 10) / 10),
     gapPx: Math.round((R(btns[1]).left - R(btns[0]).right) * 10) / 10,
     labelVisible: labelVisible,
-    labelText: label ? label.textContent : null,
     oneRow: tops.size === 1,
     overlap: Math.round(br.right * 10) / 10 > Math.round(lk.left * 10) / 10,
-    h1Clipped: R(h1).right > br.right + 0.5,
-    pClipped: p ? (p.scrollWidth > p.clientWidth + 1) : null,
-    brandTextW: Math.round((br.width - 30 - (parseFloat(getComputedStyle(brand).gap) || 0)) * 10) / 10,
-    h1W: Math.round(R(h1).width * 10) / 10,
-    docScrollW: doc.documentElement.scrollWidth,
-    docClientW: doc.documentElement.clientWidth,
-    cardTop: card ? Math.round(R(card).top) : null,
-    linksH: Math.round(lk.height * 10) / 10
+    linksH: Math.round(lk.height * 10) / 10,
+    docScrollW: doc.documentElement.scrollWidth
   };
 }
 
 async function run() {
   const out = [];
-  const url = 'index.html?hc=' + Date.now();
-  const res = await fetch(url, { cache: 'no-store' });
+  const res = await fetch('index.html?hc=' + Date.now(), { cache: 'no-store' });
   const html = await res.text();
   out.push('fetched index.html ' + html.length + ' bytes');
   const stage = document.getElementById('stage');
@@ -120,15 +116,16 @@ async function run() {
       stage.appendChild(f);
       const doc = f.contentDocument;
       doc.open();
-      doc.write(html.replace('<head>', '<head><base href="/">'));
+      doc.write(html.replace('<head>', '<head><base href="/"><style>' + NO_SCROLLBAR + '</style>'));
       doc.close();
-      await new Promise(r => setTimeout(r, 900));
+      await new Promise(r => setTimeout(r, 1000));
+      try { await doc.fonts.ready; } catch (e) {}
       if (VARIANTS[name]) {
         const st = doc.createElement('style');
         st.textContent = VARIANTS[name];
         doc.head.appendChild(st);
-        await new Promise(r => setTimeout(r, 250));
       }
+      await new Promise(r => setTimeout(r, 350));
       let m;
       try { m = measure(doc, w); } catch (e) { m = { w, error: String(e) }; }
       m.variant = name;

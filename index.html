@@ -5543,6 +5543,22 @@
         var h = "";
         var name = appName();
 
+        /* 네이버 앱 안 브라우저: 화면 아래 ≡(메뉴) → 홈 추가로 바로 됨 (2026-12-14 직접 확인) */
+        if (inApp && /NAVER\(/i.test(ua)) {
+          deviceEl.textContent = "📱 안드로이드 · 네이버 앱";
+          h += '<div class="im-sec">' +
+            '<div class="im-sec-title">📱 네이버 앱에서 홈 화면에 추가</div>' +
+            step(1, '<b>네이버 앱</b>: 화면 아래 <b>≡</b>(메뉴) → <b>홈 추가</b>를 누르면 홈 화면에 <b>지니의 핫딜</b> 아이콘이 생겨요.') +
+            '<p class="im-note">홈 추가가 안 보이면 오른쪽 위 <b>⋮</b> → <b>다른 브라우저로 열기</b>로 크롬·삼성 인터넷에서 추가해 주세요.</p>' +
+            '</div>';
+          h += '<div class="im-sec">' +
+            '<a class="im-cta alt" href="intent://geniehd68.github.io/#Intent;scheme=https;package=com.android.chrome;end" rel="noopener">🌐 크롬으로 열기</a>' +
+            '<button type="button" class="im-cta alt" data-im-copy>🔗 주소 복사하기</button>' +
+            '<p class="im-note">크롬으로 열기가 안 되면 주소를 복사해 크롬 주소창에 붙여 넣어 주세요.</p>' +
+            '</div>';
+          return h;
+        }
+
         if (inApp) {
           deviceEl.textContent = "📱 안드로이드 · " + name + " 안 브라우저";
           h += '<div class="im-warn"><span aria-hidden="true">⚠️</span><span><b>' + name + ' 안에서 열린 브라우저</b>에서는 홈 화면 추가가 안 돼요. 크롬이나 삼성 인터넷으로 열어서 추가해 주세요.</span></div>';

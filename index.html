@@ -866,6 +866,20 @@
         zoom: 0.52;
       }
 
+      /* zoom 미지원 브라우저(구버전 Safari 등) 대체: 50% 축소 */
+      @supports not (zoom: 1) {
+        .ad-carousel {
+          height: 70px;
+        }
+
+        .ad-carousel-inner {
+          width: 680px;
+          max-width: 680px;
+          transform: scale(0.5);
+          transform-origin: top left;
+        }
+      }
+
       /* 토스 배너: 한 줄 슬림 카드 */
       .toss-wrapper {
         margin-top: 0;

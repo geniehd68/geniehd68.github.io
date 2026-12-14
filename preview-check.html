@@ -56,9 +56,10 @@ function measure(id, outId){
     return true;
   }catch(e){ out.textContent = 'ERR ' + e.message; return true; }
 }
-function tick(){
+function tick(n){
   var a = measure('m','out'), b = measure('d','out2');
-  if(!(a && b)) setTimeout(tick, 800);
+  n = n || 0;
+  if(n < 12) setTimeout(function(){ tick(n + 1); }, 1000);
 }
 document.addEventListener('DOMContentLoaded', function(){ setTimeout(tick, 500); });
 document.getElementById('reload').addEventListener('click', function(){

@@ -1296,7 +1296,7 @@
     <div class="control-panel">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" class="search-input" placeholder="상품 찾기 · 예: 021번, 건전지, 딸기, 향수..." autocomplete="off">
+        <input type="text" id="searchInput" class="search-input" placeholder="상품 찾기 · 예: 185번, 021, 건전지, 딸기..." autocomplete="off">
       </div>
       <div class="tabs-scroll" id="tabsGroup">
         <button class="tab-btn active" data-shop="all">전체보기</button>
@@ -4209,17 +4209,106 @@
       }, 2000);
     }
 
+    // ── 검색 정규화 ─────────────────────────────────────────────
+    // 상품 번호로 찾을 때 185 / 185번 / 185호 / 쿠팡185 / 쿠팡 185 /
+    // 021 / 021번 / 21 / 21번 이 모두 같은 카드를 찾도록 맞춰 준다.
+    const SHOP_ALIASES = [
+      { keys: ["쿠팡", "쿠팡파트너스", "coupang"], shop: "coupang" },
+      { keys: ["토스", "토스쇼핑", "toss"], shop: "toss" },
+      { keys: ["네이버", "네이버쇼핑", "naver"], shop: "naver" },
+      { keys: ["카톡", "카카오", "카카오톡", "선물하기", "kakao"], shop: "kakao" },
+      { keys: ["꿀팁", "정보", "tips"], shop: "tips" }
+    ];
+
+    function normalizeText(value) {
+      return String(value == null ? "" : value).toLowerCase().replace(/[\s\u00a0]+/g, "");
+    }
+
+    // 검색어 정리: 소문자 → 숫자 뒤의 '번'/'호' 제거 → 공백 제거
+    function normalizeQuery(value) {
+      return String(value == null ? "" : value)
+        .toLowerCase()
+        .replace(/(\d)\s*(번|호)/g, "$1")
+        .replace(/[\s\u00a0]+/g, "");
+    }
+
+    // "쿠팡 021" → "21" (앞자리 0을 떼어 비교)
+    function idNumber(id) {
+      const m = String(id || "").match(/(\d+)/);
+      if (!m) return "";
+      const n = Number(m[1]);
+      return Number.isFinite(n) ? String(n) : m[1];
+    }
+
+    const searchIndex = products.map((item, order) => ({
+      item: item,
+      order: order,
+      num: idNumber(item.id),
+      idText: normalizeText(item.id),
+      titleText: normalizeText(item.title),
+      tagText: normalizeText(item.tag),
+      specsText: normalizeText(item.specs),
+      shopText: normalizeText(item.shopName)
+    }));
+
+    // 검색어와 얼마나 잘 맞는지 점수로 매긴다 (점수가 높을수록 위로)
+    function scoreEntry(entry, q, target) {
+      let score = 0;
+
+      // 1순위: 상품 번호가 정확히 같은 카드
+      // 185·185번 → 쿠팡 185 / 21·021번 → 네이버 021
+      if (target && entry.num && entry.num === target) score = 1000;
+
+      // 2순위: 상품명·번호가 검색어와 같거나 검색어로 시작
+      if (entry.titleText === q) score = Math.max(score, 960);
+      if (entry.idText === q) score = Math.max(score, 950);
+      if (entry.titleText.startsWith(q)) score = Math.max(score, 900);
+      if (entry.idText.startsWith(q)) score = Math.max(score, 880);
+
+      // 3순위: 상품명·상품 번호에 검색어가 들어 있음
+      if (entry.titleText.includes(q)) score = Math.max(score, 800);
+      if (entry.idText.includes(q)) score = Math.max(score, 780);
+      if (entry.shopText.includes(q)) score = Math.max(score, 620);
+
+      // 4순위: 태그·스펙 등 설명에 들어 있음
+      if (entry.tagText.includes(q)) score = Math.max(score, 500);
+      if (entry.specsText.includes(q)) score = Math.max(score, 400);
+
+      return score;
+    }
+
+    function filterProducts() {
+      const q = normalizeQuery(searchQuery);
+
+      // "185" 또는 "쿠팡185"처럼 번호로 찾는 검색어인지 확인
+      let shopWanted = null;
+      let target = "";
+      const shopNum = q.match(/^([^\d]+)(\d+)$/);
+      if (shopNum) {
+        const alias = SHOP_ALIASES.find(a => a.keys.some(k => k.toLowerCase() === shopNum[1]));
+        if (alias) { shopWanted = alias.shop; target = String(Number(shopNum[2])); }
+      } else if (/^\d+$/.test(q)) {
+        target = String(Number(q));
+      }
+
+      // 상점 이름까지 입력했으면 그 상점 안에서만 찾는다
+      const inShop = item => shopWanted ? true : ((currentShop === "all") || (item.shop === currentShop));
+
+      if (!q) return products.filter(inShop);
+
+      const scored = searchIndex
+        .filter(e => !shopWanted || e.item.shop === shopWanted)
+        .map(e => ({ entry: e, score: scoreEntry(e, q, target) }))
+        .filter(x => x.score > 0);
+
+      // 가장 잘 맞는 카드가 맨 앞에 오도록 점수순 정렬 (동점이면 원래 순서)
+      scored.sort((a, b) => (b.score - a.score) || (a.entry.order - b.entry.order));
+
+      return scored.map(x => x.entry.item).filter(inShop);
+    }
+
     function renderProducts() {
-      const filtered = products.filter(item => {
-        const matchesShop = (currentShop === "all") || (item.shop === currentShop);
-        const q = searchQuery.trim().toLowerCase();
-        const matchesQuery = !q || 
-          item.title.toLowerCase().includes(q) ||
-          item.id.toLowerCase().includes(q) ||
-          item.tag.toLowerCase().includes(q) ||
-          item.specs.toLowerCase().includes(q);
-        return matchesShop && matchesQuery;
-      });
+      const filtered = filterProducts();
 
       itemCount.textContent = `${filtered.length}개 등록`;
 
@@ -4227,7 +4316,7 @@
         grid.innerHTML = `
           <div class="empty-state">
             <h3>검색된 상품이 없습니다</h3>
-            <p>다른 검색어를 입력하거나 필터를 변경해 보세요.</p>
+            <p>다른 검색어를 입력하거나 필터를 변경해 보세요.<br>번호로 찾을 때는 <b>185</b>, <b>185번</b>, <b>21</b>, <b>021</b> 어느 쪽으로 입력해도 됩니다.</p>
           </div>
         `;
         return;
@@ -4297,9 +4386,14 @@
     }
 
     // Event Listeners
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
+    // 모바일 한글 키보드는 조합(composition) 때문에 input 이벤트가 늦거나 빠질 때가 있어
+    // change·keyup·search·compositionend도 함께 받아 검색이 항상 갱신되게 한다.
+    function handleSearchInput(e) {
+      searchQuery = (e && e.target) ? e.target.value : searchInput.value;
       renderProducts();
+    }
+    ["input", "change", "keyup", "search", "compositionend"].forEach(evt => {
+      searchInput.addEventListener(evt, handleSearchInput);
     });
 
     tabsGroup.addEventListener("click", (e) => {

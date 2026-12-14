@@ -901,17 +901,17 @@
       font-size: 18px;
     }
 
-    /* Filter Tabs */
+    /* Filter Tabs — PC: 한 줄에 모두, 폰: 2줄 고정 배치 */
     .tabs-scroll {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
+      padding-bottom: 0;
     }
 
-    .tabs-scroll::-webkit-scrollbar {
-      display: none;
+    /* PC에서는 두 그룹을 풀어 버튼 7개가 한 줄에 자연스럽게 늘어선다 */
+    .tabs-row {
+      display: contents;
     }
 
     .tab-btn {
@@ -1553,9 +1553,24 @@
         font-size: 13px;
       }
 
+      /* 폰: 1줄째 오늘의 핫딜·지난 핫딜·카카오 선물하기 / 2줄째 쿠팡·토스쇼핑·네이버쇼핑·스타·살림 꿀팁 */
       .tabs-scroll {
-        gap: 6px;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 5px;
         padding-bottom: 0;
+      }
+
+      .tabs-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      /* 버튼이 줄 너비를 꽉 채워 두 줄이 나란히 정렬된다 */
+      .tabs-row .tab-btn {
+        flex: 1 1 auto;
+        text-align: center;
       }
 
       .section-title {
@@ -1568,9 +1583,25 @@
       }
 
       .tab-btn {
-        padding: 4px 10px;
-        font-size: 11px;
-        border-radius: 15px;
+        padding: 5px 9px;
+        font-size: 12px;
+        border-radius: 14px;
+      }
+
+      /* 아주 좁은 폰(320~344px)에서도 3개·4개가 한 줄에 들어가게 */
+      @media (max-width: 344px) {
+        .tabs-scroll {
+          gap: 4px;
+        }
+
+        .tabs-row {
+          gap: 4px;
+        }
+
+        .tab-btn {
+          padding: 4px 7px;
+          font-size: 11px;
+        }
       }
 
       .btn-icon {
@@ -1862,13 +1893,17 @@
         <input type="text" id="searchInput" class="search-input" placeholder="상품 찾기 · 예: 183번, 021, 건전지, 딸기..." autocomplete="off">
       </div>
       <div class="tabs-scroll" id="tabsGroup">
-        <button class="tab-btn active" data-shop="today">🔥 오늘의 핫딜</button>
-        <button class="tab-btn" data-shop="past">📦 지난 핫딜</button>
-        <button class="tab-btn" data-shop="coupang">쿠팡</button>
-        <button class="tab-btn" data-shop="toss">토스쇼핑</button>
-        <button class="tab-btn" data-shop="naver">네이버쇼핑</button>
-        <button class="tab-btn" data-shop="kakao">카톡 선물하기</button>
-        <button class="tab-btn" data-shop="tips">스타·살림 꿀팁</button>
+        <div class="tabs-row">
+          <button class="tab-btn active" data-shop="today">🔥 오늘의 핫딜</button>
+          <button class="tab-btn" data-shop="past">📦 지난 핫딜</button>
+          <button class="tab-btn" data-shop="kakao">🎁 카카오 선물하기</button>
+        </div>
+        <div class="tabs-row">
+          <button class="tab-btn" data-shop="coupang">쿠팡</button>
+          <button class="tab-btn" data-shop="toss">토스쇼핑</button>
+          <button class="tab-btn" data-shop="naver">네이버쇼핑</button>
+          <button class="tab-btn" data-shop="tips">스타·살림 꿀팁</button>
+        </div>
       </div>
     </div>
 
@@ -4956,7 +4991,7 @@
       coupang: "쿠팡 핫딜",
       toss: "토스쇼핑 핫딜",
       naver: "네이버쇼핑 핫딜",
-      kakao: "카톡 선물하기 핫딜",
+      kakao: "🎁 카카오 선물하기 핫딜",
       tips: "스타·살림 꿀팁"
     };
 

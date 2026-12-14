@@ -21,8 +21,7 @@
 <div class="row">
   <div class="device" id="dev-m">
     <div class="label">Mobile 390×844</div>
-    <iframe id="m" src="./index.html"></iframe>
-    <pre id="out">measuring…</pre>
+    <iframe id="m" src="./index.html"></iframe>    <pre id="out">measuring…</pre>
   </div>
   <div class="device" id="dev-d">
     <div class="label">PC 1280×800</div>
@@ -33,6 +32,9 @@
 <script>
 var q = new URLSearchParams(location.search);
 var shot = q.get('shot');           /* 'm' | 'd' | null */
+var ver = q.get('v') || '0';        /* iframe cache-buster */
+document.getElementById('m').src = './index.html?v=' + ver;
+document.getElementById('d').src = './index.html?v=' + ver;
 if (shot !== 'm') document.getElementById('dev-m').classList.add('offscreen');
 if (shot !== 'd') document.getElementById('dev-d').classList.add('offscreen');
 

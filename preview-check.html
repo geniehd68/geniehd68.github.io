@@ -5,56 +5,69 @@
 <title>preview check</title>
 <style>
   html,body{margin:0;background:#0f172a;font:12px/1.4 system-ui;color:#e2e8f0}
-  .row{display:flex;gap:20px;padding:12px;align-items:flex-start}
-  .device{background:#111827;border-radius:14px;padding:8px}
-  .label{margin-bottom:6px;font-weight:700}
+  .row{display:flex;gap:16px;padding:10px;align-items:flex-start}
+  .device{background:#111827;border-radius:14px;padding:6px;position:relative}
+  .label{margin-bottom:4px;font-weight:700}
   iframe{display:block;background:#fff;border:0}
   #m{width:390px;height:844px}
   #d{width:1280px;height:800px}
-  pre{white-space:pre-wrap;margin:8px 0 0 0;font:11px/1.35 ui-monospace,monospace;color:#a5f3fc}
+  pre{white-space:pre-wrap;margin:6px 0 0 0;font:11px/1.35 ui-monospace,monospace;color:#a5f3fc}
+  button{margin:6px;padding:6px 10px;border-radius:8px;border:0;background:#38bdf8;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
+<button id="reload" type="button">reload frames</button>
 <div class="row">
-  <div class="device">
+  <div class="device" inert>
     <div class="label">Mobile 390×844</div>
-    <iframe id="m" src="./index.html" aria-hidden="true" tabindex="-1"></iframe>
+    <iframe id="m" src="./index.html"></iframe>
     <pre id="out">measuring…</pre>
   </div>
-  <div class="device">
+  <div class="device" inert>
     <div class="label">PC 1280×800</div>
-    <iframe id="d" src="./index.html" aria-hidden="true" tabindex="-1"></iframe>
+    <iframe id="d" src="./index.html"></iframe>
     <pre id="out2">measuring…</pre>
   </div>
 </div>
 <script>
+var SEL = {
+  header:'header', notice:'.affiliate-notice', price:'.price-note',
+  coupang:'.ad-wrapper:not(.toss-wrapper)', coupangFrame:'.ad-wrapper:not(.toss-wrapper) iframe',
+  toss:'.toss-wrapper', tossSlide:'.toss-slide', control:'.control-panel',
+  search:'.search-box', tabs:'.tabs-scroll', title:'.section-title', grid:'.product-grid',
+  card:'article.product-card', img:'article.product-card .product-img-wrapper',
+  cardTitle:'article.product-card .product-title', cardPrice:'article.product-card .final-price',
+  buy:'article.product-card .btn-buy'
+};
 function measure(id, outId){
   var f = document.getElementById(id), out = document.getElementById(outId);
   try{
     var w = f.contentWindow, d = f.contentDocument;
-    if(!d || !d.body){ out.textContent = 'not ready'; return; }
+    if(!d || !d.body || !d.querySelector('.product-card')){ out.textContent = 'waiting'; return false; }
     var lines = [];
     lines.push('vw=' + w.innerWidth + ' vh=' + w.innerHeight + ' scrollH=' + d.documentElement.scrollHeight);
-    var sel = {
-      header:'header', notice:'.affiliate-notice', price:'.price-note',
-      coupang:'.ad-wrapper:not(.toss-wrapper)', coupangFrame:'.ad-wrapper:not(.toss-wrapper) iframe',
-      toss:'.toss-wrapper', tossSlide:'.toss-slide', control:'.control-panel',
-      search:'.search-box', tabs:'.tabs-scroll', title:'.section-title', grid:'.product-grid',
-      card:'article.product-card', img:'article.product-card .product-img-wrapper',
-      cardTitle:'article.product-card .product-title', price2:'article.product-card .final-price',
-      buy:'article.product-card .btn-buy'
-    };
-    Object.keys(sel).forEach(function(k){
-      var el = d.querySelector(sel[k]);
+    Object.keys(SEL).forEach(function(k){
+      var el = d.querySelector(SEL[k]);
       if(!el){ lines.push(k + ': -'); return; }
       var r = el.getBoundingClientRect();
       lines.push(k + ': top=' + Math.round(r.top) + ' h=' + Math.round(r.height) + ' bottom=' + Math.round(r.bottom));
     });
     out.textContent = lines.join('\n');
-  }catch(e){ out.textContent = 'ERR ' + e.message; }
+    return true;
+  }catch(e){ out.textContent = 'ERR ' + e.message; return true; }
 }
-window.addEventListener('load', function(){
-  setTimeout(function(){ measure('m','out'); measure('d','out2'); }, 3000);
+function tick(){
+  var a = measure('m','out'), b = measure('d','out2');
+  if(!(a && b)) setTimeout(tick, 800);
+}
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(tick, 500); });
+document.getElementById('reload').addEventListener('click', function(){
+  var t = Date.now();
+  document.getElementById('m').src = './index.html?t=' + t;
+  document.getElementById('d').src = './index.html?t=' + t;
+  document.getElementById('out').textContent = 'measuring…';
+  document.getElementById('out2').textContent = 'measuring…';
+  setTimeout(tick, 800);
 });
 </script>
 </body>

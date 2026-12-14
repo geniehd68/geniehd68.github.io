@@ -13,23 +13,29 @@
   #d{width:1280px;height:800px}
   pre{white-space:pre-wrap;margin:6px 0 0 0;font:11px/1.35 ui-monospace,monospace;color:#a5f3fc}
   button{margin:6px;padding:6px 10px;border-radius:8px;border:0;background:#38bdf8;font-weight:700;cursor:pointer}
+  .offscreen{position:fixed;left:-4000px;top:0}
 </style>
 </head>
 <body>
 <button id="reload" type="button">reload frames</button>
 <div class="row">
-  <div class="device" inert>
+  <div class="device" id="dev-m">
     <div class="label">Mobile 390×844</div>
     <iframe id="m" src="./index.html"></iframe>
     <pre id="out">measuring…</pre>
   </div>
-  <div class="device" inert>
+  <div class="device" id="dev-d">
     <div class="label">PC 1280×800</div>
     <iframe id="d" src="./index.html"></iframe>
     <pre id="out2">measuring…</pre>
   </div>
 </div>
 <script>
+var q = new URLSearchParams(location.search);
+var shot = q.get('shot');           /* 'm' | 'd' | null */
+if (shot !== 'm') document.getElementById('dev-m').classList.add('offscreen');
+if (shot !== 'd') document.getElementById('dev-d').classList.add('offscreen');
+
 var SEL = {
   header:'header', notice:'.affiliate-notice', price:'.price-note',
   coupang:'.ad-wrapper:not(.toss-wrapper)', coupangFrame:'.ad-wrapper:not(.toss-wrapper) iframe',
@@ -43,32 +49,28 @@ function measure(id, outId){
   var f = document.getElementById(id), out = document.getElementById(outId);
   try{
     var w = f.contentWindow, d = f.contentDocument;
-    if(!d || !d.body || !d.querySelector('.product-card')){ out.textContent = 'waiting'; return false; }
+    if(!d || !d.body || !d.querySelector('.product-card')){ out.textContent = 'waiting'; return; }
     var lines = [];
     lines.push('vw=' + w.innerWidth + ' vh=' + w.innerHeight + ' scrollH=' + d.documentElement.scrollHeight);
     Object.keys(SEL).forEach(function(k){
       var el = d.querySelector(SEL[k]);
       if(!el){ lines.push(k + ': -'); return; }
       var r = el.getBoundingClientRect();
-      lines.push(k + ': top=' + Math.round(r.top) + ' h=' + Math.round(r.height) + ' bottom=' + Math.round(r.bottom));
+      lines.push(k + ': top=' + Math.round(r.top) + ' h=' + Math.round(r.height) + ' bottom=' + Math.round(r.bottom) + ' w=' + Math.round(r.width));
     });
     out.textContent = lines.join('\n');
-    return true;
-  }catch(e){ out.textContent = 'ERR ' + e.message; return true; }
+  }catch(e){ out.textContent = 'ERR ' + e.message; }
 }
 function tick(n){
-  var a = measure('m','out'), b = measure('d','out2');
-  n = n || 0;
+  measure('m','out'); measure('d','out2');
   if(n < 12) setTimeout(function(){ tick(n + 1); }, 1000);
 }
-document.addEventListener('DOMContentLoaded', function(){ setTimeout(tick, 500); });
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(function(){ tick(0); }, 600); });
 document.getElementById('reload').addEventListener('click', function(){
   var t = Date.now();
   document.getElementById('m').src = './index.html?t=' + t;
   document.getElementById('d').src = './index.html?t=' + t;
-  document.getElementById('out').textContent = 'measuring…';
-  document.getElementById('out2').textContent = 'measuring…';
-  setTimeout(tick, 800);
+  setTimeout(function(){ tick(0); }, 600);
 });
 </script>
 </body>

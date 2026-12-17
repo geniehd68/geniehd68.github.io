@@ -1010,6 +1010,12 @@
       min-width: 0;
     }
 
+    /* 📌 상단 고정 상품: 카드 테두리를 은은한 골드로 강조 (호버 그림자는 기존 그대로) */
+    .product-card.is-pinned {
+      border-color: #fcd9a3;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.14);
+    }
+
     .product-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
@@ -1046,6 +1052,7 @@
     .shop-cheonhaemu { background: #ccfbf1; color: #0d9488; }
 
     .product-img-wrapper {
+      position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
       border-radius: 10px;
@@ -1056,6 +1063,28 @@
       align-items: center;
       justify-content: center;
       font-size: 40px;
+    }
+
+    /* 📌 고정 상품 표시: 사진 왼쪽 위에 작은 추천 뱃지 */
+    .pin-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fff8eb;
+      border: 1px solid #fcd9a3;
+      color: #b45309;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.2px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+      pointer-events: none;
     }
 
     .product-img {
@@ -1687,6 +1716,14 @@
         border-radius: 8px;
         margin-bottom: 5px;
         font-size: 26px;
+      }
+
+      .pin-badge {
+        top: 4px;
+        left: 4px;
+        padding: 2px 6px;
+        font-size: 9.5px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
       }
 
       .product-model-tag {
@@ -5474,6 +5511,7 @@
         id: "카톡 085",
         shop: "kakao",
         shopName: "카톡 선물하기",
+        pinned: true, // 📌 홈페이지 맨 위 고정 (전체·카톡 탭)
         title: "카드지갑 전재산의 검 행운 키링",
         tag: "12/09 게시 · 행운 키링",
         specs: "가방에 거는 카드지갑",
@@ -6020,6 +6058,13 @@
       return score;
     }
 
+    // 📌 상단 고정 상품(pinned)은 목록 맨 앞으로 — 나머지는 원래 순서 그대로
+    function pinnedFirst(list) {
+      const pinned = list.filter(item => item.pinned);
+      if (!pinned.length) return list;
+      return pinned.concat(list.filter(item => !item.pinned));
+    }
+
     function filterProducts() {
       const q = normalizeQuery(searchQuery);
 
@@ -6034,10 +6079,10 @@
         target = String(Number(q));
       }
 
-      // 탭 목록 — 전체 / 제휴사별 / 꿀팁
+      // 탭 목록 — 전체 / 제휴사별 / 꿀팁 (📌 고정 상품은 맨 위)
       if (!q) {
-        if (currentShop === "all") return products;
-        return products.filter(item => item.shop === currentShop);
+        const list = currentShop === "all" ? products : products.filter(item => item.shop === currentShop);
+        return pinnedFirst(list);
       }
 
       // 검색은 탭과 상관없이 전체 상품에서 찾는다.
@@ -6080,12 +6125,13 @@
           : '<span class="buy-full">실시간 특가 확인하기 →</span><span class="buy-short">특가 확인 →</span>';
 
         return `
-          <article class="product-card" id="item-${item.id.replace(/\s+/g, '-')}">
+          <article class="product-card${item.pinned ? ' is-pinned' : ''}" id="item-${item.id.replace(/\s+/g, '-')}">
             <div class="card-top">
               <span class="item-id">${item.id}</span>
               <span class="item-shop ${shopClass}">${item.shopName}</span>
             </div>
             <div class="product-img-wrapper">
+              ${item.pinned ? '<span class="pin-badge">📌 추천</span>' : ''}
               ${item.image ? `<img src="${item.image}" alt="${item.title}" class="product-img" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<span>${item.emoji || '🛍️'}</span>';">` : `<span>${item.emoji || '🛍️'}</span>`}
             </div>
             <div class="product-info">

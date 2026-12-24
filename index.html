@@ -1849,6 +1849,35 @@
       border: 1px solid var(--border);
     }
 
+    /* 🛒 쿠팡 인플루언서 스토어 빠른 링크 (푸터·협업 제안 박스 위에 작게 1개) */
+    .footer-store {
+      margin: 14px auto 0;
+      text-align: center;
+    }
+
+    .footer-store-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      color: #dc2626;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .footer-store-btn:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
     .footer-disclaimer {
       line-height: 1.6;
       margin-top: 12px;
@@ -2333,6 +2362,9 @@
       <a href="https://www.youtube.com/@지니의핫딜" target="_blank" class="footer-channel-link" rel="noopener">🎬 유튜브 쇼츠</a>
     </div>
     <p>지니의 핫딜 (geniehd68) · 매일 엄선한 알뜰 쇼핑 정보</p>
+    <div class="footer-store">
+      <a href="https://influencers.coupang.com/s/jenie_store" target="_blank" rel="noopener noreferrer sponsored" class="footer-store-btn" id="footerStoreBtn" aria-label="쿠팡 인플루언서 스토어 열기">🛒 쿠팡 인플루언서 스토어</a>
+    </div>
     <div class="footer-collab" aria-labelledby="collabTitle">
       <p class="footer-collab-title" id="collabTitle">🤝 브랜드·업체 협업 제안</p>
       <p class="footer-collab-desc">제휴·협찬·광고 등 협업 문의는 아래 메일로 보내 주세요.</p>
@@ -2343,7 +2375,7 @@
       <noscript><p class="footer-collab-noscript">메일 주소: geniehd68 [at] naver.com</p></noscript>
     </div>
     <div class="footer-disclaimer">
-      본 사이트는 쿠팡 파트너스, 토스쇼핑 쉐어링크, 네이버 쇼핑 커넥트, 카카오톡 선물하기 큐레이터 제휴 활동을 진행하며, 판매 발생 시 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격 및 재고는 쇼핑몰 사정에 따라 실시간으로 변동될 수 있습니다.
+      본 사이트는 쿠팡 파트너스·쿠팡 인플루언서, 토스쇼핑 쉐어링크, 네이버 쇼핑 커넥트, 카카오톡 선물하기 큐레이터 제휴 활동을 진행하며, 판매 발생 시 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격 및 재고는 쇼핑몰 사정에 따라 실시간으로 변동될 수 있습니다.
     </div>
   </footer>
 
@@ -5620,20 +5652,25 @@
         emoji: "📖"
       },
       {
-        id: "쿠팡 홈",
+        id: "쿠팡 스토어",
         shop: "coupang",
         shopName: "쿠팡",
+        shopBadge: "인플루언서", // 카드 상단 배지 — 쿠팡 인플루언서 스토어임을 바로 알 수 있게
         pinned: true, // 📌 홈페이지 맨 위 고정 (전체·쿠팡 탭)
-        title: "쿠팡 홈 바로가기 · 로켓배송·골드박스",
-        tag: "12/22 고정 · 오늘의 특가",
-        specs: "쿠팡 메인 · 로켓배송·골드박스",
+        title: "쿠팡 인플루언서 스토어 · 지니가 엄선한 핫딜",
+        tag: "🛒 쿠팡 인플루언서 스토어 · 12/24 연결",
+        specs: "로켓배송·골드박스·오늘의 특가를 지니의 스토어 한곳에서",
         discount: "",
         price: "",
         unitPrice: "",
         delivery: "쿠팡 앱·웹에서 실시간 특가 확인",
-        link: "https://link.coupang.com/a/jGccOC66k8",
-        image: "images/coupang-home-card.png",
-        emoji: "🛒"
+        link: "https://influencers.coupang.com/s/jenie_store",
+        image: "images/coupang-influencer-store-card.png",
+        emoji: "🛒",
+        sponsored: true, // 제휴(인플루언서) 링크 → rel에 sponsored, 전용 GA4 이벤트
+        cta: "쿠팡 인플루언서 스토어 가기",
+        ctaShort: "스토어 가기",
+        ariaLabel: "쿠팡 인플루언서 스토어 열기"
       },
       {
         id: "토스 023",
@@ -6448,13 +6485,15 @@
         const metaText = isTip ? "📖 네이버 블로그 원문에서 읽기" : `✓ ${item.delivery}`;
         const buyHTML = isTip
           ? "원문 읽어보기 →"
-          : '<span class="buy-full">실시간 특가 확인하기 →</span><span class="buy-short">특가 확인 →</span>';
+          : item.cta
+            ? `<span class="buy-full">${item.cta} →</span><span class="buy-short">${item.ctaShort || item.cta} →</span>`
+            : '<span class="buy-full">실시간 특가 확인하기 →</span><span class="buy-short">특가 확인 →</span>';
 
         return `
           <article class="product-card${item.pinned ? ' is-pinned' : ''}" id="item-${item.id.replace(/\s+/g, '-')}">
             <div class="card-top">
               <span class="item-id">${item.id}</span>
-              <span class="item-shop ${shopClass}">${item.shopName}</span>
+              <span class="item-shop ${shopClass}">${item.shopBadge || item.shopName}</span>
             </div>
             <div class="product-img-wrapper">
               ${item.pinned ? '<span class="pin-badge">📌 추천</span>' : ''}
@@ -6470,7 +6509,7 @@
               </div>
             </div>
             <div class="card-actions">
-              <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="btn-buy" data-ga-id="${item.id}" data-ga-title="${item.title}" data-ga-shop="${item.shop}" data-ga-shop-name="${item.shopName}" aria-label="${item.title} 실시간 가격 확인">
+              <a href="${item.link}" target="_blank" rel="${item.sponsored ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}" class="btn-buy" data-ga-id="${item.id}" data-ga-title="${item.title}" data-ga-shop="${item.shop}" data-ga-shop-name="${item.shopName}"${item.sponsored ? ' data-ga-event="coupang_influencer_click" data-ga-placement="pinned_card"' : ''} aria-label="${item.ariaLabel || item.title + ' 실시간 가격 확인'}">
                 ${buyHTML}
               </a>
               <button class="btn-share" onclick="copyItemLink('${item.title}', '${item.link}', '${item.id}', '${item.shop}', '${item.shopName}')" title="공유하기">
@@ -6545,9 +6584,16 @@
     });
 
     // 상품 카드의 '실시간 특가 확인하기' 클릭 → GA4 product_click
+    // (쿠팡 인플루언서 스토어 카드는 전용 coupang_influencer_click 이벤트도 함께 남긴다)
     grid.addEventListener("click", (e) => {
       const buy = e.target.closest(".btn-buy");
       if (!buy) return;
+      if (buy.dataset.gaEvent) {
+        trackGa(buy.dataset.gaEvent, {
+          placement: buy.dataset.gaPlacement || 'pinned_card',
+          link_url: buy.getAttribute('href') || ''
+        });
+      }
       trackGa('product_click', {
         product_id: buy.dataset.gaId || '',
         product_title: buy.dataset.gaTitle || '',
@@ -7100,6 +7146,17 @@
     (function () {
       var mailBtn = document.getElementById('collabMailBtn');
       var copyBtn = document.getElementById('collabCopyBtn');
+      var storeBtn = document.getElementById('footerStoreBtn');
+      if (storeBtn) {
+        storeBtn.addEventListener('click', function () {
+          if (typeof trackGa === 'function') {
+            trackGa('coupang_influencer_click', {
+              placement: 'footer',
+              link_url: storeBtn.href
+            });
+          }
+        });
+      }
       if (!mailBtn && !copyBtn) return;
 
       var EMAIL = ['geniehd68', 'naver.com'].join('@');

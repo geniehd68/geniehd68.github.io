@@ -1854,6 +1854,89 @@
       margin-top: 12px;
     }
 
+    /* 협업·제휴 제안 */
+    .footer-collab {
+      max-width: 560px;
+      margin: 18px auto 4px;
+      padding: 16px 14px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .footer-collab-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .footer-collab-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .footer-collab-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .collab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .collab-btn-mail {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .collab-btn-mail:hover {
+      background: var(--primary-dark);
+    }
+
+    .collab-btn-copy {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    .collab-btn-copy:hover {
+      background: #dbeafe;
+    }
+
+    .footer-collab-noscript {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 359px) {
+      .collab-btn {
+        white-space: normal;
+        width: 100%;
+      }
+    }
+
     /* Empty state */
     .empty-state {
       grid-column: 1 / -1;
@@ -2250,6 +2333,15 @@
       <a href="https://www.youtube.com/@지니의핫딜" target="_blank" class="footer-channel-link" rel="noopener">🎬 유튜브 쇼츠</a>
     </div>
     <p>지니의 핫딜 (geniehd68) · 매일 엄선한 알뜰 쇼핑 정보</p>
+    <div class="footer-collab" aria-labelledby="collabTitle">
+      <p class="footer-collab-title" id="collabTitle">🤝 브랜드·업체 협업 제안</p>
+      <p class="footer-collab-desc">제휴·협찬·광고 등 협업 문의는 아래 메일로 보내 주세요.</p>
+      <div class="footer-collab-actions">
+        <button type="button" class="collab-btn collab-btn-mail" id="collabMailBtn">✉️ 협업·제휴 제안 메일 보내기</button>
+        <button type="button" class="collab-btn collab-btn-copy" id="collabCopyBtn">📋 주소 복사</button>
+      </div>
+      <noscript><p class="footer-collab-noscript">메일 주소: geniehd68 [at] naver.com</p></noscript>
+    </div>
     <div class="footer-disclaimer">
       본 사이트는 쿠팡 파트너스, 토스쇼핑 쉐어링크, 네이버 쇼핑 커넥트, 카카오톡 선물하기 큐레이터 제휴 활동을 진행하며, 판매 발생 시 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격 및 재고는 쇼핑몰 사정에 따라 실시간으로 변동될 수 있습니다.
     </div>
@@ -6985,6 +7077,74 @@
       var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
         window.navigator.standalone === true;
       if (standalone) btn.style.display = "none";
+    })();
+  </script>
+
+  <!-- ===== 협업·제휴 제안 버튼 (이메일 주소는 조각내어 조합 — HTML 소스에 평문으로 남기지 않는다) ===== -->
+  <script>
+    (function () {
+      var mailBtn = document.getElementById('collabMailBtn');
+      var copyBtn = document.getElementById('collabCopyBtn');
+      if (!mailBtn && !copyBtn) return;
+
+      var EMAIL = ['geniehd68', 'naver.com'].join('@');
+      var SUBJECT = '[협업제안] 지니의 핫딜 문의';
+      var BODY = [
+        '안녕하세요, 지니의 핫딜 담당자님.',
+        '',
+        '■ 브랜드/업체명 : ',
+        '■ 문의 내용 : ',
+        '■ 회신 연락처(이메일·전화) : ',
+        '',
+        '감사합니다.'
+      ].join('\n');
+
+      function track(method) {
+        if (typeof trackGa === 'function') {
+          trackGa('collab_contact', { method: method });
+        }
+      }
+
+      if (mailBtn) {
+        mailBtn.addEventListener('click', function () {
+          track('mail');
+          var href = 'mailto:' + EMAIL
+            + '?subject=' + encodeURIComponent(SUBJECT)
+            + '&body=' + encodeURIComponent(BODY);
+          window.location.href = href;
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          track('copy_email');
+          var done = function () { showToast('이메일 주소가 복사됐어요!'); };
+          var failMsg = '주소 복사가 안 되면 이메일: geniehd68 [at] naver.com';
+          var fallback = function () {
+            try {
+              var ta = document.createElement('textarea');
+              ta.value = EMAIL;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.top = '-1000px';
+              document.body.appendChild(ta);
+              ta.select();
+              ta.setSelectionRange(0, EMAIL.length);
+              var ok = document.execCommand('copy');
+              document.body.removeChild(ta);
+              if (ok) done();
+              else showToast(failMsg);
+            } catch (e) {
+              showToast(failMsg);
+            }
+          };
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(EMAIL).then(done).catch(fallback);
+          } else {
+            fallback();
+          }
+        });
+      }
     })();
   </script>
 </body>

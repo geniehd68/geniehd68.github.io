@@ -958,6 +958,11 @@
 
     .tab-btn {
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      line-height: 1.2;
       padding: 8px 16px;
       border-radius: 20px;
       border: 1px solid var(--border);
@@ -967,6 +972,20 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
+    }
+
+    /* 카테고리 탭 브랜드 미니 로고 (쿠팡·토스쇼핑·네이버쇼핑) */
+    .tab-ico {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 auto;
+      display: block;
+      border-radius: 5px;
+    }
+
+    /* 선택된 파란 버튼 위에서도 브랜드 배지가 또렷하게 */
+    .tab-btn.active .tab-ico {
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9);
     }
 
     .tab-btn.active {
@@ -1635,7 +1654,7 @@
       .tabs-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 5px;
+        gap: 4px;
       }
 
       /* 버튼이 줄 너비를 꽉 채워 두 줄이 나란히 정렬된다 */
@@ -1654,9 +1673,15 @@
       }
 
       .tab-btn {
-        padding: 5px 9px;
-        font-size: 12px;
+        gap: 3px;
+        padding: 5px 5px;
+        font-size: 11.5px;
         border-radius: 14px;
+      }
+
+      .tab-ico {
+        width: 12px;
+        height: 12px;
       }
 
       /* 아주 좁은 폰(320~344px)에서도 3개·4개가 한 줄에 들어가게 */
@@ -1666,12 +1691,18 @@
         }
 
         .tabs-row {
-          gap: 4px;
+          gap: 3px;
         }
 
         .tab-btn {
-          padding: 4px 7px;
-          font-size: 11px;
+          gap: 2px;
+          padding: 4px 4px;
+          font-size: 10.5px;
+        }
+
+        .tab-ico {
+          width: 11px;
+          height: 11px;
         }
       }
 
@@ -2329,11 +2360,11 @@
           <div class="tabs-row">
             <button class="tab-btn active" data-shop="all">🔥 전체</button>
             <button class="tab-btn" data-shop="kakao">🎁 카카오 선물하기</button>
-            <button class="tab-btn" data-shop="coupang">쿠팡</button>
-            <button class="tab-btn" data-shop="toss">토스쇼핑</button>
+            <button class="tab-btn" data-shop="coupang"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5.5" fill="#ffffff"/><path d="M18.51 17.46A8.5 8.5 0 0 1 9.09 19.99" fill="none" stroke="#1E6FE0" stroke-width="3.6" stroke-linecap="round"/><path d="M9.09 19.99A8.5 8.5 0 0 1 3.5 12" fill="none" stroke="#00A862" stroke-width="3.6" stroke-linecap="round"/><path d="M3.5 12A8.5 8.5 0 0 1 9.09 4.01" fill="none" stroke="#F5A300" stroke-width="3.6" stroke-linecap="round"/><path d="M9.09 4.01A8.5 8.5 0 0 1 18.51 6.54" fill="none" stroke="#E52528" stroke-width="3.6" stroke-linecap="round"/></svg>쿠팡</button>
+            <button class="tab-btn" data-shop="toss"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5.5" fill="#0064FF"/><path d="M8 9.4H15.2M12.4 5.4V15.4C12.4 17.6 13.6 18.6 15.4 18.6H16.6" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>토스쇼핑</button>
           </div>
           <div class="tabs-row">
-            <button class="tab-btn" data-shop="naver">네이버쇼핑</button>
+            <button class="tab-btn" data-shop="naver"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5.5" fill="#03C75A"/><path d="M7 17.5V6.5h2.6l4.8 7.3V6.5H17v11h-2.6l-4.8-7.3v7.3z" fill="#ffffff"/></svg>네이버쇼핑</button>
             <button class="tab-btn" data-shop="cheonhaemu">천해무</button>
             <button class="tab-btn" data-shop="tips">스타·살림 꿀팁</button>
           </div>

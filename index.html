@@ -1481,6 +1481,13 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
+      text-decoration: none;
+      box-sizing: border-box;
+    }
+
+    /* '스타·살림 꿀팁' 탭: 상품 목록이 아니라 네이버 블로그로 새 탭 연결되는 링크 버튼 */
+    .tab-btn.tab-btn-ext {
+      font-family: inherit;
     }
 
     /* 카테고리 탭 브랜드 미니 로고 (쿠팡·토스쇼핑·네이버쇼핑) */
@@ -3344,7 +3351,7 @@
             <button class="tab-btn" data-shop="naver"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5.5" fill="#03C75A"/><path d="M7 17.5V6.5h2.6l4.8 7.3V6.5H17v11h-2.6l-4.8-7.3v7.3z" fill="#ffffff"/></svg>네이버쇼핑</button>
             <button class="tab-btn" data-shop="travel">✈️ 여행</button>
             <button class="tab-btn" data-shop="cheonhaemu">천해무</button>
-            <button class="tab-btn" data-shop="tips">스타·살림 꿀팁</button>
+            <a class="tab-btn tab-btn-ext" data-shop="tips" href="https://blog.naver.com/geniehd68" target="_blank" rel="noopener noreferrer" title="지니의 핫딜 네이버 블로그로 이동 (새 탭)">스타·살림 꿀팁 <span class="tab-ext-arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -3368,7 +3375,7 @@
           <button type="button" class="view-btn" data-view="normal" id="viewNormalBtn" aria-pressed="false">크게</button>
         </span>
         <button type="button" class="att-pill" id="attPill" aria-haspopup="dialog" aria-controls="attModal" hidden>📅 출석</button>
-        <span class="section-count" id="itemCount">478개</span>
+        <span class="section-count" id="itemCount">474개</span>
       </span>
     </div>
 
@@ -3416,6 +3423,7 @@
         shop: "cheonhaemu",
         shopName: "천해무",
         fresh: true,
+        pinned: true, // 📌 상단 고정 6 — 천해무 (카톡085→쿠팡스토어→토스023→네이버198→여행013→천해무301)
         title: "천해무 다시팩 15gX10개입",
         tag: "2026.12.14 게시 · 육수팩",
         specs: "천해무 공식몰 · 평점 4.93 · 리뷰 213건",
@@ -6646,7 +6654,7 @@
         id: "카톡 085",
         shop: "kakao",
         shopName: "카톡 선물하기",
-        pinned: true, // 📌 홈페이지 맨 위 고정 (전체·카톡 탭)
+        pinned: true, // 📌 상단 고정 1 — 카카오 선물하기
         title: "카드지갑 전재산의 검 행운 키링",
         tag: "12/09 게시 · 선물후기 59건 · 평점 4.0",
         specs: "가방에 거는 카드지갑 · 선물후기 59건 · 평점 4.0",
@@ -6663,7 +6671,7 @@
         id: "네이버 198",
         shop: "naver",
         shopName: "네이버쇼핑",
-        pinned: true, // 📌 홈페이지 맨 위 고정 (전체·네이버 탭)
+        pinned: true, // 📌 상단 고정 4 — 네이버쇼핑
         title: "아이패드 10.2 9세대 8세대 7세대 훈민정음 케이스 감성 꽃샘바람 조선시대 고서 책",
         tag: "꽃샘바람(자체제작) · 훈민정음 아이패드 케이스",
         specs: "평점 5.0 · 리뷰 6건 · 아이패드 10.2 9·8·7세대 · 각도조절 거치 · 애플펜슬 수납",
@@ -6681,7 +6689,7 @@
         shop: "coupang",
         shopName: "쿠팡",
         shopBadge: "인플루언서", // 카드 상단 배지 — 쿠팡 인플루언서 스토어임을 바로 알 수 있게
-        pinned: true, // 📌 홈페이지 맨 위 고정 (전체·쿠팡 탭)
+        pinned: true, // 📌 상단 고정 2 — 쿠팡
         title: "쿠팡 인플루언서 스토어 · 지니가 엄선한 핫딜",
         tag: "🛒 쿠팡 인플루언서 스토어 · 12/24 연결",
         specs: "로켓배송·골드박스·오늘의 특가를 지니의 스토어 한곳에서",
@@ -6701,7 +6709,7 @@
         id: "토스 023",
         shop: "toss",
         shopName: "토스쇼핑",
-        pinned: true, // 📌 홈페이지 맨 위 고정 (전체·토스 탭)
+        pinned: true, // 📌 상단 고정 3 — 토스쇼핑
         title: "토스쇼핑 선착순 특가 (매일 00시 오픈)",
         tag: "60일 내 최저가 보장 기획전",
         specs: "매일 한정수량 생필품·식품 선착순 특가 · 토스페이 결제 혜택",
@@ -10218,6 +10226,7 @@
         shopName: "네이버 여행",
         region: "일본",
         fresh: true,
+        pinned: true, // 📌 상단 고정 5 — 여행
         title: "[일본 명작] 럭셔리 북해도4일[대한항공/특급온천2박/시내1박/팁포함/털게요리/호텔디너2회/주류무제한2회]",
         tag: "📍 일본 · 2027.01.18.(월) 인천 출발",
         specs: "✈️ 대한항공 · 3박 4일 · 노팁 · 쇼핑 1회 · 특급온천 2박 · 털게요리",
@@ -10915,62 +10924,6 @@
         link: "https://naver.me/5ECm5YNX",
         image: "images/travel056-useast-canada-10.jpg",
         emoji: "✈️"
-      },
-      {
-        id: "꿀팁 001",
-        shop: "tips",
-        shopName: "스타·살림 꿀팁",
-        title: "겨울에 향수가 1시간 만에 날아가는 이유 (스타 향 레이어링 3단계)",
-        tag: "스타의 루틴·꿀팁 연재",
-        specs: "건조한 겨울철 향수 지속력을 3배 늘리는 바디로션 베이스 & 맥박 레이어링 팁",
-        discount: "INFO",
-        price: "블로그 원문보기",
-        unitPrice: "지니의 핫딜 네이버 블로그",
-        delivery: "네이버 블로그 링크",
-        link: "https://blog.naver.com/geniehd68",
-        emoji: "📖"
-      },
-      {
-        id: "꿀팁 002",
-        shop: "tips",
-        shopName: "스타·살림 꿀팁",
-        title: "알카라인 건전지, 냉장고에 보관하면 수명 늘어난다는 오해와 진실",
-        tag: "생활·살림 정보 연재",
-        specs: "습기와 누액을 막는 상온 밀폐 보관법과 새 건전지 헌 건전지 혼용 금지 상식",
-        discount: "INFO",
-        price: "블로그 원문보기",
-        unitPrice: "지니의 핫딜 네이버 블로그",
-        delivery: "네이버 블로그 링크",
-        link: "https://blog.naver.com/geniehd68",
-        emoji: "💡"
-      },
-      {
-        id: "꿀팁 003",
-        shop: "tips",
-        shopName: "스타·살림 꿀팁",
-        title: "연말 부모님 선물, 용돈만 드리면 아쉬울 때 감동 2배 만드는 루틴",
-        tag: "스타의 루틴·꿀팁 연재",
-        specs: "스타 3명이 직접 밝힌 부모님 서프라이즈 이벤트와 손편지 타이밍 노하우",
-        discount: "INFO",
-        price: "블로그 원문보기",
-        unitPrice: "지니의 핫딜 네이버 블로그",
-        delivery: "네이버 블로그 링크",
-        link: "https://blog.naver.com/geniehd68",
-        emoji: "❤️"
-      },
-      {
-        id: "꿀팁 004",
-        shop: "tips",
-        shopName: "스타·살림 꿀팁",
-        title: "고양이 모래 4종 장단점 비교 (벤토나이트·두부·카사바·실리카겔)",
-        tag: "생활·살림 정보 연재",
-        specs: "응고력, 먼지 날림, 사막화, 냄새 탈취력 기준 수의학 가이드라인 완벽 분석",
-        discount: "INFO",
-        price: "블로그 원문보기",
-        unitPrice: "지니의 핫딜 네이버 블로그",
-        delivery: "네이버 블로그 링크",
-        link: "https://blog.naver.com/geniehd68",
-        emoji: "🐾"
       }
     ];
 
@@ -11117,10 +11070,18 @@
       return score;
     }
 
-    // 📌 상단 고정 상품(pinned)은 목록 맨 앞으로 — 나머지는 원래 순서 그대로
+    // 📌 상단 첫 줄 고정 상품 순서 — 카테고리 탭 순서대로 (카카오 → 쿠팡 → 토스 → 네이버 → 여행 → 천해무)
+    const PINNED_ORDER = ["카톡 085", "쿠팡 스토어", "토스 023", "네이버 198", "여행 013", "천해무 301"];
+
+    // 📌 상단 고정 상품(pinned)은 목록 맨 앞에 PINNED_ORDER 순서대로 — 나머지는 원래 순서 그대로
     function pinnedFirst(list) {
       const pinned = list.filter(item => item.pinned);
       if (!pinned.length) return list;
+      pinned.sort((a, b) => {
+        const ai = PINNED_ORDER.indexOf(a.id);
+        const bi = PINNED_ORDER.indexOf(b.id);
+        return (ai === -1 ? PINNED_ORDER.length : ai) - (bi === -1 ? PINNED_ORDER.length : bi);
+      });
       return pinned.concat(list.filter(item => !item.pinned));
     }
 
@@ -11275,6 +11236,15 @@
       const btn = e.target.closest(".tab-btn");
       if (!btn) return;
 
+      // '스타·살림 꿀팁'은 상품 탭이 아니라 네이버 블로그 새 탭 링크 — 기본 링크 이동에 맡기고 목록/탭 상태는 그대로 둔다
+      if (btn.dataset.shop === "tips") {
+        trackGa('tab_select', {
+          tab_name: btn.textContent.trim(),
+          tab_shop: 'tips'
+        });
+        return;
+      }
+
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
 
@@ -11334,6 +11304,11 @@
       const tabBtn = shop => document.querySelector(`.tab-btn[data-shop="${shop}"]`);
 
       if (shopParam) {
+        // 꿀팁 탭은 상품 목록이 아니라 네이버 블로그로 연결 — 예전 ?shop=tips 링크도 블로그로 보낸다
+        if (shopParam === "tips") {
+          window.location.replace("https://blog.naver.com/geniehd68");
+          return;
+        }
         // 예전 ?shop=all·today·past 링크는 모두 전체 목록으로
         const shop = (shopParam === "all" || shopParam === "today" || shopParam === "past") ? "all" : shopParam;
         const targetBtn = tabBtn(shop);

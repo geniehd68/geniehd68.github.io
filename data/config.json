@@ -1,0 +1,92 @@
+{
+  "_note": "지니의 핫딜 사이트 설정. 나중에 템플릿화할 때 바꿀 파일 2개 중 1개(config.json) — 상품은 data/products.json.",
+  "siteUrl": "https://geniehd68.github.io/",
+  "siteName": "지니의 핫딜",
+  "siteSubtitle": "현명한 소비의 시작 · 최저가 검증 허브",
+  "docTitle": "링크모음 홈페이지 | 스마트 쇼핑 & 꿀팁 허브",
+  "metaDescription": "매일 검증된 최저가 핫딜과 스타들의 살림·쇼핑 루틴을 모았습니다. 쿠팡, 토스쇼핑, 네이버쇼핑, 카카오 선물하기 특가 모음.",
+  "ogImage": "https://geniehd68.github.io/images/logo.png",
+  "ga4Id": "G-HNPDRPNMMT",
+  "contactEmail": "geniehd68@naver.com",
+  "pinnedOrder": [
+    "카톡 085",
+    "쿠팡 스토어",
+    "토스 023",
+    "네이버 198",
+    "여행 013",
+    "천해무 301"
+  ],
+  "topAfterPinned": [
+    "쿠팡 355"
+  ],
+  "roundRobinShops": [
+    "kakao",
+    "coupang",
+    "toss",
+    "naver",
+    "travel",
+    "cheonhaemu"
+  ],
+  "headerButtons": [
+    {
+      "id": "installBtn",
+      "type": "install",
+      "icon": "⭐",
+      "label": "홈추가",
+      "title": "즐겨찾기·홈 화면에 추가"
+    },
+    {
+      "id": "headerKdramaBtn",
+      "type": "link",
+      "className": "btn-icon btn-kdrama",
+      "label": "🎬 K드라마",
+      "href": "https://www.youtube.com/@jiniekdrama",
+      "ariaLabel": "유튜브 지니 K-드라마 채널 열기"
+    },
+    {
+      "id": "headerStoreBtn",
+      "type": "store",
+      "className": "btn-icon btn-store",
+      "label": "쿠팡 스토어",
+      "labelShort": "쿠팡",
+      "href": "https://influencers.coupang.com/s/jenie_store",
+      "ariaLabel": "쿠팡 인플루언서 스토어 열기"
+    },
+    {
+      "id": "headerKakaoBtn",
+      "type": "link",
+      "className": "btn-icon",
+      "label": "💬 카톡방",
+      "href": "https://open.kakao.com/o/ghP8bkXi"
+    },
+    {
+      "id": "headerBlogBtn",
+      "type": "link",
+      "className": "btn-icon",
+      "label": "📝 블로그",
+      "href": "https://blog.naver.com/geniehd68"
+    }
+  ],
+  "supabase": {
+    "url": "https://xcvoujzixuohekafcmiq.supabase.co",
+    "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhjdm91anppeHVvaGVrYWZjbWlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMDc3MjAsImV4cCI6MjExMzc4MzcyMH0.3ApfMLCeNbBBCRYfOSLNnygYudfLWL_EcAMqLUbOncw"
+  },
+  "attendance": {
+    "title": "오늘의 출석체크",
+    "sub": "매일 1번, 버튼 한 번으로 출석!",
+    "ctaTitle": "📅 오늘의 출석체크",
+    "ctaFull": "닉네임만 정하면 매일 1번, 이번 달 출석왕 TOP 10",
+    "ctaShort": "매일 1번 출석 · 이번 달 TOP 10",
+    "ctaButton": "출석하기",
+    "pill": "📅 출석",
+    "pillDone": "✅ 출석완료",
+    "doneButton": "출첵 완료! 오늘 올라온 특가 구경 가기",
+    "event": "☕ 월간 출석왕 TOP 10 커피 추첨 이벤트도 계획 중이에요!",
+    "foot": "닉네임 외에 이메일·전화번호는 받지 않아요. 같은 기기에서만 출석할 수 있어요."
+  },
+  "footer": {
+    "tagline": "지니의 핫딜 (geniehd68) · 매일 엄선한 알뜰 쇼핑 정보",
+    "affiliateDisclosure": "본 사이트는 쿠팡 파트너스·쿠팡 인플루언서, 토스쇼핑 쉐어링크, 네이버 쇼핑 커넥트, 카카오톡 선물하기 큐레이터 제휴 활동을 진행하며, 판매 발생 시 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격 및 재고는 쇼핑몰 사정에 따라 실시간으로 변동될 수 있습니다.",
+    "privacyNote": "이 사이트는 회원가입이 없으며, 개인정보를 직접 수집·판매하지 않습니다. 보기 설정·찜한 상품·최근 본 상품은 이 브라우저(localStorage)에만 저장되고, 방문 통계는 Google Analytics(GA4)로 익명 집계됩니다. 출석체크에 입력한 닉네임과 기기 식별용 임의 토큰은 출석 순위 제공을 위해 Supabase에 저장됩니다."
+  }
+}

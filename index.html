@@ -1012,9 +1012,10 @@
     .att-collab-btn {
       flex: 0 0 auto;
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 1px;
       padding: 10px 13px;
       border: 1px solid #fcd34d;
       border-radius: 12px;
@@ -1024,11 +1025,21 @@
       font-size: 13px;
       font-weight: 800;
       letter-spacing: -0.2px;
-      line-height: 1.2;
+      line-height: 1.15;
       white-space: nowrap;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       transition: background 0.2s, border-color 0.2s;
+    }
+
+    .att-collab-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.2px;
+      opacity: 0.78;
+      white-space: nowrap;
     }
 
     .att-collab-btn:hover {
@@ -1948,9 +1959,14 @@
       }
 
       .att-collab-btn {
-        padding: 8px 9px;
+        padding: 8px 8px;
         font-size: 11.5px;
         border-radius: 10px;
+      }
+
+      .att-collab-sub {
+        font-size: 9.5px;
+        letter-spacing: -0.3px;
       }
 
       .att-cta-txt b {
@@ -3852,7 +3868,7 @@
         </div>
         <button type="button" class="att-cta-btn" id="attOpenBtn" aria-haspopup="dialog" aria-controls="attModal">출석하기</button>
       </div>
-      <button type="button" class="att-collab-btn" id="attCollabBtn" aria-label="브랜드·업체 협업 제안으로 이동">🤝 협업</button>
+      <button type="button" class="att-collab-btn" id="attCollabBtn" aria-label="브랜드·업체 협업 제안으로 이동"><span class="att-collab-main">🤝 협업</span><span class="att-collab-sub">(하단으로 이동)</span></button>
     </div>
 
     <!-- 상단 배너 2종 (PC에서는 나란히 배치) -->

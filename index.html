@@ -163,6 +163,19 @@
       background: #dbeafe;
     }
 
+    /* 🎬 유튜브 K-드라마 리뷰 채널 바로가기 (헤더: 홈추가 ↔ 쿠팡 스토어 사이) */
+    .btn-kdrama {
+      border: 1px solid #fbcfe8;
+      background: #fdf2f8;
+      color: #be185d;
+      white-space: nowrap;
+    }
+
+    .btn-kdrama:hover {
+      background: #fce7f3;
+      border-color: #f9a8d4;
+    }
+
     /* 🛒 쿠팡 인플루언서 스토어 바로가기 (헤더: 홈추가 ↔ 카톡방 사이) */
     .btn-store {
       gap: 4px;
@@ -3263,6 +3276,115 @@
         font-size: 10px;
       }
     }
+
+    /* 🎬 헤더 버튼 5개(⭐ 홈추가 · 🎬 K드라마 · 🛒 쿠팡 · 💬 카톡방 · 📝 블로그)가
+       좁은 폰(320~430px)에서도 한 줄·가로 넘침 없이 들어가도록 콤팩트 조정 */
+    @media (max-width: 430px) {
+      .header-inner {
+        padding: 6px 8px;
+      }
+
+      .header-links {
+        gap: 2px;
+      }
+
+      .btn-icon {
+        padding: 4px 4px;
+        font-size: 10px;
+      }
+
+      .btn-store {
+        padding: 3px 4px;
+      }
+
+      .btn-store .bs-ico {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+      }
+
+      .btn-store .bs-long {
+        display: none;
+      }
+
+      .btn-store .bs-short {
+        display: inline;
+      }
+
+      .brand {
+        gap: 4px;
+      }
+
+      .brand-logo-img {
+        width: 26px;
+        height: 26px;
+        flex: 0 0 26px;
+      }
+
+      .brand-text p {
+        display: none;
+      }
+
+      .brand-text h1 {
+        font-size: 13px;
+      }
+
+      .btn-install {
+        padding: 4px 4px;
+      }
+
+      .btn-install .ib-label {
+        margin-left: 2px;
+        font-size: 10px;
+      }
+
+      .btn-install .ib-star {
+        font-size: 10.5px;
+      }
+
+      .ga-hotspot {
+        flex: 0 0 14px;
+        width: 14px;
+        margin: 0 auto 0 2px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .header-inner {
+        padding: 6px 8px;
+      }
+
+      .header-links {
+        gap: 2px;
+      }
+
+      .btn-icon {
+        padding: 3px 3px;
+        font-size: 9.5px;
+      }
+
+      .btn-store {
+        padding: 3px 3px;
+      }
+
+      .btn-store .bs-ico {
+        width: 11px;
+        height: 11px;
+      }
+
+      .btn-install {
+        padding: 3px 3px;
+      }
+
+      .btn-install .ib-label {
+        margin-left: 1px;
+        font-size: 9.5px;
+      }
+
+      .btn-install .ib-star {
+        font-size: 10px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3289,6 +3411,7 @@
       <button type="button" class="ga-hotspot" id="gaHotspot" aria-hidden="true" tabindex="-1"></button>
       <div class="header-links">
         <button type="button" class="btn-icon btn-install" id="installBtn" aria-haspopup="dialog" aria-controls="installModal" title="즐겨찾기·홈 화면에 추가"><span class="ib-star" aria-hidden="true">⭐</span><span class="ib-label">홈추가</span></button>
+        <a href="https://www.youtube.com/@jiniekdrama" target="_blank" rel="noopener noreferrer" class="btn-icon btn-kdrama" id="headerKdramaBtn" aria-label="유튜브 지니 K-드라마 채널 열기">🎬 K드라마</a>
         <a href="https://influencers.coupang.com/s/jenie_store" target="_blank" rel="noopener noreferrer" class="btn-icon btn-store" id="headerStoreBtn" aria-label="쿠팡 인플루언서 스토어 열기"><svg class="bs-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5.5" fill="#ffffff"/><path d="M18.51 17.46A8.5 8.5 0 0 1 9.09 19.99" fill="none" stroke="#1E6FE0" stroke-width="3.6" stroke-linecap="round"/><path d="M9.09 19.99A8.5 8.5 0 0 1 3.5 12" fill="none" stroke="#00A862" stroke-width="3.6" stroke-linecap="round"/><path d="M3.5 12A8.5 8.5 0 0 1 9.09 4.01" fill="none" stroke="#F5A300" stroke-width="3.6" stroke-linecap="round"/><path d="M9.09 4.01A8.5 8.5 0 0 1 18.51 6.54" fill="none" stroke="#E52528" stroke-width="3.6" stroke-linecap="round"/></svg><span class="bs-label"><span class="bs-long">쿠팡 스토어</span><span class="bs-short">쿠팡</span></span></a>
         <a href="https://open.kakao.com/o/ghP8bkXi" target="_blank" class="btn-icon" rel="noopener">💬 카톡방</a>
         <a href="https://blog.naver.com/geniehd68" target="_blank" class="btn-icon" rel="noopener">📝 블로그</a>
@@ -11110,6 +11233,46 @@
       return pinned.concat(list.filter(item => !item.pinned));
     }
 
+    // 🔀 '전체' 탭 골고루 섞기 — 카테고리 버튼 순서대로 한 바퀴에 1개씩 (라운드 로빈)
+    const ROUND_ROBIN_SHOPS = ["kakao", "coupang", "toss", "naver", "travel", "cheonhaemu"];
+
+    function roundRobinAll(list) {
+      // 1) 상단 고정 6개는 PINNED_ORDER 순서 그대로 맨 앞에
+      const pinned = list.filter(item => item.pinned);
+      pinned.sort((a, b) => {
+        const ai = PINNED_ORDER.indexOf(a.id);
+        const bi = PINNED_ORDER.indexOf(b.id);
+        return (ai === -1 ? PINNED_ORDER.length : ai) - (bi === -1 ? PINNED_ORDER.length : bi);
+      });
+      // 2) 비고정 상품은 쇼핑몰별 큐로 나눠(원래 순서 유지) 한 바퀴마다 각 큐에서 1개씩
+      const shopOrder = ROUND_ROBIN_SHOPS.slice();
+      for (const item of list) {
+        if (!shopOrder.includes(item.shop)) shopOrder.push(item.shop);
+      }
+      const queues = new Map(shopOrder.map(shop => [shop, []]));
+      for (const item of list) {
+        if (!item.pinned) queues.get(item.shop).push(item);
+      }
+      const pos = new Map(shopOrder.map(shop => [shop, 0]));
+      const rest = [];
+      let remaining = list.length - pinned.length;
+      while (remaining > 0) {
+        let took = false;
+        for (const shop of shopOrder) {
+          const q = queues.get(shop);
+          const i = pos.get(shop);
+          if (i < q.length) {
+            rest.push(q[i]);
+            pos.set(shop, i + 1);
+            remaining--;
+            took = true;
+          }
+        }
+        if (!took) break;
+      }
+      return pinned.concat(rest);
+    }
+
     function filterProducts() {
       const q = normalizeQuery(searchQuery);
 
@@ -11126,7 +11289,9 @@
 
       // 탭 목록 — 전체 / 제휴사별 / 꿀팁 (📌 고정 상품은 맨 위)
       if (!q) {
-        let list = currentShop === "all" ? products : products.filter(item => item.shop === currentShop);
+        // '전체' 탭: 고정 6개 아래는 6개 쇼핑몰을 골고루 번갈아 섞는다
+        if (currentShop === "all") return roundRobinAll(products);
+        let list = products.filter(item => item.shop === currentShop);
         if (currentShop === "travel" && currentRegion !== "all") {
           list = list.filter(item => item.region === currentRegion);
         }

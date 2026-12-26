@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2563eb">
+  <title>운영 통계 | 지니의 핫딜</title>
+  <!--
+    지니의 핫딜 · 운영자 전용 클릭 통계 대시보드 (4단계)
+    · Supabase Auth(이메일+비밀번호)로 로그인한 운영자만 get_admin_stats RPC를 호출할 수 있습니다.
+    · data/config.json 의 공개 supabase.url / supabase.anonKey(anon public 키)만 사용합니다.
+    · service_role 등 비밀 키는 이 파일에 절대 넣지 않습니다.
+    · 비밀번호는 저장하지 않으며, 세션 토큰만 브라우저 sessionStorage(탭을 닫으면 삭제)에 보관합니다.
+    · ?demo=1 로 열면 로컬 mock 데이터로 화면만 미리 볼 수 있습니다(네트워크 요청 없음).
+  -->
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #f43f5e;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+    [hidden] { display: none !important; }
+    button { font-family: inherit; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 14px calc(28px + env(safe-area-inset-bottom, 0px)); }
+
+    /* ── 로그인 화면 ── */
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px 14px; }
+    .login-card {
+      width: 100%; max-width: 400px; background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 26px 22px 22px; box-shadow: var(--shadow-md);
+    }
+    .login-badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--primary-light);
+      color: var(--primary-dark); font-size: 11.5px; font-weight: 800; margin-bottom: 10px;
+    }
+    .login-card h1 { font-size: 20px; margin: 0 0 4px; letter-spacing: -0.4px; }
+    .login-sub { font-size: 13px; color: var(--text-muted); margin: 0 0 18px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: #334155; }
+    .field input {
+      width: 100%; padding: 12px 12px; border: 1px solid #cbd5e1; border-radius: 12px;
+      font-size: 15px; font-family: inherit; background: #fff; color: var(--text);
+    }
+    .field input:focus { outline: 2px solid rgba(37, 99, 235, 0.35); border-color: var(--primary); }
+    .btn-primary {
+      width: 100%; padding: 13px 14px; border: 0; border-radius: 12px; background: var(--primary); color: #fff;
+      font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 20px -12px rgba(37, 99, 235, 0.9);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { opacity: 0.6; cursor: default; }
+    .login-err {
+      margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca;
+      color: #b91c1c; font-size: 12.5px; font-weight: 600;
+    }
+    .login-note { margin: 14px 0 0; font-size: 11.5px; color: var(--text-muted); line-height: 1.6; }
+    .login-foot { margin-top: 14px; text-align: center; }
+    .link-btn { background: none; border: 0; color: var(--primary); font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; padding: 6px 8px; }
+
+    /* ── 대시보드 상단 ── */
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .topbar h1 { font-size: 19px; margin: 0; letter-spacing: -0.4px; }
+    .topbar-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ghost-btn {
+      display: inline-flex; align-items: center; gap: 4px; padding: 8px 11px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; color: #334155; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; text-decoration: none; white-space: nowrap;
+    }
+    .ghost-btn:hover { background: #f1f5f9; }
+    .ghost-btn:disabled { opacity: 0.55; cursor: default; }
+
+    .range-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .seg { display: inline-flex; padding: 3px; border-radius: 12px; background: #e2e8f0; gap: 2px; }
+    .seg button {
+      padding: 8px 16px; border: 0; border-radius: 9px; background: transparent; color: #475569;
+      font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .seg button.active { background: #fff; color: var(--primary-dark); box-shadow: var(--shadow-sm); }
+    .range-label { font-size: 11.5px; color: var(--text-muted); }
+
+    .demo-banner {
+      margin-bottom: 12px; padding: 9px 12px; border-radius: 12px; background: #fef9c3; border: 1px solid #fde68a;
+      color: #854d0e; font-size: 12.5px; font-weight: 700;
+    }
+
+    /* ── KPI 카드 ── */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 14px 12px; box-shadow: var(--shadow-sm); min-width: 0;
+    }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .kpi-value { font-size: 26px; font-weight: 900; letter-spacing: -0.8px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .kpi-value small { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-left: 2px; }
+    .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+    .kpi.k-primary { background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%); border-color: #bfdbfe; }
+    .kpi.k-primary .kpi-value { color: var(--primary-dark); }
+
+    /* ── 카드 섹션 ── */
+    .panel {
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 14px 16px; box-shadow: var(--shadow-sm); margin-bottom: 14px; min-width: 0;
+    }
+    .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .panel-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.3px; margin: 0; }
+    .panel-meta { font-size: 11.5px; color: var(--text-muted); }
+    .empty { padding: 18px 8px; text-align: center; font-size: 12.5px; color: var(--text-muted); }
+
+    /* ── 일별 막대 그래프 (순수 CSS) ── */
+    .chart {
+      display: flex; align-items: flex-end; gap: 3px; height: 168px; padding: 20px 0 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .bar-col { flex: 1 1 0%; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
+    .bar-val {
+      font-size: 9.5px; font-weight: 800; color: var(--primary-dark); line-height: 1; margin-bottom: 2px;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .bar {
+      width: 100%; max-width: 26px; min-height: 2px; border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+      transition: height 0.25s ease;
+    }
+    .bar-col.is-today .bar { background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%); }
+    .bar-col.is-zero .bar { background: #e2e8f0; }
+    .bar-col:hover .bar { filter: brightness(1.08); }
+    .chart-labels { display: flex; gap: 3px; margin-top: 4px; }
+    .chart-labels span { flex: 1 1 0%; min-width: 0; text-align: center; font-size: 9px; color: var(--text-muted); white-space: nowrap; overflow: visible; }
+    .chart-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 11px; color: var(--text-muted); }
+
+    /* ── 제휴사별 비중 바 ── */
+    .src-row { display: grid; grid-template-columns: 68px 1fr 86px; align-items: center; gap: 10px; padding: 5px 0; }
+    .src-name { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .src-track { display: block; height: 12px; border-radius: 999px; background: #f1f5f9; overflow: hidden; }
+    .src-fill { display: block; height: 12px; border-radius: 999px; min-width: 2px; transition: width 0.25s ease; }
+    .src-num { font-size: 12px; color: #334155; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .src-num b { font-weight: 800; }
+    .src-num small { color: var(--text-muted); font-weight: 600; }
+
+    /* ── TOP 10 표 ── */
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.top-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .top-tbl th { text-align: left; font-size: 11px; color: var(--text-muted); font-weight: 700; padding: 6px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .top-tbl td { padding: 9px 6px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    .top-tbl tr:last-child td { border-bottom: 0; }
+    .top-tbl th:nth-child(1), .top-tbl td:nth-child(1) { width: 32px; text-align: center; }
+    .top-tbl th:nth-child(4), .top-tbl td:nth-child(4) { text-align: right; white-space: nowrap; }
+    .rank-badge {
+      display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 8px;
+      background: #f1f5f9; color: #475569; font-size: 11.5px; font-weight: 800;
+    }
+    .rank-badge.r1 { background: #fef3c7; color: #b45309; }
+    .rank-badge.r2 { background: #e2e8f0; color: #475569; }
+    .rank-badge.r3 { background: #ffedd5; color: #c2410c; }
+    .prod-title { font-weight: 700; color: var(--text); line-height: 1.35; }
+    .prod-id { font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
+    .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; background: #f1f5f9; color: #475569; }
+    .cnt-cell { font-weight: 900; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+    /* ── 출석 현황 ── */
+    .att-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .att-stat { flex: 1 1 120px; padding: 10px 12px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); min-width: 0; }
+    .att-stat b { display: block; font-size: 20px; font-weight: 900; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+    .att-stat span { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+    .att-row { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-bottom: 1px solid #f1f5f9; font-size: 12.5px; }
+    .att-row:last-child { border-bottom: 0; }
+    .att-row .nick { flex: 1; min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .att-row .days { font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
+
+    .footer-note { font-size: 11px; color: #94a3b8; text-align: center; margin-top: 18px; line-height: 1.6; }
+
+    .loading-mask { position: fixed; inset: 0; background: rgba(248, 250, 252, 0.65); display: flex; align-items: center; justify-content: center; z-index: 50; }
+    .loading-box { padding: 12px 18px; border-radius: 12px; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-md); font-size: 13px; font-weight: 700; color: #334155; }
+
+    /* ── 모바일 ── */
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-value { font-size: 23px; }
+    }
+    @media (max-width: 430px) {
+      .wrap { padding: 14px 10px 24px; }
+      .panel { padding: 12px 11px 14px; border-radius: 14px; }
+      .kpi { padding: 11px 11px 10px; border-radius: 14px; }
+      .kpi-label { font-size: 11px; }
+      .kpi-value { font-size: 21px; }
+      .topbar h1 { font-size: 17px; }
+      .seg button { padding: 8px 11px; font-size: 12.5px; }
+      .src-row { grid-template-columns: 52px 1fr 74px; gap: 6px; }
+      .src-name { font-size: 11.5px; }
+      .src-num { font-size: 11px; }
+      .chart { height: 140px; gap: 2px; }
+      .chart-labels { gap: 2px; }
+      .chart-labels span { font-size: 8px; }
+      .bar-val { font-size: 8.5px; }
+      .top-tbl { font-size: 12px; }
+      .top-tbl td, .top-tbl th { padding: 8px 4px; }
+      .prod-title { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═════════ 로그인 화면 ═════════ -->
+  <div class="login-wrap" id="loginView">
+    <div class="login-card">
+      <span class="login-badge">운영자 전용</span>
+      <h1>📊 지니의 핫딜 운영 통계</h1>
+      <p class="login-sub">클릭 통계·제휴사 비중·출석 현황을 한눈에 봅니다.</p>
+      <form id="loginForm" autocomplete="on" novalidate>
+        <div class="field">
+          <label for="loginEmail">운영자 이메일</label>
+          <input type="email" id="loginEmail" name="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="name@example.com" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">비밀번호</label>
+          <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="비밀번호" required>
+        </div>
+        <button type="submit" class="btn-primary" id="loginSubmit">로그인</button>
+        <div class="login-err" id="loginErr" role="alert" hidden></div>
+      </form>
+      <p class="login-note">
+        · Supabase에 등록된 <b>운영자 계정</b>으로만 로그인할 수 있어요.<br>
+        · 비밀번호는 저장하지 않고, 로그인 세션은 이 탭을 닫으면 사라져요.<br>
+        · 이 페이지는 검색엔진에 노출되지 않아요(noindex).
+      </p>
+      <div class="login-foot">
+        <a class="link-btn" href="./">← 홈페이지로 돌아가기</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════ 대시보드 ═════════ -->
+  <div class="wrap" id="dashView" hidden>
+    <div class="topbar">
+      <div>
+        <h1>📊 지니의 핫딜 운영 통계</h1>
+        <div class="topbar-sub" id="dashSub">불러오는 중…</div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="ghost-btn" id="refreshBtn">🔄 새로고침</button>
+        <button type="button" class="ghost-btn" id="logoutBtn">🚪 로그아웃</button>
+        <a class="ghost-btn" href="./">🏠 홈으로</a>
+      </div>
+    </div>
+
+    <div class="demo-banner" id="demoBanner" hidden>🧪 미리보기(데모) 화면입니다 — 아래 숫자는 실제 데이터가 아닌 예시예요.</div>
+    <div class="login-err" id="dashErr" role="alert" hidden></div>
+
+    <div class="range-row">
+      <div class="seg" role="tablist" aria-label="조회 기간">
+        <button type="button" class="seg-btn" data-days="1" role="tab" aria-selected="false">오늘</button>
+        <button type="button" class="seg-btn" data-days="7" role="tab" aria-selected="false">7일</button>
+        <button type="button" class="seg-btn active" data-days="30" role="tab" aria-selected="true">30일</button>
+      </div>
+      <span class="range-label" id="rangeLabel"></span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi k-primary">
+        <div class="kpi-label">오늘 클릭</div>
+        <div class="kpi-value" id="kpiToday">–</div>
+        <div class="kpi-sub" id="kpiTodaySub">오늘 00:00 ~ 지금 (KST)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">어제 클릭</div>
+        <div class="kpi-value" id="kpiYesterday">–</div>
+        <div class="kpi-sub">어제 하루 (KST)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" id="kpiPeriodLabel">기간 총 클릭</div>
+        <div class="kpi-value" id="kpiPeriod">–</div>
+        <div class="kpi-sub" id="kpiPeriodSub"></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">출석 참여자 수</div>
+        <div class="kpi-value" id="kpiAttendance">–<small>명</small></div>
+        <div class="kpi-sub" id="kpiAttendanceSub">이번 달</div>
+      </div>
+    </div>
+
+    <section class="panel" aria-labelledby="dailyTitle">
+      <div class="panel-head">
+        <h2 class="panel-title" id="dailyTitle">📈 일별 클릭 추이</h2>
+        <span class="panel-meta" id="dailyMeta"></span>
+      </div>
+      <div id="dailyChart"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="srcTitle">
+      <div class="panel-head">
+        <h2 class="panel-title" id="srcTitle">🧩 제휴사별 클릭 비중</h2>
+        <span class="panel-meta" id="srcMeta"></span>
+      </div>
+      <div id="srcChart"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="topTitle">
+      <div class="panel-head">
+        <h2 class="panel-title" id="topTitle">🔥 TOP 10 클릭 상품</h2>
+        <span class="panel-meta" id="topMeta"></span>
+      </div>
+      <div class="tbl-wrap" id="topTable"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="attTitle">
+      <div class="panel-head">
+        <h2 class="panel-title" id="attTitle">🏆 월간 출석왕 현황</h2>
+        <span class="panel-meta" id="attMeta"></span>
+      </div>
+      <div id="attBox"></div>
+    </section>
+
+    <p class="footer-note">지니의 핫딜 운영자 전용 페이지 · anon 공개 키로 로그인 세션만 사용하며 비밀 키는 포함하지 않습니다.<br>집계 기준: 한국 시간(Asia/Seoul) 00:00 ~ 24:00</p>
+  </div>
+
+  <div class="loading-mask" id="loadingMask" hidden><div class="loading-box">불러오는 중…</div></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var $ = function (id) { return document.getElementById(id); };
+    var CFG = { url: '', anonKey: '' };
+    var SESSION_KEY = 'admin_sb_session_v1';
+    var state = { days: 30, data: null, demo: false, email: '' };
+
+    var SOURCE_COLORS = {
+      '쿠팡': '#dc2626', '토스': '#2563eb', '네이버': '#16a34a', '카카오': '#ca8a04',
+      '여행': '#0369a1', '천해무': '#0d9488', '꿀팁': '#7c3aed', '기타': '#64748b'
+    };
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function fmtNum(n) {
+      var v = Number(n || 0);
+      return isFinite(v) ? v.toLocaleString('ko-KR') : '0';
+    }
+    function show(el, on) { if (el) el.hidden = !on; }
+    function setErr(el, msg) { if (!el) return; el.textContent = msg || ''; el.hidden = !msg; }
+
+    // ── 데모(미리보기) 데이터 — 실제 데이터 아님 ──
+    function buildDemoData(days) {
+      var today = new Date();
+      function ymd(d) {
+        var m = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
+        return d.getFullYear() + '-' + m + '-' + dd;
+      }
+      var daily = [], seed = 7;
+      function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+      for (var i = days - 1; i >= 0; i--) {
+        var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+        var base = days === 1 ? 18 : 12 + Math.round(rnd() * 16);
+        daily.push({ date: ymd(d), count: base });
+      }
+      daily[daily.length - 1].count = 24;
+      var yest = daily.length > 1 ? daily[daily.length - 2].count : 17;
+      var period = daily.reduce(function (a, x) { return a + x.count; }, 0);
+      var srcBase = [
+        { source: '쿠팡', count: Math.round(period * 0.38) },
+        { source: '토스', count: Math.round(period * 0.17) },
+        { source: '네이버', count: Math.round(period * 0.15) },
+        { source: '카카오', count: Math.round(period * 0.12) },
+        { source: '여행', count: Math.round(period * 0.09) },
+        { source: '천해무', count: Math.round(period * 0.09) }
+      ];
+      var sum = srcBase.reduce(function (a, x) { return a + x.count; }, 0);
+      srcBase.forEach(function (s) { s.pct = Math.round(s.count * 1000 / Math.max(1, sum)) / 10; });
+      return {
+        ok: true, days: days, today: daily[daily.length - 1].date, start_date: daily[0].date,
+        generated_at: ymd(today) + 'T20:00:00',
+        kpi: { today_clicks: 24, yesterday_clicks: yest, period_clicks: period, period_days: days, attendance_participants: 5 },
+        sources: srcBase,
+        daily: daily,
+        top_products: [
+          { rank: 1, product_id: '쿠팡 355', title: '레인보우샵 과탄산소다 베이직 3kg', source: '쿠팡', count: Math.max(3, Math.round(period * 0.14)) },
+          { rank: 2, product_id: '토스 023', title: '토스쇼핑 오늘의 특가 선풍기', source: '토스', count: Math.max(3, Math.round(period * 0.11)) },
+          { rank: 3, product_id: '네이버 198', title: '네이버쇼핑 계란찜기 미니', source: '네이버', count: Math.max(2, Math.round(period * 0.09)) },
+          { rank: 4, product_id: '카톡 085', title: '카카오톡 선물하기 캐릭터 텀블러', source: '카카오', count: Math.max(2, Math.round(period * 0.08)) },
+          { rank: 5, product_id: '여행 013', title: '일본 오사카 자유여행 3박4일', source: '여행', count: Math.max(2, Math.round(period * 0.07)) },
+          { rank: 6, product_id: '천해무 301', title: '천해무 다시팩 15gX10개입', source: '천해무', count: Math.max(1, Math.round(period * 0.06)) },
+          { rank: 7, product_id: '쿠팡 101', title: '쿠팡 101 겨울 이불 특가', source: '쿠팡', count: Math.max(1, Math.round(period * 0.05)) },
+          { rank: 8, product_id: '토스 005', title: '토스쇼핑 5번 상품', source: '토스', count: Math.max(1, Math.round(period * 0.04)) },
+          { rank: 9, product_id: '네이버 113', title: '네이버쇼핑 주방용품 113', source: '네이버', count: Math.max(1, Math.round(period * 0.03)) },
+          { rank: 10, product_id: '카톡 012', title: '카카오톡 선물하기 12번 상품', source: '카카오', count: Math.max(1, Math.round(period * 0.02)) }
+        ],
+        attendance: {
+          month: daily[daily.length - 1].date.slice(0, 7), total_participants: 5, month_checkins: 43, registered_total: 7,
+          top: [
+            { rank: 1, nickname: '지니는 가는중', days: 14 },
+            { rank: 2, nickname: '핫딜요정', days: 11 },
+            { rank: 3, nickname: '알뜰소비왕', days: 9 },
+            { rank: 4, nickname: '월요일의쇼핑', days: 6 },
+            { rank: 5, nickname: '쿠팡지기', days: 3 }
+          ]
+        }
+      };
+    }
+
+    // ── 설정 로드 (공개 supabase url + anonKey 만) ──
+    function loadConfig() {
+      return fetch('./data/config.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('config ' + r.status); return r.json(); })
+        .then(function (cfg) {
+          var sb = (cfg && cfg.supabase) || {};
+          CFG.url = String(sb.url || '').replace(/\/+$/, '');
+          CFG.anonKey = sb.anonKey || '';
+          if (!CFG.url || !CFG.anonKey) throw new Error('Supabase 설정이 비어 있어요.');
+          return CFG;
+        });
+    }
+
+    // ── 세션 (sessionStorage — 탭을 닫으면 사라진다. 비밀번호는 저장하지 않음) ──
+    function getSession() {
+      try {
+        var s = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+        if (s && s.access_token) return s;
+      } catch (e) {}
+      return null;
+    }
+    function setSession(s) {
+      try { if (s) sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); else sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+    }
+
+    function authRequest(path, body, token) {
+      return fetch(CFG.url + path, {
+        method: 'POST',
+        headers: {
+          'apikey': CFG.anonKey,
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + (token || CFG.anonKey)
+        },
+        body: JSON.stringify(body || {})
+      }).then(function (r) {
+        return r.text().then(function (txt) {
+          var j = null;
+          try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
+          return { status: r.status, ok: r.ok, json: j };
+        });
+      });
+    }
+
+    function signIn(email, password) {
+      return authRequest('/auth/v1/token?grant_type=password', { email: email, password: password }).then(function (res) {
+        if (!res.ok || !res.json || !res.json.access_token) {
+          var msg = (res.json && (res.json.error_description || res.json.msg || res.json.error)) || '';
+          if (res.status === 400 && /invalid login credentials/i.test(msg)) throw new Error('이메일 또는 비밀번호가 올바르지 않아요.');
+          if (res.status === 400 && /email not confirmed/i.test(msg)) throw new Error('이메일 인증이 아직 완료되지 않았어요.');
+          if (res.status === 429) throw new Error('로그인 시도가 너무 많아요. 잠시 후 다시 시도해 주세요.');
+          throw new Error('로그인하지 못했어요. (' + res.status + (msg ? ' · ' + msg : '') + ')');
+        }
+        var j = res.json;
+        var s = {
+          access_token: j.access_token, refresh_token: j.refresh_token,
+          expires_at: Date.now() + (Number(j.expires_in || 3600) * 1000),
+          email: (j.user && j.user.email) || email
+        };
+        setSession(s);
+        return s;
+      });
+    }
+
+    function refreshSession(s) {
+      if (!s || !s.refresh_token) return Promise.reject(new Error('no refresh token'));
+      return authRequest('/auth/v1/token?grant_type=refresh_token', { refresh_token: s.refresh_token }).then(function (res) {
+        if (!res.ok || !res.json || !res.json.access_token) throw new Error('refresh failed');
+        var j = res.json;
+        var ns = {
+          access_token: j.access_token, refresh_token: j.refresh_token || s.refresh_token,
+          expires_at: Date.now() + (Number(j.expires_in || 3600) * 1000),
+          email: (j.user && j.user.email) || s.email
+        };
+        setSession(ns);
+        return ns;
+      });
+    }
+
+    function signOut() {
+      var s = getSession();
+      var done = function () { setSession(null); };
+      if (!s) { done(); return Promise.resolve(); }
+      return fetch(CFG.url + '/auth/v1/logout', {
+        method: 'POST', headers: { 'apikey': CFG.anonKey, 'Authorization': 'Bearer ' + s.access_token }
+      }).catch(function () {}).then(done, done);
+    }
+
+    // ── 통계 RPC 호출 (get_admin_stats) ──
+    function fetchStats(days) {
+      var s = getSession();
+      if (!s) return Promise.reject({ code: 'NO_SESSION' });
+      function call(sess) {
+        return fetch(CFG.url + '/rest/v1/rpc/get_admin_stats', {
+          method: 'POST',
+          headers: {
+            'apikey': CFG.anonKey,
+            'Authorization': 'Bearer ' + sess.access_token,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ p_days: days })
+        }).then(function (r) {
+          return r.text().then(function (txt) {
+            var j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
+            return { status: r.status, ok: r.ok, json: j };
+          });
+        });
+      }
+      var p = call(s);
+      return p.then(function (res) {
+        if (res.status === 401 && s.refresh_token) {
+          return refreshSession(s).then(function (ns) { return call(ns); });
+        }
+        return res;
+      }).then(function (res) {
+        if (!res.ok || !res.json || res.json.ok !== true) {
+          var msg = (res.json && (res.json.message || res.json.error_description || res.json.msg)) || '';
+          if (res.status === 401) {
+            if (/NOT_ALLOWED/i.test(msg)) { setSession(null); throw new Error('이 계정은 운영자 허용 목록에 없어요.'); }
+            if (/NOT_AUTHENTICATED/i.test(msg)) { setSession(null); throw new Error('로그인이 만료됐어요. 다시 로그인해 주세요.'); }
+            if (/permission denied/i.test(msg)) { setSession(null); throw new Error('로그인이 필요해요. 다시 로그인해 주세요.'); }
+            setSession(null); throw new Error('로그인이 만료됐어요. 다시 로그인해 주세요.');
+          }
+          if (res.status === 403 || /NOT_ALLOWED/i.test(msg)) throw new Error('이 계정은 운영자 허용 목록에 없어요.');
+          throw new Error('통계를 불러오지 못했어요. (' + res.status + (msg ? ' · ' + msg : '') + ')');
+        }
+        return res.json;
+      });
+    }
+
+    // ── 화면 전환 ──
+    function showLogin(msg) {
+      show($('dashView'), false);
+      show($('loginView'), true);
+      setErr($('loginErr'), msg || '');
+      var pw = $('loginPassword'); if (pw) pw.value = '';
+    }
+    function showDash() {
+      show($('loginView'), false);
+      show($('dashView'), true);
+    }
+    function setLoading(on) { show($('loadingMask'), on); }
+
+    // ── 렌더링 ──
+    function render(d) {
+      state.data = d;
+      if (!d || !d.ok) return;
+
+      var kpi = d.kpi || {};
+      $('kpiToday').textContent = fmtNum(kpi.today_clicks);
+      $('kpiYesterday').textContent = fmtNum(kpi.yesterday_clicks);
+      $('kpiPeriod').textContent = fmtNum(kpi.period_clicks);
+      $('kpiPeriodLabel').textContent = '기간 총 클릭';
+      $('kpiPeriodSub').textContent = (d.start_date || '') + ' ~ ' + (d.today || '') + ' (' + (d.days || state.days) + '일)';
+      $('kpiAttendance').innerHTML = fmtNum(kpi.attendance_participants) + '<small>명</small>';
+      $('kpiAttendanceSub').textContent = (d.attendance && d.attendance.month ? d.attendance.month + ' · ' : '') + '이번 달 출석 참여자';
+
+      $('dashSub').textContent = '기준 ' + (d.today || '') + ' · 집계 시각 ' + String(d.generated_at || '').replace('T', ' ');
+      $('rangeLabel').textContent = state.demo ? '데모' : '';
+
+      renderDaily(d);
+      renderSources(d);
+      renderTop(d);
+      renderAttendance(d);
+    }
+
+    function shortDate(s) { return String(s || '').slice(5).replace('-', '/'); }
+
+    function renderDaily(d) {
+      var daily = Array.isArray(d.daily) ? d.daily : [];
+      var box = $('dailyChart');
+      if (!daily.length) {
+        box.innerHTML = '<div class="empty">아직 기록된 클릭이 없어요.</div>';
+        $('dailyMeta').textContent = '';
+        return;
+      }
+      var max = daily.reduce(function (a, x) { return Math.max(a, Number(x.count) || 0); }, 0);
+      var total = daily.reduce(function (a, x) { return a + (Number(x.count) || 0); }, 0);
+      var lastIdx = daily.length - 1;
+      var n = daily.length;
+      var valStep = n <= 7 ? 1 : (n <= 14 ? 2 : 5);   // 막대 위 숫자 표시 간격
+      var lblStep = n <= 7 ? 1 : (n <= 14 ? 2 : 5);   // x축 날짜 표시 간격 (마지막 날은 항상)
+
+      var cols = '<div class="chart" role="img" aria-label="일별 클릭 막대 그래프">';
+      for (var i = 0; i < n; i++) {
+        var x = daily[i];
+        var c = Number(x.count) || 0;
+        var h = max > 0 ? Math.max(c > 0 ? 4 : 1, Math.round(c * 100 / max)) : 1;
+        var isToday = i === lastIdx;
+        var cls = 'bar-col' + (isToday ? ' is-today' : '') + (c === 0 ? ' is-zero' : '');
+        var showVal = c > 0 && (isToday || (lastIdx - i) % valStep === 0) && (n <= 14 || (lastIdx - i) % 5 === 0);
+        cols += '<div class="' + cls + '" title="' + esc(x.date) + ' · ' + fmtNum(c) + '클릭">' +
+          (showVal ? '<span class="bar-val">' + fmtNum(c) + '</span>' : '') +
+          '<div class="bar" style="height:' + h + '%"></div></div>';
+      }
+      cols += '</div>';
+
+      var labels = '<div class="chart-labels" aria-hidden="true">';
+      for (var j = 0; j < n; j++) {
+        var showLbl = (lastIdx - j) % lblStep === 0 || (n > 14 && j === 0);
+        labels += '<span>' + (showLbl ? esc(shortDate(daily[j].date)) : '') + '</span>';
+      }
+      labels += '</div>';
+
+      box.innerHTML = cols + labels;
+      $('dailyMeta').textContent = (n === 1 ? '오늘' : '최근 ' + n + '일') + ' · 합계 ' + fmtNum(total) + ' · 하루 최대 ' + fmtNum(max);
+    }
+
+    function renderSources(d) {
+      var list = Array.isArray(d.sources) ? d.sources.slice() : [];
+      var box = $('srcChart');
+      var total = (d.kpi && d.kpi.period_clicks) || list.reduce(function (a, x) { return a + (Number(x.count) || 0); }, 0);
+      if (!list.length) {
+        box.innerHTML = '<div class="empty">이 기간에 기록된 클릭이 없어요.</div>';
+        $('srcMeta').textContent = '';
+        return;
+      }
+      list.sort(function (a, b) { return (b.count || 0) - (a.count || 0); });
+      var max = Math.max.apply(null, list.map(function (x) { return Number(x.count) || 0; }));
+      var html = '';
+      list.forEach(function (s) {
+        var cnt = Number(s.count) || 0;
+        var pct = (s.pct != null) ? Number(s.pct) : (total > 0 ? Math.round(cnt * 1000 / total) / 10 : 0);
+        var w = max > 0 ? Math.max(2, Math.round(cnt * 100 / max)) : 0;
+        var color = SOURCE_COLORS[s.source] || '#64748b';
+        html += '<div class="src-row">' +
+          '<span class="src-name">' + esc(s.source || '기타') + '</span>' +
+          '<span class="src-track"><span class="src-fill" style="width:' + w + '%;background:' + color + '"></span></span>' +
+          '<span class="src-num"><b>' + fmtNum(cnt) + '</b> <small>' + esc(pct) + '%</small></span>' +
+          '</div>';
+      });
+      box.innerHTML = html;
+      $('srcMeta').textContent = '합계 ' + fmtNum(total) + '클릭';
+    }
+
+    function renderTop(d) {
+      var list = Array.isArray(d.top_products) ? d.top_products : [];
+      var box = $('topTable');
+      if (!list.length) {
+        box.innerHTML = '<div class="empty">이 기간에 클릭된 상품이 아직 없어요.</div>';
+        $('topMeta').textContent = '';
+        return;
+      }
+      var rows = '';
+      list.forEach(function (p, i) {
+        var rank = Number(p.rank) || (i + 1);
+        var rcls = rank === 1 ? ' r1' : (rank === 2 ? ' r2' : (rank === 3 ? ' r3' : ''));
+        var color = SOURCE_COLORS[p.source] || '#64748b';
+        rows += '<tr>' +
+          '<td><span class="rank-badge' + rcls + '">' + esc(rank) + '</span></td>' +
+          '<td><div class="prod-title">' + esc(p.title || '(상품명 없음)') + '</div><div class="prod-id">' + esc(p.product_id || '') + '</div></td>' +
+          '<td><span class="chip" style="color:' + color + ';background:' + color + '1a">' + esc(p.source || '기타') + '</span></td>' +
+          '<td class="cnt-cell">' + fmtNum(p.count) + '</td>' +
+          '</tr>';
+      });
+      box.innerHTML = '<table class="top-tbl"><thead><tr><th>#</th><th>상품</th><th>제휴사</th><th>클릭</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      $('topMeta').textContent = '기간 내 클릭 수 순';
+    }
+
+    function renderAttendance(d) {
+      var a = (d && d.attendance) || {};
+      var box = $('attBox');
+      $('attMeta').textContent = a.month ? a.month + ' 기준' : '';
+      if (a.available === false) {
+        box.innerHTML = '<div class="empty">출석 현황을 불러오지 못했어요.</div>';
+        return;
+      }
+      var html = '<div class="att-summary">' +
+        '<div class="att-stat"><b>' + fmtNum(a.total_participants) + '명</b><span>이번 달 출석 참여자</span></div>' +
+        '<div class="att-stat"><b>' + fmtNum(a.month_checkins) + '회</b><span>이번 달 출석 수</span></div>' +
+        '<div class="att-stat"><b>' + fmtNum(a.registered_total) + '명</b><span>등록된 닉네임(전체)</span></div>' +
+        '</div>';
+      var top = Array.isArray(a.top) ? a.top : [];
+      if (!top.length) {
+        html += '<div class="empty">이번 달 출석 기록이 아직 없어요.</div>';
+      } else {
+        top.forEach(function (r) {
+          html += '<div class="att-row">' +
+            '<span class="rank-badge' + (Number(r.rank) === 1 ? ' r1' : (Number(r.rank) === 2 ? ' r2' : (Number(r.rank) === 3 ? ' r3' : ''))) + '">' + esc(r.rank) + '</span>' +
+            '<span class="nick">' + esc(r.nickname) + '</span>' +
+            '<span class="days">' + fmtNum(r.days) + '일</span>' +
+            '</div>';
+        });
+      }
+      box.innerHTML = html;
+    }
+
+    // ── 데이터 로드 & 기간 전환 ──
+    function loadAndRender(days, opts) {
+      state.days = days;
+      document.querySelectorAll('.seg-btn').forEach(function (b) {
+        var on = Number(b.dataset.days) === days;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      setErr($('dashErr'), '');
+      if (state.demo) { render(buildDemoData(days)); return Promise.resolve(); }
+      setLoading(true);
+      return fetchStats(days).then(function (data) {
+        render(data);
+      }).catch(function (err) {
+        var msg = (err && err.message) || '통계를 불러오지 못했어요.';
+        if (err && err.code === 'NO_SESSION') { showLogin('다시 로그인해 주세요.'); return; }
+        if (/로그인|허용 목록/.test(msg)) { showLogin(msg); return; }
+        setErr($('dashErr'), msg);
+      }).then(function () { setLoading(false); });
+    }
+
+    // ── 이벤트 ──
+    $('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = ($('loginEmail').value || '').trim();
+      var pw = $('loginPassword').value || '';
+      if (!email || !pw) { setErr($('loginErr'), '이메일과 비밀번호를 모두 입력해 주세요.'); return; }
+      setErr($('loginErr'), '');
+      var btn = $('loginSubmit');
+      btn.disabled = true; btn.textContent = '로그인 중…';
+      ensureConfig().then(function () { return signIn(email, pw); }).then(function (s) {
+        state.email = s.email || email;
+        showDash();
+        return loadAndRender(state.days);
+      }).catch(function (err) {
+        setErr($('loginErr'), (err && err.message) || '로그인하지 못했어요.');
+      }).then(function () {
+        btn.disabled = false; btn.textContent = '로그인';
+      });
+    });
+
+    $('refreshBtn').addEventListener('click', function () { loadAndRender(state.days); });
+
+    $('logoutBtn').addEventListener('click', function () {
+      setLoading(true);
+      ensureConfig().then(signOut).catch(function () {}).then(function () {
+        setLoading(false);
+        showLogin('로그아웃했어요.');
+      });
+    });
+
+    document.querySelectorAll('.seg-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = Number(b.dataset.days) || 30;
+        if (d === state.days && state.data) return;
+        loadAndRender(d);
+      });
+    });
+
+    var cfgPromise = null;
+    function ensureConfig() {
+      if (CFG.url && CFG.anonKey) return Promise.resolve(CFG);
+      if (!cfgPromise) cfgPromise = loadConfig().catch(function (e) { cfgPromise = null; throw e; });
+      return cfgPromise;
+    }
+
+    // ── 시작 ──
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('demo') === '1') {
+      state.demo = true;
+      show($('demoBanner'), true);
+      show($('logoutBtn'), false);
+      $('kpiTodaySub').textContent = '오늘 00:00 ~ 지금 (KST) · 데모';
+      showDash();
+      render(buildDemoData(30));
+      return;
+    }
+
+    // 세션이 남아 있으면 바로 대시보드 시도, 없으면 로그인 화면
+    var existing = getSession();
+    if (existing && existing.access_token) {
+      state.email = existing.email || '';
+      $('loginEmail').value = state.email;
+      showDash();
+      ensureConfig().then(function () { return loadAndRender(30); }).catch(function (err) {
+        showLogin((err && err.message) || '설정을 불러오지 못했어요.');
+      });
+    } else {
+      showLogin('');
+      ensureConfig().catch(function () { /* 로그인 시 다시 시도 */ });
+    }
+  })();
+  </script>
+</body>
+</html>

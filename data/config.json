@@ -7,6 +7,7 @@
   "metaDescription": "매일 검증된 최저가 핫딜과 스타들의 살림·쇼핑 루틴을 모았습니다. 쿠팡, 토스쇼핑, 네이버쇼핑, 카카오 선물하기 특가 모음.",
   "ogImage": "https://geniehd68.github.io/images/logo.png",
   "ga4Id": "G-HNPDRPNMMT",
+  "enableClickTracking": true,
   "contactEmail": "geniehd68@naver.com",
   "pinnedOrder": [
     "카톡 085",
@@ -87,6 +88,6 @@
   "footer": {
     "tagline": "지니의 핫딜 (geniehd68) · 매일 엄선한 알뜰 쇼핑 정보",
     "affiliateDisclosure": "본 사이트는 쿠팡 파트너스·쿠팡 인플루언서, 토스쇼핑 쉐어링크, 네이버 쇼핑 커넥트, 카카오톡 선물하기 큐레이터 제휴 활동을 진행하며, 판매 발생 시 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격 및 재고는 쇼핑몰 사정에 따라 실시간으로 변동될 수 있습니다.",
-    "privacyNote": "이 사이트는 회원가입이 없으며, 개인정보를 직접 수집·판매하지 않습니다. 보기 설정·찜한 상품·최근 본 상품은 이 브라우저(localStorage)에만 저장되고, 방문 통계는 Google Analytics(GA4)로 익명 집계됩니다. 출석체크에 입력한 닉네임과 기기 식별용 임의 토큰은 출석 순위 제공을 위해 Supabase에 저장됩니다."
+    "privacyNote": "이 사이트는 회원가입이 없으며, 개인정보를 직접 수집·판매하지 않습니다. 보기 설정·찜한 상품·최근 본 상품은 이 브라우저(localStorage)에만 저장되고, 방문 통계는 Google Analytics(GA4)로 익명 집계됩니다. 출석체크에 입력한 닉네임과 기기 식별용 임의 토큰은 출석 순위 제공을 위해 Supabase에 저장됩니다. 상품 카드 클릭 수는 익명 클릭 통계로만 Supabase에 저장됩니다."
   }
 }

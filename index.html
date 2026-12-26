@@ -989,6 +989,57 @@
       transform: translateY(1px);
     }
 
+    /* 출석체크 띠 카드 + 🤝 협업 버튼 한 줄 (왼쪽: 출석체크 flex:1, 오른쪽: 협업 버튼 고정폭) */
+    .att-band {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      width: 100%;
+      margin: 0 0 14px;
+    }
+
+    .att-band[hidden] {
+      display: none;
+    }
+
+    .att-band #attCta {
+      flex: 1 1 0%;
+      min-width: 0;
+      width: auto;
+      margin: 0;
+    }
+
+    .att-collab-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 10px 13px;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      background: #fffbeb;
+      color: #92400e;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .att-collab-btn:hover {
+      background: #fef3c7;
+      border-color: #fbbf24;
+    }
+
+    .att-collab-btn:active {
+      transform: translateY(1px);
+    }
+
     /* 재진입점: 섹션 제목 줄의 작은 알약 */
     .section-meta {
       display: inline-flex;
@@ -1885,10 +1936,21 @@
         font-size: 13.5px;
       }
 
+      .att-band {
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
       #attCta {
         padding: 8px 10px;
-        margin-bottom: 8px;
-        gap: 8px;
+        margin-bottom: 0;
+        gap: 6px;
+      }
+
+      .att-collab-btn {
+        padding: 8px 9px;
+        font-size: 11.5px;
+        border-radius: 10px;
       }
 
       .att-cta-txt b {
@@ -2610,6 +2672,23 @@
       border-radius: 14px;
       background: #ffffff;
       box-shadow: var(--shadow-sm);
+    }
+
+    /* 🤝 협업 버튼으로 이동했을 때 잠깐 은은하게 강조 */
+    @keyframes collabPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); background: #ffffff; }
+      18%  { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.26); background: #eff6ff; }
+      70%  { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16); background: #eff6ff; }
+      100% { box-shadow: var(--shadow-sm); background: #ffffff; }
+    }
+
+    .footer-collab.is-highlight {
+      border-color: #93c5fd;
+      animation: collabPulse 1.8s ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .footer-collab.is-highlight { animation: none; background: #eff6ff; border-color: #93c5fd; }
     }
 
     .footer-collab-title {
@@ -3763,14 +3842,17 @@
       <span>💡 <b>가격은 실시간으로 변동</b>될 수 있어 각 상품의 <b>실시간 특가 확인하기</b>에서 현재가·재고를 바로 확인하실 수 있습니다.</span>
     </div>
 
-    <!-- 📅 출석체크 띠 카드 (주 진입점: 버튼=모달 열기만, 링크·제휴 URL 없음) -->
-    <div class="att-cta" id="attCta" hidden>
-      <div class="att-cta-txt">
-        <b id="attCtaTitle">📅 오늘의 출석체크</b>
-        <span class="att-cta-full" id="attCtaFull">닉네임만 정하면 매일 1번, 이번 달 출석왕 TOP 10</span>
-        <span class="att-cta-short" id="attCtaShort">매일 1번 출석 · 이번 달 TOP 10</span>
+    <!-- 📅 출석체크 띠 카드 + 🤝 협업 버튼 (주 진입점: 버튼=모달 열기만, 링크·제휴 URL 없음) -->
+    <div class="att-band" id="attBand" hidden>
+      <div class="att-cta" id="attCta" hidden>
+        <div class="att-cta-txt">
+          <b id="attCtaTitle">📅 오늘의 출석체크</b>
+          <span class="att-cta-full" id="attCtaFull">닉네임만 정하면 매일 1번, 이번 달 출석왕 TOP 10</span>
+          <span class="att-cta-short" id="attCtaShort">매일 1번 출석 · 이번 달 TOP 10</span>
+        </div>
+        <button type="button" class="att-cta-btn" id="attOpenBtn" aria-haspopup="dialog" aria-controls="attModal">출석하기</button>
       </div>
-      <button type="button" class="att-cta-btn" id="attOpenBtn" aria-haspopup="dialog" aria-controls="attModal">출석하기</button>
+      <button type="button" class="att-collab-btn" id="attCollabBtn" aria-label="브랜드·업체 협업 제안으로 이동">🤝 협업</button>
     </div>
 
     <!-- 상단 배너 2종 (PC에서는 나란히 배치) -->
@@ -4362,6 +4444,39 @@
       } catch (err) { /* 통계 전송 실패는 무시 */ }
     }
 
+    // ── 자체 클릭 통계(4단계) — Supabase log_click RPC로 익명 클릭만 남긴다 ──
+    //  · data/config.json 의 enableClickTracking 이 true 일 때만 동작
+    //  · 실패해도 페이지 동작·링크 이동·GA4·recent_ids_v1 저장에는 어떤 영향도 없다 (fire-and-forget)
+    //  · anon 공개 키만 사용, 개인정보(IP·쿠키·기기ID)는 보내지 않는다
+    var CLICK_SOURCE_LABEL = { coupang: '쿠팡', toss: '토스', naver: '네이버', kakao: '카카오', travel: '여행', cheonhaemu: '천해무', tips: '꿀팁' };
+    var clickTrackTarget = null;
+    function getClickTrackTarget() {
+      if (clickTrackTarget !== null) return clickTrackTarget;
+      var cfg = window.__SITE_CONFIG || {};
+      var sb = cfg.supabase || {};
+      if (!cfg.enableClickTracking || !sb.url || !sb.anonKey) { clickTrackTarget = false; return false; }
+      clickTrackTarget = { endpoint: String(sb.url).replace(/\/+$/, '') + '/rest/v1/rpc/log_click', anonKey: sb.anonKey };
+      return clickTrackTarget;
+    }
+    function logClick(id, shop, shopName, title) {
+      try {
+        var t = getClickTrackTarget();
+        if (!t || !id) return;
+        var payload = JSON.stringify({
+          p_product_id: String(id).slice(0, 64),
+          p_source: CLICK_SOURCE_LABEL[shop] || shopName || '기타',
+          p_title: String(title || '').slice(0, 160),
+          p_device: /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') ? 'mobile' : 'desktop'
+        });
+        fetch(t.endpoint, {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'apikey': t.anonKey, 'Authorization': 'Bearer ' + t.anonKey, 'Content-Type': 'application/json' },
+          body: payload
+        }).catch(function () {});
+      } catch (err) { /* 클릭 통계 실패는 조용히 무시 */ }
+    }
+
     function copyItemLink(title, link, id, shop, shopName) {
       trackGa('product_click', {
         product_id: id,
@@ -4478,7 +4593,26 @@
         platform: buy.dataset.gaShopName || buy.dataset.gaShop || '',
         click_action: 'buy_link'
       });
+      // 자체 클릭 통계(4단계): Supabase log_click — 비동기·fire-and-forget, 실패해도 조용히 무시
+      logClick(buy.dataset.gaId || '', buy.dataset.gaShop || '', buy.dataset.gaShopName || '', buy.dataset.gaTitle || '');
     });
+
+    // 🤝 협업 버튼(출석체크 배너 줄 오른쪽) → 하단 '브랜드·업체 협업 제안' 박스로 부드럽게 이동 + 잠깐 강조
+    (function () {
+      var collabBtn = document.getElementById('attCollabBtn');
+      if (!collabBtn) return;
+      collabBtn.addEventListener('click', function () {
+        var box = document.querySelector('.footer-collab');
+        if (!box) return;
+        try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        catch (err) { box.scrollIntoView(); }
+        box.classList.remove('is-highlight');
+        void box.offsetWidth;   // 강조 애니메이션 재시작
+        box.classList.add('is-highlight');
+        window.setTimeout(function () { box.classList.remove('is-highlight'); }, 1900);
+        trackGa('collab_click', { from: 'att_band' });
+      });
+    })();
 
     // Check URL parameters (e.g. ?shop=toss or ?q=021)
     function applyUrlParams() {
@@ -5230,6 +5364,8 @@
       function refreshEntrypoints() {
         if (!cta || !pill) return;
         cta.hidden = false;
+        var band = document.getElementById('attBand');
+        if (band) band.hidden = false;
         pill.hidden = false;
         var done = !!currentNick && storeGet(K_DATE) === attKstToday();
         pill.textContent = done ? TXT.pillDone : TXT.pill;

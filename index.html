@@ -3008,9 +3008,240 @@
         font-size: 9.5px;
       }
     }
+
+    /* ===== 👀 보기 전환: 작게(초밀집·기본) / 크게(기존 카드) ===== */
+    .view-toggle {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      padding: 1px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #ffffff;
+      white-space: nowrap;
+    }
+
+    .view-btn {
+      padding: 2px 7px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .view-btn:hover {
+      color: var(--text);
+    }
+
+    .view-btn.is-active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* ── 작게(compact): PC(>640px) 한 줄 5~6개 · 카드 높이 대폭 축소 ── */
+    body.view-compact .product-grid {
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    body.view-compact .product-card {
+      padding: 9px;
+      border-radius: 10px;
+    }
+
+    body.view-compact .card-top {
+      margin-bottom: 5px;
+      gap: 3px;
+    }
+
+    body.view-compact .item-id {
+      flex: 0 0 auto;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    body.view-compact .item-shop {
+      flex: 0 1 auto;
+      min-width: 0;
+      font-size: 9.5px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    body.view-compact .product-img-wrapper {
+      aspect-ratio: 1 / 1;
+      margin-bottom: 5px;
+      border-radius: 7px;
+      font-size: 30px;
+    }
+
+    body.view-compact .pin-badge,
+    body.view-compact .region-badge {
+      top: 4px;
+      left: 4px;
+      padding: 2px 5px;
+      font-size: 9px;
+    }
+
+    /* 긴 설명·배송 문구는 작게 보기에서 숨겨 카드 높이를 줄인다 */
+    body.view-compact .product-model-tag,
+    body.view-compact .product-specs,
+    body.view-compact .card-meta {
+      display: none;
+    }
+
+    body.view-compact .product-title,
+    body.view-compact .product-card.is-travel .product-title {
+      font-size: 12px;
+      line-height: 1.3;
+      margin-bottom: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    body.view-compact .card-price {
+      font-size: 12.5px;
+      margin: -1px 0 3px;
+    }
+
+    body.view-compact .card-actions {
+      grid-template-columns: 1fr 30px;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    /* 버튼 문구는 짧은 쪽("특가 확인 →")만 */
+    body.view-compact .btn-buy .buy-full { display: none; }
+    body.view-compact .btn-buy .buy-short { display: inline; }
+
+    body.view-compact .btn-buy {
+      padding: 6px 4px;
+      font-size: 11px;
+      border-radius: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    body.view-compact .btn-share {
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 640px) {
+      /* 폰에서는 '작게'가 기본 — 한 화면에 6~9개 */
+      body.view-compact .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      body.view-compact .product-card {
+        padding: 5px;
+        border-radius: 8px;
+      }
+
+      body.view-compact .card-top {
+        margin-bottom: 3px;
+        gap: 2px;
+      }
+
+      body.view-compact .item-id {
+        flex: 0 0 auto;
+        font-size: 8px;
+        padding: 1px 3px;
+        border-radius: 4px;
+        white-space: nowrap;
+      }
+
+      body.view-compact .item-shop {
+        flex: 0 1 auto;
+        min-width: 0;
+        font-size: 8px;
+        padding: 1px 3px;
+        border-radius: 4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      body.view-compact .product-img-wrapper {
+        aspect-ratio: 1 / 1;
+        margin-bottom: 3px;
+        border-radius: 6px;
+        font-size: 22px;
+      }
+
+      body.view-compact .pin-badge,
+      body.view-compact .region-badge {
+        top: 3px;
+        left: 3px;
+        padding: 1px 4px;
+        font-size: 8px;
+      }
+
+      body.view-compact .product-title,
+      body.view-compact .product-card.is-travel .product-title {
+        font-size: 10.5px;
+        line-height: 1.28;
+        margin-bottom: 3px;
+      }
+
+      body.view-compact .card-price {
+        font-size: 11px;
+        margin: -1px 0 2px;
+      }
+
+      body.view-compact .card-actions {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-top: 0;
+      }
+
+      body.view-compact .btn-share {
+        display: none;
+      }
+
+      body.view-compact .btn-buy {
+        padding: 5px 3px;
+        font-size: 10px;
+        border-radius: 7px;
+        gap: 0;
+      }
+
+      .section-title {
+        gap: 4px;
+      }
+
+      .section-meta {
+        gap: 4px;
+      }
+
+      .view-btn {
+        padding: 2px 6px;
+        font-size: 10px;
+      }
+    }
   </style>
 </head>
 <body>
+  <script>
+    // 보기 모드(작게/크게) 선반영: 재방문 시 깜빡임 없이 저장된 보기로 시작 (기본 = 작게)
+    (function () {
+      var m = 'compact';
+      try { var s = localStorage.getItem('view_mode_v1'); if (s === 'normal' || s === 'compact') m = s; } catch (e) {}
+      document.body.classList.add(m === 'normal' ? 'view-normal' : 'view-compact');
+    })();
+  </script>
 
   <!-- Header -->
   <header>
@@ -3132,6 +3363,10 @@
     <div class="section-title">
       <span id="listTitle">🔥 전체 핫딜</span>
       <span class="section-meta">
+        <span class="view-toggle" role="group" aria-label="보기 방식">
+          <button type="button" class="view-btn" data-view="compact" id="viewCompactBtn" aria-pressed="true">작게</button>
+          <button type="button" class="view-btn" data-view="normal" id="viewNormalBtn" aria-pressed="false">크게</button>
+        </span>
         <button type="button" class="att-pill" id="attPill" aria-haspopup="dialog" aria-controls="attModal" hidden>📅 출석</button>
         <span class="section-count" id="itemCount">478개</span>
       </span>
@@ -10751,6 +10986,40 @@
     let currentRegion = "all";
     let searchQuery = "";
     const regionChips = document.getElementById("regionChips");
+
+    // ── 보기 전환: 작게(초밀집 3열) / 크게(기존 카드) · localStorage(view_mode_v1)에 저장 ──
+    const VIEW_KEY = "view_mode_v1";
+    const viewBtns = document.querySelectorAll(".view-btn");
+
+    function applyViewMode(mode, persist) {
+      const m = mode === "normal" ? "normal" : "compact";
+      document.body.classList.toggle("view-compact", m === "compact");
+      document.body.classList.toggle("view-normal", m === "normal");
+      viewBtns.forEach(btn => {
+        const on = btn.dataset.view === m;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (persist) {
+        try { localStorage.setItem(VIEW_KEY, m); } catch (e) { /* 저장 실패는 무시 */ }
+      }
+    }
+
+    viewBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        applyViewMode(btn.dataset.view, true);
+        trackGa("view_mode_change", { view_mode: btn.dataset.view });
+      });
+    });
+
+    (function initViewMode() {
+      let saved = "compact";
+      try {
+        const s = localStorage.getItem(VIEW_KEY);
+        if (s === "compact" || s === "normal") saved = s;
+      } catch (e) {}
+      applyViewMode(saved, false);
+    })();
 
     // 탭별 목록 이름 (상단 제목)
     const TAB_TITLES = {

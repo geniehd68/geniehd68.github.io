@@ -509,9 +509,475 @@
 
     @media (prefers-reduced-motion: reduce) {
       .install-backdrop,
-      .install-sheet {
+      .install-sheet,
+      .att-backdrop,
+      .att-sheet {
         animation: none;
       }
+    }
+
+    /* ===== 📅 출석체크 (띠 카드·알약·모달) ===== */
+    .att-modal[hidden] {
+      display: none;
+    }
+
+    .att-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 320;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .att-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+      animation: att-fade 0.18s ease-out;
+    }
+
+    .att-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 24px 60px -14px rgba(15, 23, 42, 0.5);
+      animation: att-pop 0.2s ease-out;
+    }
+
+    @keyframes att-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes att-pop {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes att-up {
+      from { transform: translateY(100%); }
+      to { transform: none; }
+    }
+
+    .att-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .att-close:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .att-close:focus,
+    .att-cta:focus,
+    .att-cta-btn:focus,
+    .att-pill:focus,
+    .att-nick:focus {
+      outline: none;
+    }
+
+    .att-close:focus-visible,
+    .att-cta:focus-visible,
+    .att-cta-btn:focus-visible,
+    .att-pill:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .att-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding-right: 34px;
+    }
+
+    .att-head-ico {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 12px;
+      background: #fdf8ec;
+      border: 1px solid #ebe3d2;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .att-head h2 {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      line-height: 1.3;
+    }
+
+    .att-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    #attBody {
+      margin-top: 14px;
+    }
+
+    .att-lead {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #475569;
+      margin-bottom: 9px;
+      word-break: keep-all;
+    }
+
+    .att-lead b {
+      color: #0f172a;
+    }
+
+    .att-nick {
+      display: block;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #0f172a;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .att-nick:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .att-done {
+      text-align: center;
+      padding: 2px 0;
+    }
+
+    .att-done-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #0f172a;
+    }
+
+    .att-done-nick {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .att-done-nick b {
+      color: #0f172a;
+    }
+
+    button.att-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 13px 14px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -10px rgba(37, 99, 235, 0.85);
+    }
+
+    button.att-cta:active {
+      transform: translateY(1px);
+    }
+
+    button.att-cta[disabled] {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .att-cta.alt {
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid var(--border);
+      box-shadow: none;
+      font-weight: 700;
+    }
+
+    .att-cta + .att-cta {
+      margin-top: 8px;
+    }
+
+    .att-note {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #64748b;
+      margin-top: 7px;
+      word-break: keep-all;
+    }
+
+    .att-err {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 12px;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .att-err[hidden] {
+      display: none;
+    }
+
+    .att-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .att-stats + .att-cta {
+      margin-top: 12px;
+    }
+
+    .att-stat {
+      flex: 1 1 30%;
+      min-width: 92px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .att-stat b {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .att-board {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .att-board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .att-board-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #334155;
+      letter-spacing: -0.2px;
+    }
+
+    .att-board-count {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .att-rank-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: #334155;
+    }
+
+    .att-rank-row.me {
+      background: var(--primary-light);
+      color: #1d4ed8;
+      font-weight: 800;
+    }
+
+    .att-rank-no {
+      flex: 0 0 20px;
+      text-align: center;
+      font-weight: 800;
+      color: #64748b;
+    }
+
+    .att-rank-row.me .att-rank-no {
+      color: #1d4ed8;
+    }
+
+    .att-rank-nick {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .att-rank-days {
+      flex: 0 0 auto;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .att-board-empty {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 4px 2px;
+    }
+
+    .att-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px;
+      line-height: 1.5;
+      color: #94a3b8;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    /* 상단 띠 카드 (주 진입점) — #attCta 가 버튼 클래스(.att-cta) 기본값을 덮어쓴다 */
+    #attCta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      margin: 0 0 14px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      color: var(--text);
+      box-shadow: none;
+      cursor: default;
+    }
+
+    #attCta[hidden] {
+      display: none;
+    }
+
+    .att-cta-txt {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .att-cta-txt b {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.2px;
+    }
+
+    .att-cta-txt span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .att-cta-short {
+      display: none;
+    }
+
+    .att-cta-btn {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px -10px rgba(37, 99, 235, 0.85);
+    }
+
+    .att-cta-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* 재진입점: 섹션 제목 줄의 작은 알약 */
+    .section-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .att-pill {
+      padding: 3px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .att-pill:hover {
+      background: #f1f5f9;
+    }
+
+    .att-pill.done {
+      background: var(--primary-light);
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .att-pill[hidden] {
+      display: none;
     }
 
     /* Main Container */
@@ -1332,6 +1798,68 @@
         border-radius: 2px;
         background: #e2e8f0;
         margin: -4px auto 12px;
+      }
+
+      /* 출석체크 모달: 폰에서도 아래에서 올라오는 시트로 */
+      .att-modal {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .att-sheet {
+        max-width: none;
+        max-height: 88vh;
+        border-radius: 20px 20px 0 0;
+        padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+        animation: att-up 0.22s ease-out;
+      }
+
+      .att-sheet::before {
+        content: "";
+        display: block;
+        width: 38px;
+        height: 4px;
+        border-radius: 2px;
+        background: #e2e8f0;
+        margin: -4px auto 12px;
+      }
+
+      .att-head h2 {
+        font-size: 15.5px;
+      }
+
+      button.att-cta {
+        padding: 12px 14px;
+        font-size: 13.5px;
+      }
+
+      #attCta {
+        padding: 8px 10px;
+        margin-bottom: 8px;
+        gap: 8px;
+      }
+
+      .att-cta-txt b {
+        font-size: 12.5px;
+      }
+
+      .att-cta-txt .att-cta-full {
+        display: none;
+      }
+
+      .att-cta-txt .att-cta-short {
+        display: inline;
+        font-size: 10.5px;
+      }
+
+      .att-cta-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
+      .att-pill {
+        padding: 2px 8px;
+        font-size: 10.5px;
       }
 
       .im-head h2 {
@@ -2512,6 +3040,16 @@
       <span>💡 <b>가격은 실시간으로 변동</b>될 수 있어 각 상품의 <b>실시간 특가 확인하기</b>에서 현재가·재고를 바로 확인하실 수 있습니다.</span>
     </div>
 
+    <!-- 📅 출석체크 띠 카드 (주 진입점: 버튼=모달 열기만, 링크·제휴 URL 없음) -->
+    <div class="att-cta" id="attCta" hidden>
+      <div class="att-cta-txt">
+        <b>📅 오늘의 출석체크</b>
+        <span class="att-cta-full">닉네임만 정하면 매일 1번, 이번 달 출석왕 TOP 10</span>
+        <span class="att-cta-short">매일 1번 출석 · 이번 달 TOP 10</span>
+      </div>
+      <button type="button" class="att-cta-btn" id="attOpenBtn" aria-haspopup="dialog" aria-controls="attModal">출석하기</button>
+    </div>
+
     <!-- 상단 배너 2종 (PC에서는 나란히 배치) -->
     <div class="banner-row">
       <!-- Coupang Partners Carousel Banner (Responsive Container) -->
@@ -2577,7 +3115,10 @@
     <!-- Product Section -->
     <div class="section-title">
       <span id="listTitle">🔥 전체 핫딜</span>
-      <span class="section-count" id="itemCount">478개</span>
+      <span class="section-meta">
+        <button type="button" class="att-pill" id="attPill" aria-haspopup="dialog" aria-controls="attModal" hidden>📅 출석</button>
+        <span class="section-count" id="itemCount">478개</span>
+      </span>
     </div>
 
     <div class="product-grid" id="productGrid">
@@ -11035,6 +11576,391 @@
       var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
         window.navigator.standalone === true;
       if (standalone) btn.style.display = "none";
+    })();
+  </script>
+
+  <!-- ===== 📅 출석체크 모달 ===== -->
+  <div class="att-modal" id="attModal" role="dialog" aria-modal="true" aria-labelledby="attTitle" hidden>
+    <div class="att-backdrop" data-att-close></div>
+    <div class="att-sheet" role="document">
+      <button type="button" class="att-close" id="attClose" aria-label="닫기">✕</button>
+      <div class="att-head">
+        <span class="att-head-ico" aria-hidden="true">📅</span>
+        <div>
+          <h2 id="attTitle">오늘의 출석체크</h2>
+          <span class="att-sub" id="attSub">매일 1번, 버튼 한 번으로 출석!</span>
+        </div>
+      </div>
+      <div id="attBody"></div>
+      <div class="att-board" id="attBoard" aria-live="polite"></div>
+      <p class="att-foot">닉네임 외에 이메일·전화번호는 받지 않아요. 같은 기기에서만 출석할 수 있어요.</p>
+    </div>
+  </div>
+
+  <!-- ===== 📅 출석체크 스크립트 (Supabase RPC · anon public 키만 사용) ===== -->
+  <script>
+    // Supabase 프로젝트: genie-attendance (ap-northeast-2 · Free)
+    // ※ anon(public) 키만 쓴다. service_role 키는 절대 이 파일에 넣지 않는다.
+    window.ATT_CONFIG = {
+      url: 'https://xcvoujzixuohekafcmiq.supabase.co',
+      anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhjdm91anppeHVvaGVrYWZjbWlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyMDc3MjAsImV4cCI6MjExMzc4MzcyMH0.3ApfMLCeNbBBCRYfOSLNnygYudfLWL_EcAMqLUbOncw'
+    };
+  </script>
+  <script>
+    (function () {
+      var CFG = window.ATT_CONFIG || {};
+      if (!CFG.url || !CFG.anonKey) return;   // 설정이 비면 진입점을 숨긴 채 아무 것도 하지 않는다
+
+      var modal = document.getElementById('attModal');
+      var bodyEl = document.getElementById('attBody');
+      var boardEl = document.getElementById('attBoard');
+      var titleEl = document.getElementById('attTitle');
+      var subEl = document.getElementById('attSub');
+      var closeBtn = document.getElementById('attClose');
+      var cta = document.getElementById('attCta');
+      var openBtn = document.getElementById('attOpenBtn');
+      var pill = document.getElementById('attPill');
+      if (!modal || !bodyEl || !boardEl) return;
+
+      var K_TOKEN = 'att_v1_device_token';
+      var K_NICK = 'att_v1_nickname';
+      var K_DATE = 'att_v1_last_date';
+      var memStore = {};
+      var storageOk = true;
+
+      try {
+        window.localStorage.setItem('att_v1_probe', '1');
+        window.localStorage.removeItem('att_v1_probe');
+      } catch (e) { storageOk = false; }
+
+      function storeGet(k) {
+        try { return storageOk ? window.localStorage.getItem(k) : (memStore[k] || null); }
+        catch (e) { return memStore[k] || null; }
+      }
+
+      function storeSet(k, v) {
+        memStore[k] = v;
+        try { if (storageOk) window.localStorage.setItem(k, v); } catch (e) {}
+      }
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function track(name, params) {
+        try { if (typeof trackGa === 'function') trackGa(name, params || {}); } catch (e) {}
+      }
+
+      function attKstToday() {
+        var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+        var g = function (t) { for (var i = 0; i < p.length; i++) { if (p[i].type === t) return p[i].value; } return ''; };
+        return g('year') + '-' + g('month') + '-' + g('day');
+      }
+
+      function makeUuid() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+        var b = new Uint8Array(16);
+        if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(b);
+        else { for (var i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256); }
+        b[6] = (b[6] & 0x0f) | 0x40;
+        b[8] = (b[8] & 0x3f) | 0x80;
+        var h = [];
+        for (var j = 0; j < 16; j++) h.push((b[j] + 0x100).toString(16).slice(1));
+        return h.slice(0, 4).join('') + '-' + h.slice(4, 6).join('') + '-' + h.slice(6, 8).join('') + '-' + h.slice(8, 10).join('') + '-' + h.slice(10, 16).join('');
+      }
+
+      function hasSubtle() { return !!(window.crypto && window.crypto.subtle && window.TextEncoder); }
+
+      function attSha256Hex(str) {
+        return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buf) {
+          return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+        });
+      }
+
+      async function attRpc(name, body) {
+        var r = await fetch(CFG.url.replace(/\/+$/, '') + '/rest/v1/rpc/' + name, {
+          method: 'POST',
+          headers: {
+            'apikey': CFG.anonKey,
+            'Authorization': 'Bearer ' + CFG.anonKey,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body || {})
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }
+
+      var deviceToken = storeGet(K_TOKEN);
+      if (!deviceToken) { deviceToken = makeUuid(); storeSet(K_TOKEN, deviceToken); }
+
+      var state = { busy: false };
+      var currentNick = storeGet(K_NICK) || '';
+      var lastFocus = null;
+      var boardSeq = 0;
+
+      function refreshEntrypoints() {
+        if (!cta || !pill) return;
+        cta.hidden = false;
+        pill.hidden = false;
+        var done = !!currentNick && storeGet(K_DATE) === attKstToday();
+        pill.textContent = done ? '✅ 출석완료' : '📅 출석';
+        if (done) pill.classList.add('done'); else pill.classList.remove('done');
+      }
+
+      function focusInput() { var el = document.getElementById('attNick'); if (el) el.focus(); }
+      function focusPrimary() { var el = document.getElementById('attSubmit'); if (el) el.focus(); }
+
+      function showErr(msg) {
+        var el = document.getElementById('attErr');
+        if (!el) return;
+        el.textContent = msg || '';
+        el.hidden = !msg;
+      }
+
+      function renderStateA(err) {
+        titleEl.textContent = '오늘의 출석체크';
+        subEl.textContent = '매일 1번, 버튼 한 번으로 출석!';
+        bodyEl.innerHTML =
+          '<p class="att-lead">닉네임만 정하면 매일 1번 출석돼요. <b>회원가입 없이</b> 바로 시작해요.</p>' +
+          '<input type="text" class="att-nick" id="attNick" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="닉네임 (2~12자)" aria-label="닉네임">' +
+          '<button type="button" class="att-cta" id="attSubmit" data-att-action="checkin">출석하기</button>' +
+          '<div class="att-err" id="attErr" role="alert"' + (err ? '' : ' hidden') + '>' + esc(err || '') + '</div>' +
+          '<p class="att-note">· 한글·영문·숫자·밑줄(_)·점(.)·띄어쓰기, 2~12자<br>· 한 기기당 닉네임 1개 · 같은 닉네임은 그 기기에서만 출석할 수 있어요</p>' +
+          (storageOk ? '' : '<p class="att-note">이 브라우저에서는 새로고침하면 닉네임을 다시 정해야 해요.</p>');
+        var inp = document.getElementById('attNick');
+        if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submitA(); } });
+      }
+
+      function renderStateB(lastInfo) {
+        titleEl.textContent = '오늘의 출석체크';
+        subEl.textContent = '매일 1번, 버튼 한 번으로 출석!';
+        var meta = '';
+        if (lastInfo && typeof lastInfo.streak === 'number') meta = '연속 ' + lastInfo.streak + '일 · 이번 달 ' + lastInfo.month_count + '일';
+        bodyEl.innerHTML =
+          '<p class="att-lead"><b>' + esc(currentNick) + '</b>님, 오늘도 출석해 볼까요?</p>' +
+          '<button type="button" class="att-cta" id="attSubmit" data-att-action="checkin">출석하기</button>' +
+          '<div class="att-err" id="attErr" role="alert" hidden></div>' +
+          (meta ? '<p class="att-note">' + meta + '</p>' : '');
+      }
+
+      function renderStateC(res) {
+        var already = !!res.already_checked_in;
+        bodyEl.innerHTML =
+          '<div class="att-done">' +
+            '<div class="att-done-title">' + (already ? '오늘은 이미 출석했어요' : '✅ 출석 완료!') + '</div>' +
+            '<div class="att-done-nick"><b>' + esc(res.nickname || currentNick) + '</b>님</div>' +
+          '</div>' +
+          '<div class="att-stats">' +
+            '<div class="att-stat"><b>' + esc(res.streak) + '일</b>연속 출석</div>' +
+            '<div class="att-stat"><b>' + esc(res.month_count) + '일 / ' + esc(res.month_total_days) + '일</b>이번 달</div>' +
+            '<div class="att-stat"><b>' + esc(res.today_count) + '명</b>오늘 출석</div>' +
+          '</div>' +
+          '<button type="button" class="att-cta" id="attGoGrid" data-att-action="gogrid">출첵 완료! 오늘 올라온 특가 구경 가기</button>';
+      }
+
+      function renderBoard(b) {
+        if (!b || !b.ok) {
+          boardEl.innerHTML = '<div class="att-board-empty">출석 순위를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>';
+          return;
+        }
+        var top = Array.isArray(b.top) ? b.top : [];
+        var h = '<div class="att-board-head">' +
+          '<span class="att-board-title">🏆 ' + esc(b.month) + ' 출석왕 TOP 10</span>' +
+          '<span class="att-board-count">참여자 ' + esc(b.total_participants) + '명</span>' +
+          '</div>';
+        if (!top.length) {
+          h += '<div class="att-board-empty">아직 이번 달 출석자가 없어요. 1등이 되어 보세요!</div>';
+        } else {
+          for (var i = 0; i < top.length; i++) {
+            var r = top[i] || {};
+            var me = !!currentNick && String(r.nickname || '').toLowerCase() === currentNick.toLowerCase();
+            h += '<div class="att-rank-row' + (me ? ' me' : '') + '">' +
+              '<span class="att-rank-no">' + esc(r.rank) + '</span>' +
+              '<span class="att-rank-nick">' + esc(r.nickname) + '</span>' +
+              '<span class="att-rank-days">' + esc(r.days) + '일</span>' +
+              '</div>';
+          }
+        }
+        boardEl.innerHTML = h;
+      }
+
+      async function loadBoard() {
+        var seq = ++boardSeq;
+        boardEl.innerHTML = '<div class="att-board-empty">출석 순위를 불러오는 중…</div>';
+        try {
+          var b = await attRpc('get_attendance_board', {});
+          if (seq !== boardSeq) return;
+          if (b && b.code === 'MONTH_INVALID') b = await attRpc('get_attendance_board', {});
+          renderBoard(b);
+        } catch (e) {
+          if (seq !== boardSeq) return;
+          boardEl.innerHTML = '<div class="att-board-empty">출석 순위를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>';
+        }
+      }
+
+      function setBusy(b) {
+        state.busy = b;
+        var btn = document.getElementById('attSubmit');
+        if (!btn) return;
+        btn.disabled = b;
+        if (b) {
+          if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+          btn.textContent = '처리 중…';
+        } else if (btn.dataset.label) {
+          btn.textContent = btn.dataset.label;
+        }
+      }
+
+      async function doCheckin(nickname, mode) {
+        if (state.busy) return;
+        if (!hasSubtle()) {
+          renderStateA('이 브라우저에서는 출석할 수 없어요. 크롬·사파리 같은 최신 브라우저로 열어 주세요.');
+          focusInput();
+          return;
+        }
+        setBusy(true);
+        showErr('');
+        try {
+          var res = null;
+          for (var attempt = 0; attempt < 2; attempt++) {
+            var hash = await attSha256Hex(deviceToken);
+            res = (mode === 'new')
+              ? await attRpc('register_and_checkin', { p_nickname: nickname, p_token_hash: hash })
+              : await attRpc('check_in', { p_nickname: nickname, p_token_hash: hash });
+            if (res && res.code === 'TOKEN_INVALID' && attempt === 0) {
+              deviceToken = makeUuid();
+              storeSet(K_TOKEN, deviceToken);
+              continue;
+            }
+            break;
+          }
+
+          if (res && res.ok) {
+            currentNick = res.nickname || nickname;
+            storeSet(K_NICK, currentNick);
+            storeSet(K_DATE, res.check_date || '');
+            renderStateC(res);
+            refreshEntrypoints();
+            track('attendance_checkin', { newly_registered: !!res.newly_registered, already: !!res.already_checked_in });
+            loadBoard();
+            return;
+          }
+
+          var code = res && res.code;
+          var msg = (res && res.message) || '출석 처리에 실패했어요. 잠시 후 다시 시도해 주세요.';
+
+          if (code === 'DEVICE_ALREADY_REGISTERED') {
+            var mm = /「(.+?)」/.exec(msg);
+            if (mm) { currentNick = mm[1]; storeSet(K_NICK, currentNick); refreshEntrypoints(); }
+            if (currentNick) { renderStateB(null); showErr(msg); focusPrimary(); return; }
+          }
+          if (code === 'NICKNAME_TAKEN' || code === 'NICKNAME_NOT_REGISTERED') {
+            if (mode === 'existing') { currentNick = ''; storeSet(K_NICK, ''); storeSet(K_DATE, ''); refreshEntrypoints(); }
+            renderStateA(msg);
+            focusInput();
+            return;
+          }
+          if (code && code.indexOf('NICKNAME_') === 0) {
+            if (mode === 'new' && document.getElementById('attNick')) { showErr(msg); focusInput(); return; }
+            renderStateA(msg);
+            focusInput();
+            return;
+          }
+          if (mode === 'new' || !currentNick) { renderStateA(msg); focusInput(); }
+          else { renderStateB(null); showErr(msg); focusPrimary(); }
+        } catch (e) {
+          var emsg = '출석 처리에 실패했어요. 잠시 후 다시 시도해 주세요.';
+          if (mode === 'new' || !currentNick) { renderStateA(emsg); focusInput(); }
+          else { renderStateB(null); showErr(emsg); focusPrimary(); }
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      function submitA() {
+        var inp = document.getElementById('attNick');
+        var name = inp ? inp.value.replace(/\s+/g, ' ').trim() : '';
+        if (inp) inp.value = name;
+        if (name.length < 2 || name.length > 12) {
+          showErr('닉네임은 2~12자로 정해 주세요.');
+          if (inp) inp.focus();
+          return;
+        }
+        doCheckin(name, 'new');
+      }
+
+      function submitB() {
+        if (!currentNick) { renderStateA(); focusInput(); return; }
+        doCheckin(currentNick, 'existing');
+      }
+
+      function openModal(source) {
+        var trigger = (source === 'pill' && pill) ? pill : (openBtn || pill);
+        lastFocus = trigger || document.activeElement;
+
+        // 다른 모달(설치 모달)이 열려 있으면 먼저 닫는다
+        var im = document.getElementById('installModal');
+        if (im && !im.hidden) {
+          var imc = document.getElementById('imClose');
+          if (imc) imc.click();
+        }
+
+        currentNick = storeGet(K_NICK) || '';
+        modal.hidden = false;
+        document.body.classList.add('im-lock');
+        track('attendance_open', { source: source === 'pill' ? 'pill' : 'cta' });
+
+        if (currentNick) { renderStateB(null); focusPrimary(); }
+        else { renderStateA(); focusInput(); }
+
+        loadBoard();
+      }
+
+      function closeModal() {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        document.body.classList.remove('im-lock');
+        refreshEntrypoints();
+        if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', function () { openModal('cta'); });
+      if (pill) pill.addEventListener('click', function () { openModal('pill'); });
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', function (e) {
+        if (!e.target || !e.target.closest) return;
+        if (e.target.closest('[data-att-close]')) { closeModal(); return; }
+        var t = e.target.closest('[data-att-action]');
+        if (!t) return;
+        var act = t.getAttribute('data-att-action');
+        if (act === 'checkin') {
+          if (document.getElementById('attNick')) submitA(); else submitB();
+        } else if (act === 'gogrid') {
+          // 완료 버튼: 같은 페이지 상품 목록으로 스크롤만 한다 (제휴 링크·제휴 GA 이벤트 없음)
+          closeModal();
+          var grid = document.getElementById('productGrid');
+          if (grid && grid.scrollIntoView) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+      });
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === K_NICK || e.key === K_DATE) {
+          currentNick = storeGet(K_NICK) || '';
+          refreshEntrypoints();
+        }
+      });
+
+      refreshEntrypoints();
+      setInterval(refreshEntrypoints, 60000);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshEntrypoints(); });
     })();
   </script>
 

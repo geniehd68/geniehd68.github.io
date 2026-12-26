@@ -11235,6 +11235,8 @@
 
     // 🔀 '전체' 탭 골고루 섞기 — 카테고리 버튼 순서대로 한 바퀴에 1개씩 (라운드 로빈)
     const ROUND_ROBIN_SHOPS = ["kakao", "coupang", "toss", "naver", "travel", "cheonhaemu"];
+    // 📌 고정 6개 바로 뒤(7번째)에 먼저 배치할 당일 쇼츠 상품 — 12/26 저녁 피크 쿠팡 B형 쇼츠(쿠팡 355 과탄산소다)
+    const TOP_AFTER_PINNED = ["쿠팡 355"];
 
     function roundRobinAll(list) {
       // 1) 상단 고정 6개는 PINNED_ORDER 순서 그대로 맨 앞에
@@ -11244,6 +11246,10 @@
         const bi = PINNED_ORDER.indexOf(b.id);
         return (ai === -1 ? PINNED_ORDER.length : ai) - (bi === -1 ? PINNED_ORDER.length : bi);
       });
+      // 1-1) 당일 쇼츠 상품(TOP_AFTER_PINNED)은 고정 6개 바로 뒤에 고정 배치 (중복 없이 큐에서는 제외)
+      const boosted = TOP_AFTER_PINNED
+        .map(id => list.find(item => item.id === id && !item.pinned))
+        .filter(Boolean);
       // 2) 비고정 상품은 쇼핑몰별 큐로 나눠(원래 순서 유지) 한 바퀴마다 각 큐에서 1개씩
       const shopOrder = ROUND_ROBIN_SHOPS.slice();
       for (const item of list) {
@@ -11251,11 +11257,11 @@
       }
       const queues = new Map(shopOrder.map(shop => [shop, []]));
       for (const item of list) {
-        if (!item.pinned) queues.get(item.shop).push(item);
+        if (!item.pinned && !boosted.includes(item)) queues.get(item.shop).push(item);
       }
       const pos = new Map(shopOrder.map(shop => [shop, 0]));
       const rest = [];
-      let remaining = list.length - pinned.length;
+      let remaining = list.length - pinned.length - boosted.length;
       while (remaining > 0) {
         let took = false;
         for (const shop of shopOrder) {
@@ -11270,7 +11276,7 @@
         }
         if (!took) break;
       }
-      return pinned.concat(rest);
+      return pinned.concat(boosted, rest);
     }
 
     function filterProducts() {

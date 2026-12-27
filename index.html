@@ -3954,6 +3954,31 @@
     }
     .view { display: block; }
 
+    /* ── 홈 상단 안내 바: 제휴 대가성 · 가격 변동 (검색창 아래 · 롤링 배너 위, 첫 화면에 바로 보이게) ── */
+    .top-notice {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 6px 14px 0;
+    }
+    .top-notice-inner {
+      padding: 4px 12px;
+      border: 1px solid #f0e2b4;
+      border-radius: 12px;
+      background: #fffaeb;
+      color: #6b5a1f;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: -0.25px;
+      text-align: center;
+      word-break: keep-all;
+    }
+    .top-notice-inner p { margin: 0; }
+    .top-notice-inner .tn-mark { color: #b7791f; font-weight: 800; margin-right: 3px; }
+    @media (min-width: 640px) {
+      .top-notice-inner { font-size: 12.5px; padding: 7px 14px; }
+    }
+
     /* ── 자동 롤링 카테고리 배너 (쿠팡 · 네이버 · 카톡 선물하기 · 토스) ── */
     .hero-roll {
       position: relative;
@@ -4427,6 +4452,8 @@
       white-space: nowrap;
     }
     .cat-subtab.active { background: #111827; border-color: #111827; color: #ffffff; }
+    .cat-subtab-count { margin-left: 3px; font-size: 12.5px; font-weight: 800; opacity: .55; }
+    .cat-subtab.active .cat-subtab-count { opacity: .82; }
     .region-chips {
       display: flex;
       gap: 8px;
@@ -4669,9 +4696,14 @@
       align-items: center;
       justify-content: center;
       font-size: 26px;
+      line-height: 1;
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
     }
     .collab-page-hero b { display: block; font-size: 23px; font-weight: 900; letter-spacing: -0.6px; line-height: 1.25; color: var(--cp-ink); }
-    .collab-page-hero span { display: block; margin-top: 3px; font-size: 14px; color: var(--cp-sub); line-height: 1.5; }
+    /* 아이콘(.collab-ico)이 아닌 제목 아래 설명 문구에만 적용 (아이콘 가운데 정렬이 깨지지 않도록 자식 div 안의 span으로 한정) */
+    .collab-page-hero > div > span { display: block; margin-top: 3px; font-size: 14px; color: var(--cp-sub); line-height: 1.5; }
     .collab-page-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
     @media (min-width: 560px) { .collab-page-actions { grid-template-columns: 1.4fr 1fr; } }
     .collab-page .collab-btn {
@@ -5035,6 +5067,14 @@
     <!-- ══════════ 홈 (가로 스크롤 상품 줄 + 하단 출석·협업·배너) ══════════ -->
     <div class="view view-home" id="viewHome">
 
+      <!-- 상단 안내 바: 제휴 대가성 · 가격 변동 (첫 화면에 바로 보이도록 검색창 아래 · 롤링 배너 위에 고정 배치) -->
+      <div class="top-notice" id="topNotice" role="note" aria-label="제휴 대가성 및 가격 변동 안내">
+        <div class="top-notice-inner">
+          <p><span class="tn-mark">✱</span>이 사이트의 제휴 링크로 구매 시 일정액의 수수료를 제공받습니다.</p>
+          <p><span class="tn-mark">※</span>가격은 실시간 변동될 수 있으니 각 상품 링크에서 확인해 주세요.</p>
+        </div>
+      </div>
+
       <!-- 자동 롤링 카테고리 배너: 쿠팡 · 네이버 · 카카오톡 선물하기 · 토스 -->
       <section class="hero-roll" id="heroRoll" aria-roledescription="carousel" aria-label="카테고리 바로가기 배너">
         <div class="hero-viewport" id="heroViewport">
@@ -5133,6 +5173,15 @@
         <button type="button" class="cat-subtab" role="tab" data-sub="general" aria-selected="false">일반</button>
         <button type="button" class="cat-subtab" role="tab" data-sub="travel" aria-selected="false">✈️ 여행</button>
         <button type="button" class="cat-subtab" role="tab" data-sub="cheonhaemu" aria-selected="false">천해무</button>
+      </div>
+      <div class="cat-subtabs" id="coupangSubtabs" role="tablist" aria-label="쿠팡 하위 카테고리" hidden>
+        <button type="button" class="cat-subtab active" role="tab" data-sub="all" aria-selected="true">쿠팡 전체 <span class="cat-subtab-count" data-count-for="coupang-all" data-count-suffix="">198</span></button>
+        <button type="button" class="cat-subtab" role="tab" data-sub="food" aria-selected="false">식품·건강 <span class="cat-subtab-count" data-count-for="coupang-food" data-count-suffix="">75</span></button>
+        <button type="button" class="cat-subtab" role="tab" data-sub="living" aria-selected="false">생활·주방·가전 <span class="cat-subtab-count" data-count-for="coupang-living" data-count-suffix="">52</span></button>
+        <button type="button" class="cat-subtab" role="tab" data-sub="beauty" aria-selected="false">뷰티·헤어 <span class="cat-subtab-count" data-count-for="coupang-beauty" data-count-suffix="">27</span></button>
+        <button type="button" class="cat-subtab" role="tab" data-sub="baby" aria-selected="false">출산·유아 <span class="cat-subtab-count" data-count-for="coupang-baby" data-count-suffix="">35</span></button>
+        <button type="button" class="cat-subtab" role="tab" data-sub="fashion" aria-selected="false">패션·잡화 <span class="cat-subtab-count" data-count-for="coupang-fashion" data-count-suffix="">4</span></button>
+        <button type="button" class="cat-subtab" role="tab" data-sub="etc" aria-selected="false">기획전·기타 <span class="cat-subtab-count" data-count-for="coupang-etc" data-count-suffix="">5</span></button>
       </div>
       <div class="region-chips" id="regionChips" role="group" aria-label="여행 지역 선택" hidden>
         <button type="button" class="region-chip active" data-region="all">전체</button>
@@ -5297,7 +5346,7 @@
     </div>
   </nav>
 
-  <!-- ══════════ 카테고리 바텀시트 (전체 · 쿠팡 · 네이버[일반/여행/천해무] · 카톡 선물하기 · 토스) ══════════ -->
+  <!-- ══════════ 카테고리 바텀시트 (전체 · 쿠팡[하위 6칩] · 네이버[일반/여행/천해무] · 카톡 선물하기 · 토스) ══════════ -->
   <div class="sheet-modal" id="catSheet" role="dialog" aria-modal="true" aria-labelledby="catSheetTitle" hidden>
     <div class="sheet-backdrop" data-sheet-close></div>
     <div class="sheet-panel" role="document">
@@ -5307,6 +5356,14 @@
       <div class="sheet-list">
         <button type="button" class="sheet-item" data-open-cat="all"><span class="si-ico" style="background:#111827">ALL</span><span>전체 핫딜</span><span class="si-count" data-count-for="all" data-count-suffix="개">473개</span></button>
         <button type="button" class="sheet-item" data-open-cat="coupang"><span class="si-ico" style="background:#E52528">🛒</span><span>쿠팡</span><span class="si-count" data-count-for="coupang" data-count-suffix="개">198개</span></button>
+        <div class="sheet-sub" id="coupangSheetSubs" aria-label="쿠팡 하위 카테고리">
+          <button type="button" class="sheet-subbtn" data-open-cat="coupang" data-open-sub="food">식품·건강 <span data-count-for="coupang-food" data-count-suffix="">75</span></button>
+          <button type="button" class="sheet-subbtn" data-open-cat="coupang" data-open-sub="living">생활·주방·가전 <span data-count-for="coupang-living" data-count-suffix="">52</span></button>
+          <button type="button" class="sheet-subbtn" data-open-cat="coupang" data-open-sub="beauty">뷰티·헤어 <span data-count-for="coupang-beauty" data-count-suffix="">27</span></button>
+          <button type="button" class="sheet-subbtn" data-open-cat="coupang" data-open-sub="baby">출산·유아 <span data-count-for="coupang-baby" data-count-suffix="">35</span></button>
+          <button type="button" class="sheet-subbtn" data-open-cat="coupang" data-open-sub="fashion">패션·잡화 <span data-count-for="coupang-fashion" data-count-suffix="">4</span></button>
+          <button type="button" class="sheet-subbtn" data-open-cat="coupang" data-open-sub="etc">기획전·기타 <span data-count-for="coupang-etc" data-count-suffix="">5</span></button>
+        </div>
         <button type="button" class="sheet-item" data-open-cat="naver"><span class="si-ico" style="background:#03C75A">N</span><span>네이버 쇼핑</span><span class="si-count" data-count-for="naver" data-count-suffix="개">200개</span></button>
         <div class="sheet-sub" aria-label="네이버 하위 카테고리">
           <button type="button" class="sheet-subbtn" data-open-cat="naver" data-open-sub="general">일반 <span data-count-for="naver-general" data-count-suffix="">98</span></button>
@@ -5496,6 +5553,20 @@
       { key: "cheonhaemu", label: "천해무", title: "천해무 특가", shops: ["cheonhaemu"] }
     ];
 
+    // ── 쿠팡 하위 카테고리: products.json의 쿠팡 상품 subcat 값과 같은 이름으로 필터링한다 ──
+    const COUPANG_SUBS = [
+      { key: "all", label: "쿠팡 전체", title: "쿠팡 추천 핫딜", subcat: null },
+      { key: "food", label: "식품·건강", title: "쿠팡 · 식품·건강", subcat: "식품·건강" },
+      { key: "living", label: "생활·주방·가전", title: "쿠팡 · 생활·주방·가전", subcat: "생활·주방·가전" },
+      { key: "beauty", label: "뷰티·헤어", title: "쿠팡 · 뷰티·헤어", subcat: "뷰티·헤어" },
+      { key: "baby", label: "출산·유아", title: "쿠팡 · 출산·유아", subcat: "출산·유아" },
+      { key: "fashion", label: "패션·잡화", title: "쿠팡 · 패션·잡화", subcat: "패션·잡화" },
+      { key: "etc", label: "기획전·기타", title: "쿠팡 · 기획전·기타", subcat: "기획전·기타" }
+    ];
+    function coupangSub(key) {
+      return COUPANG_SUBS.find(s => s.key === key) || COUPANG_SUBS[0];
+    }
+
     function categoryItems(catKey, subKey, region) {
       if (catKey === "all") return roundRobin(products, ROUND_ROBIN_SHOPS);
       if (catKey === "naver") {
@@ -5503,6 +5574,11 @@
         let list = products.filter(p => sub.shops.includes(p.shop));
         if (sub.key === "travel" && region && region !== "all") list = list.filter(p => p.region === region);
         if (sub.key === "all") return roundRobin(list, ["naver", "travel", "cheonhaemu"]);
+        return pinnedFirst(list);
+      }
+      if (catKey === "coupang") {
+        const sub = coupangSub(subKey);
+        const list = products.filter(p => p.shop === "coupang" && (!sub.subcat || p.subcat === sub.subcat));
         return pinnedFirst(list);
       }
       const cat = CATS[catKey] || CATS.all;
@@ -5514,6 +5590,7 @@
         if (sub.key === "travel") return sub.title + (region && region !== "all" ? " · " + region : "");
         return sub.title;
       }
+      if (catKey === "coupang") return coupangSub(subKey).title;
       return (CATS[catKey] || CATS.all).title;
     }
 
@@ -5739,7 +5816,9 @@
     // ── 카테고리 뷰 (세로 스크롤 그리드) ──
     function renderCategory(catKey, subKey, region) {
       const cat = CATS[catKey] || CATS.all;
-      const sub = cat.key === "naver" ? (NAVER_SUBS.find(s => s.key === subKey) || NAVER_SUBS[0]) : NAVER_SUBS[0];
+      const sub = cat.key === "naver" ? (NAVER_SUBS.find(s => s.key === subKey) || NAVER_SUBS[0])
+                : cat.key === "coupang" ? coupangSub(subKey)
+                : NAVER_SUBS[0];
       const reg = (cat.key === "naver" && sub.key === "travel") ? (region || "all") : "all";
       const list = categoryItems(cat.key, sub.key, reg);
 
@@ -5747,12 +5826,37 @@
       $("catCount").textContent = list.length + "개";
 
       const subWrap = $("catSubtabs");
-      subWrap.hidden = cat.key !== "naver";
-      subWrap.querySelectorAll(".cat-subtab").forEach(b => {
-        const on = b.dataset.sub === sub.key;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-selected", on ? "true" : "false");
-      });
+      const showNaverSubs = cat.key === "naver";
+      subWrap.hidden = !showNaverSubs;
+      if (showNaverSubs) {
+        subWrap.querySelectorAll(".cat-subtab").forEach(b => {
+          const on = b.dataset.sub === sub.key;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+      }
+
+      const cpSubWrap = $("coupangSubtabs");
+      if (cpSubWrap) {
+        const showCpSubs = cat.key === "coupang";
+        cpSubWrap.hidden = !showCpSubs;
+        if (showCpSubs) {
+          cpSubWrap.querySelectorAll(".cat-subtab").forEach(b => {
+            const on = b.dataset.sub === sub.key;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          // 고른 탭(딥링크 포함)이 가로 스크롤 밖에 있으면 보이도록 탭 줄만 살짝 옮긴다
+          const activeBtn = cpSubWrap.querySelector(".cat-subtab.active");
+          if (activeBtn && cpSubWrap.scrollWidth > cpSubWrap.clientWidth) {
+            const wr = cpSubWrap.getBoundingClientRect();
+            const br = activeBtn.getBoundingClientRect();
+            if (br.left < wr.left + 8 || br.right > wr.right - 8) {
+              cpSubWrap.scrollLeft += (br.left - wr.left) - 14;
+            }
+          }
+        }
+      }
 
       const regWrap = $("regionChips");
       const showRegion = cat.key === "naver" && sub.key === "travel";
@@ -5807,7 +5911,9 @@
       const v = next.v || "home";
       if (v === "cat") {
         const cat = CATS[next.cat] ? next.cat : "all";
-        const sub = cat === "naver" ? (NAVER_SUBS.some(s => s.key === next.sub) ? next.sub : "all") : "all";
+        let sub = "all";
+        if (cat === "naver") sub = NAVER_SUBS.some(s => s.key === next.sub) ? next.sub : "all";
+        else if (cat === "coupang") sub = COUPANG_SUBS.some(s => s.key === next.sub) ? next.sub : "all";
         const region = (cat === "naver" && sub === "travel") ? (next.region || "all") : "all";
         return { v: "cat", cat: cat, sub: sub, region: region };
       }
@@ -5821,7 +5927,7 @@
     }
     function stateToHash(st) {
       if (st.v === "home") return "#home";
-      if (st.v === "cat") return "#cat-" + st.cat + (st.cat === "naver" && st.sub && st.sub !== "all" ? "-" + st.sub : "");
+      if (st.v === "cat") return "#cat-" + st.cat + ((st.cat === "naver" || st.cat === "coupang") && st.sub && st.sub !== "all" ? "-" + st.sub : "");
       if (st.v === "search") return "#search/" + encodeURIComponent(st.q || "");
       if (st.v === "fav") return "#fav";
       if (st.v === "attendance") return "#attendance";
@@ -5843,6 +5949,7 @@
         const parts = h.slice(4).split("-");
         const cat = CATS[parts[0]] ? parts[0] : "all";
         if (cat === "naver" && parts[1]) return { v: "cat", cat: "naver", sub: parts[1] };
+        if (cat === "coupang" && parts[1]) return { v: "cat", cat: "coupang", sub: parts[1] };
         return { v: "cat", cat: cat };
       }
       return { v: "home" };
@@ -6122,6 +6229,17 @@
         openView({ v: "cat", cat: "naver", sub: sub }, { replace: true });
       });
     }
+    // ── 쿠팡 하위 탭 (쿠팡 전체 | 식품·건강 | 생활·주방·가전 | 뷰티·헤어 | 출산·유아 | 패션·잡화 | 기획전·기타) ──
+    const cpSubTabs = $("coupangSubtabs");
+    if (cpSubTabs) {
+      cpSubTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".cat-subtab");
+        if (!btn) return;
+        const sub = btn.dataset.sub || "all";
+        trackGa("cat_subtab_select", { cat: "coupang", sub: sub });
+        openView({ v: "cat", cat: "coupang", sub: sub }, { replace: true, scrollTop: false });
+      });
+    }
     // ── 여행 지역 칩 (여행 하위 탭에서만 표시) ──
     const regionChips = $("regionChips");
     if (regionChips) {
@@ -6151,6 +6269,12 @@
         kakao: n(["kakao"]),
         toss: n(["toss"])
       };
+      // 쿠팡 하위 카테고리 개수는 products.json의 subcat 값에서 실시간 계산
+      COUPANG_SUBS.forEach(s => {
+        counts["coupang-" + s.key] = s.subcat
+          ? products.filter(p => p.shop === "coupang" && p.subcat === s.subcat).length
+          : n(["coupang"]);
+      });
       document.querySelectorAll("[data-count-for]").forEach(el => {
         const k = el.dataset.countFor;
         if (!(k in counts)) return;

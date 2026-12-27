@@ -5868,13 +5868,63 @@
         </article>`;
     }
 
-    // ── 홈: 플랫폼별 가로 스크롤 상품 줄 ──
+    // ── 홈: 플랫폼별 가로 스크롤 상품 줄 — 상단 고정 + 카테고리별 '최근에 올린 상품' ──
+    //  · 상품 100개 이상 카테고리는 상단 고정 포함 최대 10개, 100개 미만 카테고리는 최대 5개
+    //  · 고정 6종(PINNED_ORDER) → 쿠팡 355(TOP_AFTER_PINNED) 순서는 그대로 맨 앞에 두고, 남는 자리를 최근 상품으로 채운다
+    //  · '최근에 올린' 기준: 같은 쇼핑몰 안에서 상품 번호가 클수록 최근에 올린 상품 (쿠팡 366 → 365 → …, 여행 056 → 055 → …)
+    //  · 여러 쇼핑몰을 묶은 줄(지금 뜨는 핫딜 · 네이버 쇼핑)은 쇼핑몰별 최근 순 목록을 한 개씩 번갈아 채운다
+    const HOME_ROW_MAX_LARGE = 10;
+    const HOME_ROW_MAX_SMALL = 5;
+    const HOME_ROW_LARGE_MIN = 100;
+
+    function productNum(item) {
+      const n = idNumber(item && item.id);
+      return n === "" ? -1 : Number(n);
+    }
+    function recentFirst(list) {
+      return list.slice().sort((a, b) => productNum(b) - productNum(a));
+    }
+    function homeRowItems(list, shopOrder) {
+      const max = list.length >= HOME_ROW_LARGE_MIN ? HOME_ROW_MAX_LARGE : HOME_ROW_MAX_SMALL;
+      const pinned = list.filter(item => item.pinned);
+      pinned.sort((a, b) => {
+        const ai = PINNED_ORDER.indexOf(a.id);
+        const bi = PINNED_ORDER.indexOf(b.id);
+        return (ai === -1 ? PINNED_ORDER.length : ai) - (bi === -1 ? PINNED_ORDER.length : bi);
+      });
+      const boosted = TOP_AFTER_PINNED
+        .map(id => list.find(item => item.id === id && !item.pinned))
+        .filter(Boolean);
+      const head = pinned.concat(boosted).slice(0, max);
+      const used = new Set(head.map(item => item.id));
+      const pools = shopOrder.map(() => []);
+      const shopPos = new Map(shopOrder.map((shop, i) => [shop, i]));
+      for (const item of list) {
+        if (used.has(item.id)) continue;
+        let i = shopPos.get(item.shop);
+        if (i === undefined) { shopPos.set(item.shop, pools.length); i = pools.length; pools.push([]); }
+        pools[i].push(item);
+      }
+      const queues = pools.map(recentFirst);
+      const tail = [];
+      const slots = Math.max(0, max - head.length);
+      for (let round = 0; tail.length < slots; round++) {
+        let took = false;
+        for (const q of queues) {
+          if (tail.length >= slots) break;
+          if (round < q.length) { tail.push(q[round]); took = true; }
+        }
+        if (!took) break;
+      }
+      return head.concat(tail);
+    }
+
     const HOME_ROWS = [
-      { key: "hot", title: "🔥 지금 뜨는 핫딜", cat: "all", get: () => roundRobin(products, ROUND_ROBIN_SHOPS).slice(0, 12) },
-      { key: "coupang", title: "쿠팡 추천", cat: "coupang", get: () => categoryItems("coupang", "all", "all").slice(0, 15) },
-      { key: "naver", title: "네이버 쇼핑", cat: "naver", get: () => categoryItems("naver", "all", "all").slice(0, 15) },
-      { key: "kakao", title: "카카오톡 선물하기", cat: "kakao", get: () => categoryItems("kakao", "all", "all").slice(0, 15) },
-      { key: "toss", title: "토스쇼핑", cat: "toss", chip: "🎁 0원 뽑기 · 최저가 보상", get: () => categoryItems("toss", "all", "all").slice(0, 15) }
+      { key: "hot", title: "🔥 지금 뜨는 핫딜", cat: "all", get: () => homeRowItems(products, ROUND_ROBIN_SHOPS) },
+      { key: "coupang", title: "쿠팡 추천", cat: "coupang", get: () => homeRowItems(products.filter(p => p.shop === "coupang"), ["coupang"]) },
+      { key: "naver", title: "네이버 쇼핑", cat: "naver", get: () => homeRowItems(products.filter(p => p.shop === "naver" || p.shop === "travel" || p.shop === "cheonhaemu"), ["naver", "travel", "cheonhaemu"]) },
+      { key: "kakao", title: "카카오톡 선물하기", cat: "kakao", get: () => homeRowItems(products.filter(p => p.shop === "kakao"), ["kakao"]) },
+      { key: "toss", title: "토스쇼핑", cat: "toss", chip: "🎁 0원 뽑기 · 최저가 보상", get: () => homeRowItems(products.filter(p => p.shop === "toss"), ["toss"]) }
     ];
 
     function renderHomeRows() {

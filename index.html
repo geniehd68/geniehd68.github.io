@@ -11,13 +11,13 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>링크모음 홈페이지 | 스마트 쇼핑 & 꿀팁 허브</title>
-  <meta name="description" content="매일 검증된 최저가 핫딜과 스타들의 살림·쇼핑 루틴을 모았습니다. 쿠팡, 토스쇼핑, 네이버쇼핑, 카카오 선물하기 특가 모음.">
+  <title>지니 핫딜 | 쿠팡·네이버·카톡 선물하기·토스쇼핑 특가 모음</title>
+  <meta name="description" content="쿠팡, 네이버쇼핑(일반·여행·천해무), 카카오톡 선물하기, 토스쇼핑의 오늘의 특가를 한눈에 모았습니다.">
   <!-- OG(Open Graph) 기본값 — SNS·카카오톡 공유 미리보기. 값은 data/config.json으로도 덮어쓴다 -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="지니의 핫딜">
-  <meta property="og:title" content="링크모음 홈페이지 | 스마트 쇼핑 &amp; 꿀팁 허브">
-  <meta property="og:description" content="매일 검증된 최저가 핫딜과 스타들의 살림·쇼핑 루틴을 모았습니다. 쿠팡, 토스쇼핑, 네이버쇼핑, 카카오 선물하기 특가 모음.">
+  <meta property="og:title" content="지니 핫딜 | 쿠팡·네이버·카톡 선물하기·토스쇼핑 특가 모음">
+  <meta property="og:description" content="쿠팡, 네이버쇼핑(일반·여행·천해무), 카카오톡 선물하기, 토스쇼핑의 오늘의 특가를 한눈에 모았습니다.">
   <meta property="og:url" content="https://geniehd68.github.io/">
   <meta property="og:image" content="https://geniehd68.github.io/images/logo.png">
   <meta name="twitter:card" content="summary">
@@ -59,7 +59,9 @@
       });
     }
   </script>
-  <style>
+  <style id="legacy-style">
+    /* 2026-12-27 리뉴얼: 기존 스타일은 @layer legacy(우선순위 최하)로 보존 — 아래 cp-renewal 스타일이 항상 우선 */
+    @layer legacy {
     :root {
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
@@ -3801,36 +3803,1217 @@
       color: var(--text);
       user-select: all;
     }
+    }
+  </style>
+
+  <style id="cp-renewal">
+    /* ============================================================
+       지니 핫딜 — 쿠팡 모바일 스타일 리뉴얼 (2026-12-27)
+       기존 스타일은 @layer legacy(가장 낮은 우선순위)로 남겨 두고
+       (출석·설치 모달, 토스 배너 등 기존 부품 재사용),
+       이 블록(레이어 밖)이 새 화면의 규칙을 덮어쓴다.
+       ============================================================ */
+    :root {
+      --cp-red: #E52528;
+      --cp-red-d: #C2181B;
+      --cp-blue: #1E6BFF;
+      --cp-blue-d: #0B4FD6;
+      --cp-ink: #101828;
+      --cp-sub: #5b6472;
+      --cp-muted: #8a93a0;
+      --cp-line: #e9ecf1;
+      --cp-bg: #f3f5f8;
+      --bn-h: 62px;
+    }
+
+    [hidden] { display: none !important; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      background: var(--cp-bg);
+      color: var(--cp-ink);
+      line-height: 1.5;
+      padding-bottom: calc(var(--bn-h) + env(safe-area-inset-bottom, 0px) + 26px);
+      overflow-x: hidden;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    }
+
+    /* ── 상단 헤더: 지니 핫딜 워드마크 + 둥근 검색창 ── */
+    .cp-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 1px solid #eef0f3;
+      box-shadow: 0 1px 6px rgba(16, 24, 40, 0.04);
+    }
+    .cp-header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px 12px;
+    }
+    .cp-top {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+    }
+    .cp-wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 3px;
+      text-decoration: none;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -1.6px;
+      line-height: 1;
+      padding: 2px 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cp-wordmark .wm-a { color: var(--cp-red); }
+    .cp-wordmark .wm-b { color: var(--cp-blue); }
+    .cp-top .ga-hotspot {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 36px;
+      margin: 0 0 0 6px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      outline: none;
+      opacity: 0;
+      cursor: default;
+    }
+
+    .cp-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 50px;
+      margin-top: 8px;
+      padding: 0 8px 0 16px;
+      border: 2px solid #1d2430;
+      border-radius: 999px;
+      background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .cp-search:focus-within {
+      border-color: var(--cp-blue);
+      box-shadow: 0 0 0 3px rgba(30, 107, 255, 0.14);
+    }
+    .cp-search-ico {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      color: #1d2430;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+    }
+    #searchInput.search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      padding: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--cp-ink);
+      letter-spacing: -0.2px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    #searchInput::placeholder { color: #8a93a0; font-weight: 600; }
+    #searchInput::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+    .cp-search-clear {
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 50%;
+      border: 0;
+      background: #eef1f5;
+      color: #566070;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── 본문 · 뷰 ── */
+    .cp-main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 0 10px;
+    }
+    .view { display: block; }
+
+    /* ── 자동 롤링 카테고리 배너 (쿠팡 · 네이버 · 카톡 선물하기 · 토스) ── */
+    .hero-roll {
+      position: relative;
+      padding: 12px 14px 0;
+    }
+    .hero-viewport {
+      overflow: hidden;
+      border-radius: 22px;
+      touch-action: pan-y;
+      box-shadow: 0 8px 22px rgba(16, 24, 40, 0.12);
+    }
+    .hero-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+      will-change: transform;
+    }
+    .hero-card {
+      position: relative;
+      flex: 0 0 100%;
+      min-width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 174px;
+      padding: 18px 20px 42px;
+      border-radius: 22px;
+      color: #ffffff;
+      text-decoration: none;
+      overflow: hidden;
+      isolation: isolate;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      right: -46px;
+      top: -58px;
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      z-index: -1;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: 62px;
+      bottom: -76px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.10);
+      z-index: -1;
+    }
+    .hero-coupang { background: linear-gradient(135deg, #E52528 0%, #C2181B 58%, #9E1215 100%); }
+    .hero-naver { background: linear-gradient(135deg, #03C75A 0%, #02A34B 100%); }
+    .hero-kakao { background: linear-gradient(135deg, #FEE500 0%, #FFD500 100%); color: #191600; }
+    .hero-kakao::before, .hero-kakao::after { background: rgba(0, 0, 0, 0.06); }
+    .hero-toss { background: linear-gradient(135deg, #0064FF 0%, #0041B8 100%); }
+    .hero-deco {
+      position: absolute;
+      right: 16px;
+      top: 14px;
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+    .hero-kakao .hero-deco { background: rgba(0, 0, 0, 0.08); color: #191600; }
+    .hero-deco svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .hero-kicker { font-size: 12.5px; font-weight: 800; letter-spacing: 0.03em; opacity: 0.92; margin-bottom: 3px; }
+    .hero-title { font-size: 33px; font-weight: 900; letter-spacing: -1.4px; line-height: 1.08; }
+    .hero-sub { font-size: 14.5px; font-weight: 700; opacity: 0.95; margin-top: 4px; }
+    .hero-foot { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+    .hero-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .hero-kakao .hero-count { background: rgba(0, 0, 0, 0.10); }
+    .hero-go { font-size: 14px; font-weight: 800; opacity: 0.95; }
+    .hero-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 11px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      z-index: 2;
+    }
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      transition: width 0.2s, background 0.2s;
+    }
+    .hero-dot.active { width: 20px; background: #ffffff; }
+
+    /* ── 홈: 플랫폼별 가로 스크롤 상품 줄 ── */
+    .cp-rows { padding: 2px 0 0; }
+    .cp-row { margin-top: 22px; }
+    .cp-row:first-child { margin-top: 16px; }
+    .cp-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 16px 8px;
+    }
+    .cp-row-title {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      color: var(--cp-ink);
+      line-height: 1.25;
+      min-width: 0;
+    }
+    .row-more {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      border: 1px solid #e2e6ec;
+      background: #ffffff;
+      color: #4b5563;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hscroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 14px;
+      padding: 2px 14px 10px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .hscroll::-webkit-scrollbar { display: none; }
+    .hscroll > .pcard {
+      flex: 0 0 calc((100% - 20px) / 2.3);
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+
+    /* ── 상품 카드 (공통) ── */
+    .pcard {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 1px solid #edf0f4;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+      min-width: 0;
+      transition: box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .pcard.is-pinned { border-color: #f3d08f; box-shadow: 0 2px 10px rgba(245, 158, 11, 0.14); }
+    @media (hover: hover) {
+      .pcard:hover { box-shadow: 0 8px 20px rgba(16, 24, 40, 0.11); }
+      .pcard:hover .pcard-img { transform: scale(1.03); }
+    }
+    .pcard-media {
+      position: relative;
+      display: block;
+      aspect-ratio: 1 / 1;
+      background: #f7f8fa;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pcard-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .pcard-media.is-noimg { display: flex; align-items: center; justify-content: center; background: #f1f3f6; }
+    .pcard-emoji { display: none; font-size: 52px; line-height: 1; }
+    .pcard-media.is-noimg .pcard-emoji { display: block; }
+    .pcard-media.is-noimg .pcard-pin, .pcard-media.is-noimg .pcard-region { z-index: 2; }
+    .pcard-pin {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fff7e6;
+      border: 1px solid #f3d08f;
+      color: #a15c07;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.14);
+      pointer-events: none;
+    }
+    .pcard-region {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      z-index: 2;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(17, 24, 39, 0.78);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      pointer-events: none;
+    }
+    .fav-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(16, 24, 40, 0.08);
+      background: rgba(255, 255, 255, 0.94);
+      color: #b6bec9;
+      font-size: 20px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 1px 5px rgba(16, 24, 40, 0.14);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fav-btn.is-fav { color: var(--cp-red); }
+    .fav-btn:focus-visible { outline: 2px solid var(--cp-blue); outline-offset: 2px; }
+
+    .pcard-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 10px 10px;
+      min-width: 0;
+    }
+    .pcard-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 1px; }
+    .item-id {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--cp-ink);
+      background: #eef1f5;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+    }
+    .pcard-shop {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      letter-spacing: -0.2px;
+    }
+    .pcard-shop.shop-coupang { background: #ffe9e9; color: #c81b1f; }
+    .pcard-shop.shop-toss { background: #e6f0ff; color: #0a4fd6; }
+    .pcard-shop.shop-naver { background: #e3f8ec; color: #028a44; }
+    .pcard-shop.shop-kakao { background: #fff3b8; color: #6f5200; }
+    .pcard-shop.shop-travel { background: #e0f2fe; color: #0369a1; }
+    .pcard-shop.shop-cheonhaemu { background: #d5f5ef; color: #0b7f72; }
+    .pcard .product-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.36;
+      letter-spacing: -0.25px;
+      color: var(--cp-ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: keep-all;
+    }
+    .pcard .card-price {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--cp-red);
+      letter-spacing: -0.4px;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .pcard .product-specs {
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--cp-sub);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: keep-all;
+      margin: 0;
+    }
+    .pcard-delivery {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0b8a5f;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .pcard-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    .pcard .btn-buy {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      padding: 0 8px;
+      border-radius: 11px;
+      background: var(--cp-blue);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pcard .btn-buy .buy-full { display: none; }
+    .pcard .btn-buy .buy-short { display: inline; }
+    .pcard .btn-buy--coupang { background: #E52528; }
+    .pcard .btn-buy--naver { background: #03a34c; }
+    .pcard .btn-buy--kakao { background: #FEE500; color: #191600; }
+    .pcard .btn-buy--toss { background: #0064FF; }
+    .pcard .btn-buy--travel { background: #0b8fe0; }
+    .pcard .btn-buy--cheonhaemu { background: #0f9387; }
+    .pcard .btn-share {
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 11px;
+      border: 1px solid #e3e7ec;
+      background: #f7f8fa;
+      font-size: 17px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── 카테고리 · 검색 · 찜: 위·아래 세로 스크롤 그리드 ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 4px 14px 8px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    @media (min-width: 640px) {
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 6px 16px 10px; }
+    }
+    @media (min-width: 900px) {
+      .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1120px) {
+      .product-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    .page-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 14px 8px;
+    }
+    .page-back {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 38px;
+      padding: 0 12px 0 10px;
+      border-radius: 999px;
+      border: 1px solid #e1e5eb;
+      background: #ffffff;
+      color: var(--cp-ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .page-title {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      color: var(--cp-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .page-count {
+      flex: 0 0 auto;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--cp-sub);
+      white-space: nowrap;
+    }
+    .cat-subtabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 14px 8px;
+      max-width: 1120px;
+      margin: 0 auto;
+      scrollbar-width: none;
+    }
+    .cat-subtabs::-webkit-scrollbar { display: none; }
+    .cat-subtab {
+      flex: 0 0 auto;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid #dfe3e9;
+      background: #ffffff;
+      color: #374151;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-subtab.active { background: #111827; border-color: #111827; color: #ffffff; }
+    .region-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 14px 8px;
+      max-width: 1120px;
+      margin: 0 auto;
+      scrollbar-width: none;
+      flex-wrap: nowrap;
+    }
+    .region-chips::-webkit-scrollbar { display: none; }
+    .region-chip {
+      flex: 0 0 auto;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid #e1e5eb;
+      background: #f7f8fa;
+      color: #4b5563;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .region-chip.active { background: #e8f0ff; border-color: var(--cp-blue); color: #1a4fd0; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 16px;
+      background: #ffffff;
+      border: 1px dashed #dfe3e9;
+      border-radius: 18px;
+      color: var(--cp-sub);
+    }
+    .empty-state h3 { font-size: 17px; font-weight: 800; color: var(--cp-ink); margin-bottom: 6px; }
+    .empty-state p { font-size: 14px; line-height: 1.6; }
+
+    /* ── 찜 · 최근 본 상품 뷰 ── */
+    .fav-sec { padding: 4px 14px 0; max-width: 1120px; margin: 0 auto; }
+    .fav-sec .cp-row-title { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 0 2px; }
+    .fav-sec .product-grid { padding-left: 0; padding-right: 0; }
+    .cp-count { font-size: 14px; font-weight: 800; color: var(--cp-muted); }
+    #viewFav .recent-strip { max-width: 1092px; margin: 22px auto 0; }
+    .recent-strip {
+      margin: 22px 0 0;
+      padding: 14px;
+      border: 1px solid var(--cp-line);
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: none;
+    }
+    .recent-title { font-size: 17px; font-weight: 900; letter-spacing: -0.4px; color: var(--cp-ink); }
+    .recent-clear {
+      border: 1px solid #e3e7ec;
+      background: #f7f8fa;
+      color: var(--cp-sub);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+    .recent-list { gap: 10px; }
+    .recent-item { width: 72px; gap: 4px; }
+    .recent-thumb { width: 64px; height: 64px; border-radius: 14px; font-size: 24px; }
+    .recent-label { max-width: 72px; font-size: 12px; font-weight: 700; }
+
+    /* ── 하단으로 이동한 영역: 출석체크 · 협업 버튼 + 추천 배너 ── */
+    .hub { margin-top: 28px; padding: 0 14px; }
+    .att-band {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      width: 100%;
+      margin: 0 0 14px;
+    }
+    .att-band #attCta {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0;
+      padding: 13px 13px 13px 15px;
+      border: 1px solid #c7d9ff;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #eef4ff 0%, #ffffff 100%);
+      color: var(--cp-ink);
+      box-shadow: 0 2px 10px rgba(30, 107, 255, 0.09);
+      cursor: pointer;
+      text-align: left;
+    }
+    .att-cta-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+    .att-cta-txt b { font-size: 16px; font-weight: 900; color: var(--cp-ink); letter-spacing: -0.3px; line-height: 1.3; }
+    .att-cta-txt span { font-size: 12.5px; color: var(--cp-sub); line-height: 1.35; }
+    .att-cta-full { display: none; }
+    .att-cta-short { display: block; }
+    @media (min-width: 640px) {
+      .att-cta-full { display: block; }
+      .att-cta-short { display: none; }
+    }
+    .att-cta-btn {
+      flex: 0 0 auto;
+      height: 42px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--cp-blue);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px -10px rgba(30, 107, 255, 0.9);
+    }
+    .att-cta-btn:active { transform: translateY(1px); }
+    .att-collab-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 84px;
+      padding: 0 16px;
+      border: 1px solid #f5d488;
+      border-radius: 18px;
+      background: #fff8e6;
+      color: #8a4b00;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.10);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .att-collab-btn:active { transform: translateY(1px); }
+    .att-collab-main { display: inline-flex; align-items: center; gap: 4px; }
+    .att-collab-sub { display: none; }
+
+    /* 하단 추천 배너 2종 (기존 상단 배너 이동) */
+    .banner-row { display: flex; flex-direction: column; gap: 12px; }
+    .banner-row .ad-wrapper {
+      margin: 0;
+      padding: 10px;
+      border: 1px solid var(--cp-line);
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: none;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+    .banner-row .ad-label { font-size: 11.5px; color: var(--cp-muted); margin-bottom: 6px; letter-spacing: 0.2px; }
+    .banner-row .ad-content { width: 100%; display: flex; justify-content: center; align-items: center; overflow-x: auto; }
+    .banner-row .ad-carousel-inner { width: 100%; max-width: 680px; }
+    .banner-row .ad-carousel-inner iframe { width: 100%; max-width: 100%; height: 140px; border: 0; display: block; margin: 0 auto; }
+    .banner-row .toss-wrapper { margin-top: 0; }
+    @media (min-width: 900px) {
+      .banner-row { flex-direction: row; align-items: stretch; }
+      .banner-row .ad-wrapper { flex: 1 1 0; min-width: 0; justify-content: flex-start; }
+    }
+
+    /* ── 출석체크 하위 페이지 (#attendance) ── */
+    .view-sub { max-width: 720px; margin: 0 auto; padding: 0 14px 8px; }
+    .att-page {
+      background: #ffffff;
+      border: 1px solid var(--cp-line);
+      border-radius: 22px;
+      padding: 18px 16px 16px;
+      box-shadow: 0 2px 10px rgba(16, 24, 40, 0.04);
+    }
+    .att-page .att-head { padding-right: 0; gap: 12px; }
+    .att-page .att-head-ico { width: 52px; height: 52px; flex-basis: 52px; font-size: 26px; border-radius: 16px; }
+    .att-page .att-head h2 { font-size: 23px; font-weight: 900; letter-spacing: -0.6px; line-height: 1.25; color: var(--cp-ink); }
+    .att-page .att-sub { font-size: 14px; margin-top: 3px; color: var(--cp-sub); }
+    .att-page #attBody { margin-top: 18px; }
+    .att-page .att-lead { font-size: 15px; line-height: 1.6; margin-bottom: 12px; color: #475569; }
+    .att-page .att-lead b { color: var(--cp-ink); }
+    .att-page .att-nick { padding: 14px 14px; border-radius: 14px; font-size: 17px; margin-bottom: 10px; border: 1.5px solid #cbd5e1; }
+    .att-page button.att-cta { padding: 15px 16px; border-radius: 16px; font-size: 16.5px; font-weight: 800; }
+    .att-page .att-note { font-size: 13px; line-height: 1.55; margin-top: 9px; }
+    .att-page .att-err { font-size: 13.5px; padding: 10px 12px; border-radius: 12px; }
+    .att-page .att-stat { padding: 12px 8px; border-radius: 14px; font-size: 13px; }
+    .att-page .att-stat b { font-size: 19px; }
+    .att-page .att-stats { gap: 8px; }
+    .att-page .att-done-title { font-size: 20px; }
+    .att-page .att-done-nick { font-size: 15px; }
+    .att-page .att-board { margin-top: 18px; padding-top: 14px; }
+    .att-page .att-board-title { font-size: 16px; }
+    .att-page .att-board-count { font-size: 13px; }
+    .att-page .att-rank-row { padding: 9px 10px; border-radius: 12px; font-size: 15px; gap: 10px; }
+    .att-page .att-rank-no { flex-basis: 24px; font-size: 15px; }
+    .att-page .att-board-empty { font-size: 13.5px; padding: 8px 2px; }
+    .att-page .att-event { margin-top: 14px; padding: 11px 12px; border-radius: 14px; font-size: 13.5px; }
+    .att-page .att-foot { margin-top: 16px; padding-top: 14px; font-size: 12.5px; }
+    .att-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid #c7d9ff;
+      background: #eef4ff;
+      color: #1a4fd0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .att-pill.done { border-color: #bbf7d0; background: #ecfdf5; color: #15803d; }
+
+    /* ── 협업 하위 페이지 (#collab) ── */
+    .collab-page {
+      background: #ffffff;
+      border: 1px solid var(--cp-line);
+      border-radius: 22px;
+      padding: 18px 16px 16px;
+      box-shadow: 0 2px 10px rgba(16, 24, 40, 0.04);
+    }
+    .collab-page-hero { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .collab-ico {
+      flex: 0 0 52px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: #fff4d6;
+      border: 1px solid #f5d488;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+    .collab-page-hero b { display: block; font-size: 23px; font-weight: 900; letter-spacing: -0.6px; line-height: 1.25; color: var(--cp-ink); }
+    .collab-page-hero span { display: block; margin-top: 3px; font-size: 14px; color: var(--cp-sub); line-height: 1.5; }
+    .collab-page-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+    @media (min-width: 560px) { .collab-page-actions { grid-template-columns: 1.4fr 1fr; } }
+    .collab-page .collab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--cp-line);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      cursor: pointer;
+    }
+    .collab-page .collab-btn-mail { background: var(--cp-blue); border-color: var(--cp-blue); color: #ffffff; box-shadow: 0 8px 18px -10px rgba(30, 107, 255, 0.9); }
+    .collab-page .collab-btn-copy { background: #f4f6f9; color: #1f2937; }
+    .collab-page-mail {
+      font-size: 14.5px;
+      color: #475569;
+      text-align: center;
+      margin: 0 0 14px;
+      padding: 10px;
+      border-radius: 12px;
+      background: #f7f8fa;
+      border: 1px dashed #dfe3e9;
+    }
+    .collab-page-info { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.55; color: #4b5563; }
+    .collab-page-info li { position: relative; padding-left: 16px; word-break: keep-all; }
+    .collab-page-info li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: #f5b301; }
+
+    /* ── 푸터 (대가성 고지 · 가격 변동 안내 · 개인정보 · 문의) ── */
+    .cp-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--cp-line);
+      margin: 30px 0 0;
+      padding: 18px 14px calc(26px + env(safe-area-inset-bottom, 0px));
+      text-align: center;
+      color: var(--cp-sub);
+      font-size: 12px;
+      max-width: none;
+    }
+    .footer-inner { max-width: 1120px; margin: 0 auto; }
+    .footer-notices { display: flex; flex-direction: column; gap: 8px; max-width: 720px; margin: 0 auto 14px; }
+    .footer-notices .affiliate-notice {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 6px;
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f4f6f9;
+      color: #4b5563;
+      font-size: 12.5px;
+      line-height: 1.5;
+      text-align: left;
+    }
+    .footer-notices .affiliate-notice span { color: var(--cp-red); font-weight: 900; }
+    .footer-notices .price-note {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #fde68a;
+      background: #fffbeb;
+      color: #8a4b06;
+      font-size: 12.5px;
+      line-height: 1.55;
+      text-align: left;
+    }
+    .footer-tagline { font-size: 13px; font-weight: 800; color: var(--cp-ink); margin: 0 0 6px; }
+    .footer-channels { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 4px; margin: 0 0 2px; }
+    .footer-channel-link {
+      display: inline-block;
+      padding: 4px 6px;
+      border: 0;
+      border-radius: 6px;
+      background: none;
+      color: #6b7280;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .footer-mini { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; margin: 0 0 2px; }
+    .footer-mini-link {
+      display: inline-block;
+      padding: 4px 6px;
+      border: 0;
+      background: none;
+      color: #6b7280;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .footer-info {
+      max-width: 720px;
+      margin: 14px auto 0;
+      padding: 14px 14px 12px;
+      border: 1px solid var(--cp-line);
+      border-radius: 16px;
+      background: #f9fafb;
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #5b6472;
+    }
+    .footer-info-row + .footer-info-row { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e3e7ec; }
+    .footer-info-title { font-size: 12.5px; font-weight: 800; color: var(--cp-ink); margin-bottom: 3px; }
+    .footer-info .footer-disclaimer { margin-top: 0; line-height: 1.65; }
+    .footer-contact-email { font-weight: 800; color: var(--cp-ink); user-select: all; }
+
+    /* ── 토스트 ── */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--bn-h) + env(safe-area-inset-bottom, 0px) + 18px);
+      transform: translateX(-50%) translateY(24px);
+      z-index: 300;
+      background: #111827;
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* ── 맨 아래 고정 아이콘 내비게이션 바 ── */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 150;
+      background: #ffffff;
+      border-top: 1px solid #e7eaef;
+      box-shadow: 0 -3px 12px rgba(16, 24, 40, 0.06);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .bottom-nav-inner {
+      max-width: 560px;
+      height: var(--bn-h);
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+    }
+    .bn-item {
+      flex: 1 1 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: #1f2937;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bn-item svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      overflow: visible;
+    }
+    .bn-item .bn-home-body { fill: none; stroke: currentColor; }
+    .bn-item.is-active { color: var(--cp-blue); }
+    .bn-item.is-active .bn-home-body { fill: currentColor; }
+    .bn-item.is-active .bn-door { stroke: #ffffff; }
+    .bn-item.is-active .bn-grid rect { fill: currentColor; }
+    .bn-item.is-active .bn-heart { fill: currentColor; }
+    .bn-item.is-active .bn-search, .bn-item.is-active .bn-menu { stroke-width: 2.4; }
+    .bn-badge {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      margin-left: 8px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 9px;
+      background: var(--cp-red);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 18px;
+      text-align: center;
+      box-shadow: 0 0 0 2px #ffffff;
+      pointer-events: none;
+    }
+
+    /* ── 바텀시트 (카테고리 / 더보기) ── */
+    .sheet-modal { position: fixed; inset: 0; z-index: 250; }
+    .sheet-backdrop { position: absolute; inset: 0; background: rgba(10, 15, 25, 0.5); animation: cpSheetFade 0.18s ease-out; }
+    .sheet-panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 24px 24px 0 0;
+      padding: 6px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+      animation: cpSheetUp 0.22s ease-out;
+    }
+    @keyframes cpSheetFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes cpSheetUp { from { transform: translateY(100%); } to { transform: none; } }
+    .sheet-grip { width: 44px; height: 5px; border-radius: 3px; background: #d6dbe2; margin: 6px auto 8px; }
+    .sheet-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #f1f4f7;
+      color: #374151;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sheet-title { font-size: 19px; font-weight: 900; letter-spacing: -0.5px; margin: 4px 0 10px; color: var(--cp-ink); }
+    .sheet-list { display: flex; flex-direction: column; gap: 8px; }
+    .sheet-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 58px;
+      padding: 9px 12px;
+      border: 1px solid #edf0f4;
+      border-radius: 16px;
+      background: #ffffff;
+      color: var(--cp-ink);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .sheet-item:active { background: #f5f7fa; }
+    .si-ico {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+    .si-count { margin-left: auto; font-size: 13.5px; font-weight: 700; color: var(--cp-muted); }
+    .sheet-sub { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 4px 2px 14px; }
+    .sheet-subbtn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid #dfe3e9;
+      background: #f7f8fa;
+      color: #374151;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .sheet-subbtn span { color: var(--cp-muted); font-weight: 700; margin-left: 2px; }
+    body.sheet-lock { overflow: hidden; }
+
+    /* ── 넓은 화면(태블릿·데스크톱) 보정 ── */
+    @media (min-width: 760px) {
+      .cp-header-inner { padding: 12px 20px 14px; }
+      .cp-wordmark { font-size: 34px; }
+      .cp-search { height: 54px; max-width: 720px; }
+      .hero-viewport { border-radius: 26px; }
+      .hero-card { min-height: 212px; padding: 24px 28px 48px; border-radius: 26px; }
+      .hero-title { font-size: 44px; letter-spacing: -1.8px; }
+      .hero-sub { font-size: 17px; }
+      .hero-kicker { font-size: 14px; }
+      .hero-count, .hero-go { font-size: 14.5px; }
+      .hero-deco { width: 108px; height: 108px; font-size: 52px; right: 26px; top: 20px; border-radius: 28px; }
+      .hero-deco svg { width: 56px; height: 56px; }
+      .cp-row-title { font-size: 22px; }
+      .hscroll { gap: 14px; padding: 2px 16px 12px; }
+      .hscroll > .pcard { flex: 0 0 232px; }
+      .cp-row-head { padding: 0 18px 8px; }
+      .cp-row { margin-top: 26px; }
+      .hub { padding: 0 16px; }
+    }
+    @media (max-width: 360px) {
+      .cp-wordmark { font-size: 28px; }
+      .hero-title { font-size: 30px; }
+      .hero-sub { font-size: 13.5px; }
+      .att-cta-txt b { font-size: 15px; }
+      .cp-row-title { font-size: 18.5px; }
+      .pcard .product-title { font-size: 14.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-track, .pcard, .pcard-img, .toast { transition: none; }
+      .sheet-panel, .sheet-backdrop { animation: none; }
+    }
   </style>
 </head>
 <body>
-  <script>
-    // 보기 모드(작게/크게) 선반영: 재방문 시 깜빡임 없이 저장된 보기로 시작 (기본 = 작게)
-    (function () {
-      var m = 'compact';
-      try { var s = localStorage.getItem('view_mode_v1'); if (s === 'normal' || s === 'compact') m = s; } catch (e) {}
-      document.body.classList.add(m === 'normal' ? 'view-normal' : 'view-compact');
-    })();
-  </script>
 
-  <!-- Header -->
-  <header>
-    <div class="header-inner">
-      <a href="#" class="brand">
-        <img src="images/logo.png" alt="지니의 핫딜 로고" class="brand-logo-img" width="40" height="40">
-        <div class="brand-text">
-          <h1 id="brandTitle">지니의 핫딜</h1>
-          <p id="brandSubtitle">현명한 소비의 시작 · 최저가 검증 허브</p>
-        </div>
-      </a>
-      <!-- 희철 님만 아는 투명 버튼: 로고 바로 오른쪽, 누르면 GA4 대시보드가 새 탭으로 열린다 -->
-      <button type="button" class="ga-hotspot" id="gaHotspot" aria-hidden="true" tabindex="-1"></button>
-      <div class="header-links">
-        <button type="button" class="btn-icon btn-install" id="installBtn" aria-haspopup="dialog" aria-controls="installModal" title="즐겨찾기·홈 화면에 추가"><span class="ib-star" aria-hidden="true">⭐</span><span class="ib-label">홈추가</span></button>
-        <a href="https://www.youtube.com/@jiniekdrama" target="_blank" rel="noopener noreferrer" class="btn-icon btn-kdrama" id="headerKdramaBtn" data-config-btn="1" aria-label="유튜브 지니 K-드라마 채널 열기">🎬 K드라마</a>
-        <a href="https://influencers.coupang.com/s/jenie_store" target="_blank" rel="noopener noreferrer" class="btn-icon btn-store" id="headerStoreBtn" data-config-btn="1" aria-label="쿠팡 인플루언서 스토어 열기"><svg class="bs-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5.5" fill="#ffffff"/><path d="M18.51 17.46A8.5 8.5 0 0 1 9.09 19.99" fill="none" stroke="#1E6FE0" stroke-width="3.6" stroke-linecap="round"/><path d="M9.09 19.99A8.5 8.5 0 0 1 3.5 12" fill="none" stroke="#00A862" stroke-width="3.6" stroke-linecap="round"/><path d="M3.5 12A8.5 8.5 0 0 1 9.09 4.01" fill="none" stroke="#F5A300" stroke-width="3.6" stroke-linecap="round"/><path d="M9.09 4.01A8.5 8.5 0 0 1 18.51 6.54" fill="none" stroke="#E52528" stroke-width="3.6" stroke-linecap="round"/></svg><span class="bs-label"><span class="bs-long">쿠팡 스토어</span><span class="bs-short">쿠팡</span></span></a>
-        <a href="https://open.kakao.com/o/ghP8bkXi" target="_blank" class="btn-icon" rel="noopener" id="headerKakaoBtn" data-config-btn="1">💬 카톡방</a>
-        <a href="https://blog.naver.com/geniehd68" target="_blank" class="btn-icon" rel="noopener" id="headerBlogBtn" data-config-btn="1">📝 블로그</a>
+  <!-- ══════════ 상단 헤더: 지니 핫딜 워드마크 + 둥근 검색창 (쿠팡 모바일 스타일) ══════════ -->
+  <header class="cp-header" id="cpHeader">
+    <div class="cp-header-inner">
+      <div class="cp-top">
+        <a href="#home" class="cp-wordmark" id="homeWordmark" aria-label="지니 핫딜 홈으로 이동">
+          <span class="wm-a">지니</span><span class="wm-b">핫딜</span>
+        </a>
+        <!-- 희철 님만 아는 투명 버튼: 워드마크 바로 오른쪽, 누르면 GA4 대시보드가 새 탭으로 열린다 -->
+        <button type="button" class="ga-hotspot" id="gaHotspot" aria-hidden="true" tabindex="-1"></button>
+      </div>
+      <div class="cp-search" role="search">
+        <svg class="cp-search-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M20.2 20.2 16.1 16.1"></path></svg>
+        <input type="search" id="searchInput" class="search-input" placeholder="번호 또는 상품명 검색" aria-label="상품 번호 또는 상품명 검색" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="cp-search-clear" id="searchClearBtn" aria-label="검색어 지우기" hidden>✕</button>
       </div>
     </div>
   </header>
@@ -3847,80 +5030,109 @@
     })();
   </script>
 
-  <!-- Main -->
-  <main>
-    <!-- Affiliate Notice -->
-    <div class="affiliate-notice">
-      <span>✱</span> 이 사이트의 제휴 링크를 통해 상품을 구매하면 사이트 운영자가 일정액의 수수료를 제공받습니다.
-    </div>
+  <main class="cp-main">
 
-    <div class="price-note" id="priceNote">
-      <span>💡 <b>가격은 실시간으로 변동</b>될 수 있어 각 상품의 <b>실시간 특가 확인하기</b>에서 현재가·재고를 바로 확인하실 수 있습니다.</span>
-    </div>
+    <!-- ══════════ 홈 (가로 스크롤 상품 줄 + 하단 출석·협업·배너) ══════════ -->
+    <div class="view view-home" id="viewHome">
 
-    <!-- 📅 출석체크 띠 카드 + 🤝 협업 버튼 (주 진입점: 버튼=모달 열기만, 링크·제휴 URL 없음) -->
-    <div class="att-band" id="attBand" hidden>
-      <div class="att-cta" id="attCta" hidden>
-        <div class="att-cta-txt">
-          <b id="attCtaTitle">📅 오늘의 출석체크</b>
-          <span class="att-cta-full" id="attCtaFull">닉네임만 정하면 매일 1번, 이번 달 출석왕 TOP 10</span>
-          <span class="att-cta-short" id="attCtaShort">매일 1번 출석 · 이번 달 TOP 10</span>
-        </div>
-        <button type="button" class="att-cta-btn" id="attOpenBtn" aria-haspopup="dialog" aria-controls="attModal">출석하기</button>
-      </div>
-      <button type="button" class="att-collab-btn" id="attCollabBtn" aria-label="브랜드·업체 협업 제안으로 이동"><span class="att-collab-main">🤝 협업</span><span class="att-collab-sub">(하단으로 이동)</span></button>
-    </div>
-
-    <!-- 상단 배너 2종 (PC에서는 나란히 배치) -->
-    <div class="banner-row">
-      <!-- Coupang Partners Carousel Banner (Responsive Container) -->
-      <div class="ad-wrapper">
-        <div class="ad-label">쿠팡 파트너스 추천 기획전</div>
-        <div class="ad-content ad-carousel">
-          <div class="ad-carousel-inner">
-            <script src="https://ads-partners.coupang.com/g.js"></script>
-            <script>
-               new PartnersCoupang.G({"id":1065733,"template":"carousel","trackingCode":"AF0924194","width":"680","height":"140","tsource":""});
-            </script>
+      <!-- 자동 롤링 카테고리 배너: 쿠팡 · 네이버 · 카카오톡 선물하기 · 토스 -->
+      <section class="hero-roll" id="heroRoll" aria-roledescription="carousel" aria-label="카테고리 바로가기 배너">
+        <div class="hero-viewport" id="heroViewport">
+          <div class="hero-track" id="heroTrack">
+            <a class="hero-card hero-coupang" href="#cat-coupang" data-cat="coupang" aria-label="쿠팡 카테고리 열기">
+              <span class="hero-deco" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 4h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.2"></path><circle cx="9.5" cy="19.2" r="1.5"></circle><circle cx="17" cy="19.2" r="1.5"></circle></svg></span>
+              <span class="hero-kicker">쿠팡 파트너스</span>
+              <span class="hero-title">쿠팡</span>
+              <span class="hero-sub">로켓배송 · 오늘의 쿠팡 특가 한눈에</span>
+              <span class="hero-foot"><span class="hero-count" data-count-for="coupang" data-count-suffix="개 상품">198개 상품</span><span class="hero-go">바로 보기 →</span></span>
+            </a>
+            <a class="hero-card hero-naver" href="#cat-naver" data-cat="naver" aria-label="네이버 쇼핑 카테고리 열기">
+              <span class="hero-deco" aria-hidden="true">N</span>
+              <span class="hero-kicker">네이버 쇼핑 커넥트</span>
+              <span class="hero-title">네이버</span>
+              <span class="hero-sub">일반 · 여행 · 천해무까지 한곳에</span>
+              <span class="hero-foot"><span class="hero-count" data-count-for="naver" data-count-suffix="개 상품">200개 상품</span><span class="hero-go">바로 보기 →</span></span>
+            </a>
+            <a class="hero-card hero-kakao" href="#cat-kakao" data-cat="kakao" aria-label="카카오톡 선물하기 카테고리 열기">
+              <span class="hero-deco" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="8" width="17" height="4" rx="1"></rect><path d="M5 12v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12M12 8v12.5M12 8c-1.2-2.8-3-4.2-4.6-4-1.5.2-2 1.9-1.1 3.2C7 8 9 8 12 8zm0 0c1.2-2.8 3-4.2 4.6-4 1.5.2 2 1.9 1.1 3.2C17 8 15 8 12 8z"></path></svg></span>
+              <span class="hero-kicker">카카오톡 선물하기 큐레이터</span>
+              <span class="hero-title">카톡 선물하기</span>
+              <span class="hero-sub">마음을 전하는 선물 특가 모음</span>
+              <span class="hero-foot"><span class="hero-count" data-count-for="kakao" data-count-suffix="개 상품">48개 상품</span><span class="hero-go">바로 보기 →</span></span>
+            </a>
+            <a class="hero-card hero-toss" href="#cat-toss" data-cat="toss" aria-label="토스쇼핑 카테고리 열기">
+              <span class="hero-deco" aria-hidden="true">₩</span>
+              <span class="hero-kicker">토스쇼핑 쉐어링크</span>
+              <span class="hero-title">토스쇼핑</span>
+              <span class="hero-sub">최저가 보상 · 오늘의 토스 특가</span>
+              <span class="hero-foot"><span class="hero-count" data-count-for="toss" data-count-suffix="개 상품">27개 상품</span><span class="hero-go">바로 보기 →</span></span>
+            </a>
           </div>
         </div>
+        <div class="hero-dots" id="heroDots" role="tablist" aria-label="카테고리 배너 선택"></div>
+      </section>
+
+      <!-- 플랫폼별 가로 스크롤 상품 줄 (지금 뜨는 핫딜 · 쿠팡 추천 · 네이버 쇼핑 · 카카오톡 선물하기 · 토스쇼핑) -->
+      <div class="cp-rows" id="homeRows">
+        <div class="grid-loading" role="status"><span class="grid-loading-dot" aria-hidden="true"></span><span>상품을 불러오는 중이에요…</span></div>
       </div>
 
-      <!-- Toss Shopping Carousel Banner (4 exhibitions + random Toss items) -->
-      <div class="ad-wrapper toss-wrapper">
-        <div class="ad-label">토스쇼핑 추천 기획전 · 오늘의 특가</div>
-        <div class="toss-carousel" id="tossCarousel">
-          <div class="toss-track" id="tossTrack"></div>
+      <!-- 하단으로 이동한 영역: 출석체크 · 협업 버튼 + 추천 배너 -->
+      <section class="hub" id="hub" aria-label="출석체크와 협업, 추천 배너">
+        <div class="att-band" id="attBand" hidden>
+          <div class="att-cta" id="attCta" hidden>
+            <div class="att-cta-txt">
+              <b id="attCtaTitle">📅 오늘의 출석체크</b>
+              <span class="att-cta-full" id="attCtaFull">닉네임만 정하면 매일 1번, 이번 달 출석왕 TOP 10</span>
+              <span class="att-cta-short" id="attCtaShort">매일 1번 출석 · 이번 달 TOP 10</span>
+            </div>
+            <button type="button" class="att-cta-btn" id="attOpenBtn" aria-haspopup="dialog">출석체크</button>
+          </div>
+          <button type="button" class="att-collab-btn" id="attCollabBtn" aria-label="브랜드·업체 협업 제안 페이지 열기"><span class="att-collab-main">🤝 협업</span></button>
         </div>
-        <div class="toss-bar">
-          <button class="toss-nav" id="tossPrev" type="button" aria-label="이전 배너">‹</button>
-          <div class="toss-dots" id="tossDots"></div>
-          <button class="toss-nav" id="tossNext" type="button" aria-label="다음 배너">›</button>
+
+        <div class="banner-row">
+          <!-- Coupang Partners Carousel Banner (Responsive Container) -->
+          <div class="ad-wrapper">
+            <div class="ad-label">쿠팡 파트너스 추천 기획전</div>
+            <div class="ad-content ad-carousel">
+              <div class="ad-carousel-inner">
+                <script src="https://ads-partners.coupang.com/g.js"></script>
+                <script>
+                   new PartnersCoupang.G({"id":1065733,"template":"carousel","trackingCode":"AF0924194","width":"680","height":"140","tsource":""});
+                </script>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toss Shopping Carousel Banner (4 exhibitions + random Toss items) -->
+          <div class="ad-wrapper toss-wrapper">
+            <div class="ad-label">토스쇼핑 추천 기획전 · 오늘의 특가</div>
+            <div class="toss-carousel" id="tossCarousel">
+              <div class="toss-track" id="tossTrack"></div>
+            </div>
+            <div class="toss-bar">
+              <button class="toss-nav" id="tossPrev" type="button" aria-label="이전 배너">‹</button>
+              <div class="toss-dots" id="tossDots"></div>
+              <button class="toss-nav" id="tossNext" type="button" aria-label="다음 배너">›</button>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
 
-    <!-- Control Panel: Search & Filter Tabs -->
-    <div class="control-panel">
-      <div class="control-row">
-        <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" class="search-input" placeholder="상품 찾기 · 예: 183번, 021, 건전지, 딸기..." autocomplete="off">
-        </div>
-        <div class="tabs-scroll" id="tabsGroup">
-          <div class="tabs-row">
-            <button class="tab-btn active" data-shop="all">🔥 전체</button>
-            <button class="tab-btn" data-shop="kakao">🎁 카카오 선물하기</button>
-            <button class="tab-btn" data-shop="coupang"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5.5" fill="#ffffff"/><path d="M18.51 17.46A8.5 8.5 0 0 1 9.09 19.99" fill="none" stroke="#1E6FE0" stroke-width="3.6" stroke-linecap="round"/><path d="M9.09 19.99A8.5 8.5 0 0 1 3.5 12" fill="none" stroke="#00A862" stroke-width="3.6" stroke-linecap="round"/><path d="M3.5 12A8.5 8.5 0 0 1 9.09 4.01" fill="none" stroke="#F5A300" stroke-width="3.6" stroke-linecap="round"/><path d="M9.09 4.01A8.5 8.5 0 0 1 18.51 6.54" fill="none" stroke="#E52528" stroke-width="3.6" stroke-linecap="round"/></svg>쿠팡</button>
-            <button class="tab-btn" data-shop="toss"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5.5" fill="#0064FF"/><path d="M8 9.4H15.2M12.4 5.4V15.4C12.4 17.6 13.6 18.6 15.4 18.6H16.6" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>토스쇼핑</button>
-          </div>
-          <div class="tabs-row">
-            <button class="tab-btn" data-shop="naver"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="5.5" fill="#03C75A"/><path d="M7 17.5V6.5h2.6l4.8 7.3V6.5H17v11h-2.6l-4.8-7.3v7.3z" fill="#ffffff"/></svg>네이버쇼핑</button>
-            <button class="tab-btn" data-shop="travel">✈️ 여행</button>
-            <button class="tab-btn" data-shop="cheonhaemu">천해무</button>
-            <a class="tab-btn tab-btn-ext" data-shop="tips" href="https://blog.naver.com/geniehd68" target="_blank" rel="noopener noreferrer" title="지니의 핫딜 네이버 블로그로 이동 (새 탭)">스타·살림 꿀팁 <span class="tab-ext-arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
+    <!-- ══════════ 카테고리: 위·아래 세로 스크롤 그리드 (모바일 2열 · 데스크톱 4~5열) ══════════ -->
+    <div class="view view-cat" id="viewCat" hidden>
+      <div class="page-head">
+        <button type="button" class="page-back" id="catBackBtn" aria-label="홈으로 돌아가기">‹ 홈으로</button>
+        <h1 class="page-title" id="catTitle">전체 핫딜</h1>
+        <span class="page-count" id="catCount">0개</span>
+      </div>
+      <div class="cat-subtabs" id="catSubtabs" role="tablist" aria-label="네이버 하위 카테고리" hidden>
+        <button type="button" class="cat-subtab active" role="tab" data-sub="all" aria-selected="true">네이버 전체</button>
+        <button type="button" class="cat-subtab" role="tab" data-sub="general" aria-selected="false">일반</button>
+        <button type="button" class="cat-subtab" role="tab" data-sub="travel" aria-selected="false">✈️ 여행</button>
+        <button type="button" class="cat-subtab" role="tab" data-sub="cheonhaemu" aria-selected="false">천해무</button>
       </div>
       <div class="region-chips" id="regionChips" role="group" aria-label="여행 지역 선택" hidden>
         <button type="button" class="region-chip active" data-region="all">전체</button>
@@ -3931,75 +5143,131 @@
         <button type="button" class="region-chip" data-region="괌·사이판·호주">괌·사이판·호주</button>
         <button type="button" class="region-chip" data-region="미국·캐나다">미국·캐나다</button>
       </div>
-      <!-- ♡ 찜 필터 칩 (찜한 상품이 없으면 숨김) -->
-      <div class="fav-chips" id="favChips" role="group" aria-label="찜한 상품 필터" hidden>
-        <button type="button" class="fav-chip" id="favFilterChip" aria-pressed="false">♡ 찜 <span class="fav-chip-n" id="favCount">(0)</span></button>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+
+    <!-- ══════════ 검색 결과 ══════════ -->
+    <div class="view view-search" id="viewSearch" hidden>
+      <div class="page-head">
+        <button type="button" class="page-back" id="searchBackBtn" aria-label="홈으로 돌아가기">‹ 홈으로</button>
+        <h1 class="page-title" id="searchTitle">검색 결과</h1>
+        <span class="page-count" id="searchCount">0개</span>
+      </div>
+      <div class="product-grid" id="searchGrid"></div>
+    </div>
+
+    <!-- ══════════ 찜 · 최근 본 상품 ══════════ -->
+    <div class="view view-fav" id="viewFav" hidden>
+      <div class="page-head">
+        <button type="button" class="page-back" id="favBackBtn" aria-label="홈으로 돌아가기">‹ 홈으로</button>
+        <h1 class="page-title">찜 · 최근 본 상품</h1>
+      </div>
+      <section class="fav-sec" aria-labelledby="favSecTitle">
+        <h2 class="cp-row-title" id="favSecTitle"><span>♡ 찜한 상품</span> <span class="cp-count" id="favCountView">0개</span></h2>
+        <div class="product-grid" id="favGrid"></div>
+        <div class="empty-state" id="favEmpty" hidden>
+          <h3>아직 찜한 상품이 없어요</h3>
+          <p>상품 카드의 <b>♡</b> 버튼을 누르면 여기에 모아 볼 수 있어요.</p>
+        </div>
+      </section>
+      <div class="recent-strip" id="recentStrip" aria-label="최근 본 상품" hidden>
+        <div class="recent-head">
+          <span class="recent-title">🕘 최근 본 상품</span>
+          <button type="button" class="recent-clear" id="recentClear" aria-label="최근 본 상품 모두 지우기">지우기</button>
+        </div>
+        <div class="recent-list" id="recentList"></div>
       </div>
     </div>
 
-    <!-- Product Section -->
-    <div class="section-title">
-      <span id="listTitle">🔥 전체 핫딜</span>
-      <span class="section-meta">
-        <span class="view-toggle" role="group" aria-label="보기 방식">
-          <button type="button" class="view-btn" data-view="compact" id="viewCompactBtn" aria-pressed="true">작게</button>
-          <button type="button" class="view-btn" data-view="normal" id="viewNormalBtn" aria-pressed="false">크게</button>
-        </span>
-        <button type="button" class="att-pill" id="attPill" aria-haspopup="dialog" aria-controls="attModal" hidden>📅 출석</button>
-        <span class="section-count" id="itemCount">…개</span>
-      </span>
-    </div>
-
-    <!-- 🕘 최근 본 상품 (비어 있으면 숨김 — 첫 방문 화면은 그대로) -->
-    <div class="recent-strip" id="recentStrip" aria-label="최근 본 상품" hidden>
-      <div class="recent-head">
-        <span class="recent-title">🕘 최근 본 상품</span>
-        <button type="button" class="recent-clear" id="recentClear" aria-label="최근 본 상품 모두 지우기">지우기</button>
+    <!-- ══════════ 출석체크 하위 페이지 (#attendance) ══════════ -->
+    <section class="view view-sub" id="viewAtt" hidden aria-labelledby="attTitle">
+      <div class="page-head">
+        <button type="button" class="page-back" id="attClose" aria-label="홈으로 돌아가기">← 홈으로</button>
+        <h1 class="page-title">출석체크</h1>
+        <span class="att-pill" id="attPill" role="status" hidden>📅 출석</span>
       </div>
-      <div class="recent-list" id="recentList"></div>
-    </div>
+      <div class="att-page" id="attModal">
+        <div class="att-head">
+          <span class="att-head-ico" aria-hidden="true">📅</span>
+          <div>
+            <h2 id="attTitle">오늘의 출석체크</h2>
+            <span class="att-sub" id="attSub">매일 1번, 버튼 한 번으로 출석!</span>
+          </div>
+        </div>
+        <div id="attBody"></div>
+        <div class="att-board" id="attBoard" aria-live="polite"></div>
+        <p class="att-event" id="attEvent">☕ 월간 출석왕 TOP 10 커피 추첨 이벤트도 계획 중이에요!</p>
+        <p class="att-foot" id="attFoot">닉네임 외에 이메일·전화번호는 받지 않아요. 같은 기기에서만 출석할 수 있어요.</p>
+      </div>
+    </section>
 
-    <div class="product-grid" id="productGrid">
-      <div class="grid-loading" role="status"><span class="grid-loading-dot" aria-hidden="true"></span><span>상품을 불러오는 중이에요…</span></div>
-    </div>
+    <!-- ══════════ 협업 제안 하위 페이지 (#collab) ══════════ -->
+    <section class="view view-sub" id="viewCollab" hidden aria-labelledby="collabPageTitle">
+      <div class="page-head">
+        <button type="button" class="page-back" id="collabBackBtn" aria-label="홈으로 돌아가기">← 홈으로</button>
+        <h1 class="page-title" id="collabPageTitle">협업 제안</h1>
+      </div>
+      <div class="collab-page">
+        <div class="collab-page-hero">
+          <span class="collab-ico" aria-hidden="true">🤝</span>
+          <div>
+            <b>브랜드·업체 협업 제안</b>
+            <span>제휴·협찬·광고 등 협업 문의는 아래 메일로 보내 주세요.</span>
+          </div>
+        </div>
+        <div class="collab-page-actions">
+          <button type="button" class="collab-btn collab-btn-mail" id="collabMailBtn">✉️ 협업·제휴 제안 메일 보내기</button>
+          <button type="button" class="collab-btn collab-btn-copy" id="collabCopyBtn">📋 주소 복사</button>
+        </div>
+        <p class="collab-page-mail">이메일: <span class="footer-contact-email" id="footerContactEmail">geniehd68 [at] naver.com</span></p>
+        <ul class="collab-page-info">
+          <li>제휴 내용·브랜드명·연락처를 적어 보내 주시면 확인 후 답장드려요.</li>
+          <li>쿠팡 파트너스·쿠팡 인플루언서, 토스쇼핑 쉐어링크, 네이버 쇼핑 커넥트, 카카오톡 선물하기 큐레이터 제휴를 함께 운영하고 있어요.</li>
+          <li>상품 협찬·원고 검수 및 대가성 표기 기준은 미리 협의해 주세요.</li>
+        </ul>
+        <noscript><p class="footer-collab-noscript">메일 주소: geniehd68 [at] naver.com</p></noscript>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-channels">
-      <a href="https://open.kakao.com/o/ghP8bkXi" target="_blank" class="footer-channel-link" rel="noopener">💬 카카오톡 오픈채팅</a>
-      <a href="https://blog.naver.com/geniehd68" target="_blank" class="footer-channel-link" rel="noopener">📝 네이버 블로그</a>
-      <a href="https://www.instagram.com/kimhc6807/" target="_blank" class="footer-channel-link" rel="noopener">📸 인스타그램</a>
-      <a href="https://www.threads.com/@kimhc6807" target="_blank" class="footer-channel-link" rel="noopener">🧵 스레드</a>
-      <a href="https://www.youtube.com/@지니의핫딜" target="_blank" class="footer-channel-link" rel="noopener">🎬 유튜브 쇼츠</a>
-    </div>
-    <p id="footerTagline">지니의 핫딜 (geniehd68) · 매일 엄선한 알뜰 쇼핑 정보</p>
-    <div class="footer-store">
-      <a href="https://influencers.coupang.com/s/jenie_store" target="_blank" rel="noopener noreferrer sponsored" class="footer-store-btn" id="footerStoreBtn" aria-label="쿠팡 인플루언서 스토어 열기">🛒 쿠팡 인플루언서 스토어</a>
-    </div>
-    <div class="footer-collab" aria-labelledby="collabTitle">
-      <p class="footer-collab-title" id="collabTitle">🤝 브랜드·업체 협업 제안</p>
-      <p class="footer-collab-desc">제휴·협찬·광고 등 협업 문의는 아래 메일로 보내 주세요.</p>
-      <div class="footer-collab-actions">
-        <button type="button" class="collab-btn collab-btn-mail" id="collabMailBtn">✉️ 협업·제휴 제안 메일 보내기</button>
-        <button type="button" class="collab-btn collab-btn-copy" id="collabCopyBtn">📋 주소 복사</button>
+  <!-- ══════════ 푸터: 제휴 대가성 고지 · 가격 변동 안내 · 개인정보 · 문의 ══════════ -->
+  <footer class="cp-footer">
+    <div class="footer-inner">
+      <div class="footer-notices">
+        <div class="affiliate-notice">
+          <span>✱</span> 이 사이트의 제휴 링크를 통해 상품을 구매하면 사이트 운영자가 일정액의 수수료를 제공받습니다.
+        </div>
+        <div class="price-note" id="priceNote">
+          <span>💡 <b>가격은 실시간으로 변동</b>될 수 있어 각 상품의 <b>실시간 특가 확인하기</b>에서 현재가·재고를 바로 확인하실 수 있습니다.</span>
+        </div>
       </div>
-      <noscript><p class="footer-collab-noscript">메일 주소: geniehd68 [at] naver.com</p></noscript>
-    </div>
+      <p id="footerTagline" class="footer-tagline">지니의 핫딜 (geniehd68) · 매일 엄선한 알뜰 쇼핑 정보</p>
+      <div class="footer-channels">
+        <a href="https://open.kakao.com/o/ghP8bkXi" target="_blank" class="footer-channel-link" rel="noopener">💬 카카오톡 오픈채팅</a>
+        <a href="https://blog.naver.com/geniehd68" target="_blank" class="footer-channel-link" rel="noopener">📝 네이버 블로그</a>
+        <a href="https://www.instagram.com/kimhc6807/" target="_blank" class="footer-channel-link" rel="noopener">📸 인스타그램</a>
+        <a href="https://www.threads.com/@kimhc6807" target="_blank" class="footer-channel-link" rel="noopener">🧵 스레드</a>
+        <a href="https://www.youtube.com/@지니의핫딜" target="_blank" class="footer-channel-link" rel="noopener">🎬 유튜브 쇼츠</a>
+      </div>
+      <div class="footer-mini">
+        <a href="https://influencers.coupang.com/s/jenie_store" target="_blank" rel="noopener noreferrer sponsored" class="footer-mini-link" id="footerStoreBtn" aria-label="쿠팡 인플루언서 스토어 열기">🛒 쿠팡 인플루언서 스토어</a>
+        <button type="button" class="footer-mini-link" id="installBtn" aria-haspopup="dialog" aria-controls="installModal" title="즐겨찾기·홈 화면에 추가">⭐ 홈 화면에 추가</button>
+      </div>
 
-    <!-- 제휴 대가성 고지 · 개인정보 안내 · 문의 (한 블록) -->
-    <div class="footer-info" aria-label="제휴 대가성 고지 및 개인정보 안내">
-      <div class="footer-info-row">
-        <p class="footer-info-title">✱ 제휴 대가성 고지</p>
-        <p class="footer-disclaimer" id="footerDisclaimer">본 사이트는 쿠팡 파트너스·쿠팡 인플루언서, 토스쇼핑 쉐어링크, 네이버 쇼핑 커넥트, 카카오톡 선물하기 큐레이터 제휴 활동을 진행하며, 판매 발생 시 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격 및 재고는 쇼핑몰 사정에 따라 실시간으로 변동될 수 있습니다.</p>
-      </div>
-      <div class="footer-info-row">
-        <p class="footer-info-title">🔒 개인정보 안내</p>
-        <p class="footer-privacy" id="footerPrivacy">이 사이트는 회원가입이 없으며, 개인정보를 직접 수집·판매하지 않습니다. 보기 설정·찜한 상품·최근 본 상품은 이 브라우저(localStorage)에만 저장되고, 방문 통계는 Google Analytics(GA4)로 익명 집계됩니다. 출석체크에 입력한 닉네임과 기기 식별용 임의 토큰은 출석 순위 제공을 위해 Supabase에 저장됩니다.</p>
-      </div>
-      <div class="footer-info-row footer-info-contact">
-        <p class="footer-info-title">✉️ 문의</p>
-        <p>이메일: <span class="footer-contact-email" id="footerContactEmail">geniehd68 [at] naver.com</span></p>
+      <!-- 제휴 대가성 고지 · 개인정보 안내 · 문의 (한 블록) -->
+      <div class="footer-info" aria-label="제휴 대가성 고지 및 개인정보 안내">
+        <div class="footer-info-row">
+          <p class="footer-info-title">✱ 제휴 대가성 고지</p>
+          <p class="footer-disclaimer" id="footerDisclaimer">본 사이트는 쿠팡 파트너스·쿠팡 인플루언서, 토스쇼핑 쉐어링크, 네이버 쇼핑 커넥트, 카카오톡 선물하기 큐레이터 제휴 활동을 진행하며, 판매 발생 시 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격 및 재고는 쇼핑몰 사정에 따라 실시간으로 변동될 수 있습니다.</p>
+        </div>
+        <div class="footer-info-row">
+          <p class="footer-info-title">🔒 개인정보 안내</p>
+          <p class="footer-privacy" id="footerPrivacy">이 사이트는 회원가입이 없으며, 개인정보를 직접 수집·판매하지 않습니다. 보기 설정·찜한 상품·최근 본 상품은 이 브라우저(localStorage)에만 저장되고, 방문 통계는 Google Analytics(GA4)로 익명 집계됩니다. 출석체크에 입력한 닉네임과 기기 식별용 임의 토큰은 출석 순위 제공을 위해 Supabase에 저장됩니다. 상품 카드 클릭 수는 익명 클릭 통계로만 Supabase에 저장됩니다.</p>
+        </div>
+        <div class="footer-info-row footer-info-contact">
+          <p class="footer-info-title">✉️ 문의</p>
+          <p>이메일: <span class="footer-contact-email" id="footerContactEmail2">geniehd68 [at] naver.com</span></p>
+        </div>
       </div>
     </div>
   </footer>
@@ -4007,116 +5275,122 @@
   <!-- Toast -->
   <div class="toast" id="toast">링크가 복사되었습니다!</div>
 
+  <!-- ══════════ 맨 아래 고정 아이콘 내비게이션 바 (글씨 없는 아이콘 5개) ══════════ -->
+  <nav class="bottom-nav" aria-label="주요 메뉴">
+    <div class="bottom-nav-inner">
+      <button type="button" class="bn-item is-active" data-nav="home" aria-label="홈" title="홈" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="bn-home-body" d="M3.6 10.7 12 3.9l8.4 6.8V19.6a1.4 1.4 0 0 1-1.4 1.4h-4.3v-5.6h-5.4V21H5a1.4 1.4 0 0 1-1.4-1.4z"></path><path class="bn-door" d="M9.3 21v-5.6h5.4V21"></path></svg>
+      </button>
+      <button type="button" class="bn-item" data-nav="category" aria-label="카테고리" title="카테고리">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="bn-grid"><rect x="3.8" y="3.8" width="7" height="7" rx="1.7"></rect><rect x="13.2" y="3.8" width="7" height="7" rx="1.7"></rect><rect x="3.8" y="13.2" width="7" height="7" rx="1.7"></rect><rect x="13.2" y="13.2" width="7" height="7" rx="1.7"></rect></g></svg>
+      </button>
+      <button type="button" class="bn-item" data-nav="search" aria-label="검색" title="검색">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="bn-search"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="M15.8 15.8 20.4 20.4"></path></g></svg>
+      </button>
+      <button type="button" class="bn-item" data-nav="fav" aria-label="찜 · 최근 본 상품" title="찜">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="bn-heart" d="M12 20.2c-.35 0-6.9-4-8.5-8.1C2.3 8.7 4.4 5.7 7.7 5.7c1.7 0 3.2.9 4.3 2.3 1.1-1.4 2.6-2.3 4.3-2.3 3.3 0 5.4 3 4.2 6.4-1.6 4.1-8.15 8.1-8.5 8.1z"></path></svg>
+        <span class="bn-badge" id="bnFavBadge" hidden>0</span>
+      </button>
+      <button type="button" class="bn-item" data-nav="more" aria-label="출석체크 · 협업 더보기" title="출석 · 협업">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g class="bn-menu"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></g></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════ 카테고리 바텀시트 (전체 · 쿠팡 · 네이버[일반/여행/천해무] · 카톡 선물하기 · 토스) ══════════ -->
+  <div class="sheet-modal" id="catSheet" role="dialog" aria-modal="true" aria-labelledby="catSheetTitle" hidden>
+    <div class="sheet-backdrop" data-sheet-close></div>
+    <div class="sheet-panel" role="document">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <button type="button" class="sheet-close" data-sheet-close aria-label="닫기">✕</button>
+      <h2 class="sheet-title" id="catSheetTitle">카테고리</h2>
+      <div class="sheet-list">
+        <button type="button" class="sheet-item" data-open-cat="all"><span class="si-ico" style="background:#111827">ALL</span><span>전체 핫딜</span><span class="si-count" data-count-for="all" data-count-suffix="개">473개</span></button>
+        <button type="button" class="sheet-item" data-open-cat="coupang"><span class="si-ico" style="background:#E52528">🛒</span><span>쿠팡</span><span class="si-count" data-count-for="coupang" data-count-suffix="개">198개</span></button>
+        <button type="button" class="sheet-item" data-open-cat="naver"><span class="si-ico" style="background:#03C75A">N</span><span>네이버 쇼핑</span><span class="si-count" data-count-for="naver" data-count-suffix="개">200개</span></button>
+        <div class="sheet-sub" aria-label="네이버 하위 카테고리">
+          <button type="button" class="sheet-subbtn" data-open-cat="naver" data-open-sub="general">일반 <span data-count-for="naver-general" data-count-suffix="">98</span></button>
+          <button type="button" class="sheet-subbtn" data-open-cat="naver" data-open-sub="travel">✈️ 여행 <span data-count-for="travel" data-count-suffix="">56</span></button>
+          <button type="button" class="sheet-subbtn" data-open-cat="naver" data-open-sub="cheonhaemu">천해무 <span data-count-for="cheonhaemu" data-count-suffix="">46</span></button>
+        </div>
+        <button type="button" class="sheet-item" data-open-cat="kakao"><span class="si-ico" style="background:#FEE500;color:#191600">🎁</span><span>카카오톡 선물하기</span><span class="si-count" data-count-for="kakao" data-count-suffix="개">48개</span></button>
+        <button type="button" class="sheet-item" data-open-cat="toss"><span class="si-ico" style="background:#0064FF">₩</span><span>토스쇼핑</span><span class="si-count" data-count-for="toss" data-count-suffix="개">27개</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ 더보기(출석체크 · 협업) 바텀시트 ══════════ -->
+  <div class="sheet-modal" id="moreSheet" role="dialog" aria-modal="true" aria-labelledby="moreSheetTitle" hidden>
+    <div class="sheet-backdrop" data-sheet-close></div>
+    <div class="sheet-panel" role="document">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <button type="button" class="sheet-close" data-sheet-close aria-label="닫기">✕</button>
+      <h2 class="sheet-title" id="moreSheetTitle">출석체크 · 협업</h2>
+      <div class="sheet-list">
+        <button type="button" class="sheet-item" data-open-page="attendance"><span class="si-ico" style="background:#1E6BFF">📅</span><span>출석체크</span><span class="si-count">›</span></button>
+        <button type="button" class="sheet-item" data-open-page="collab"><span class="si-ico" style="background:#f59e0b">🤝</span><span>협업 제안</span><span class="si-count">›</span></button>
+      </div>
+    </div>
+  </div>
+
   <!-- Data & Script -->
   <script>
-    // ── 상품 데이터는 data/products.json 에서 불러온다 (상품 추가·수정은 이 파일만 고치면 된다) ──
+    // ══════════════════════════════════════════════════════════
+    //  지니 핫딜 — 상품 데이터 · 홈(가로 스크롤) · 카테고리(세로 그리드) · 검색 · 찜 · 출석/협업 하위 페이지
+    //  상품 데이터는 data/products.json 에서 불러온다 (상품 추가·수정은 이 파일만 고치면 된다)
+    // ══════════════════════════════════════════════════════════
     let products = [];
     let searchIndex = [];
     let productById = new Map();
-    // DOM Elements
-    const grid = document.getElementById("productGrid");
-    const searchInput = document.getElementById("searchInput");
-    const tabsGroup = document.getElementById("tabsGroup");
-    const itemCount = document.getElementById("itemCount");
-    const listTitle = document.getElementById("listTitle");
-    const toast = document.getElementById("toast");
 
-    let currentShop = "all";
-    let currentRegion = "all";
-    let searchQuery = "";
-    const regionChips = document.getElementById("regionChips");
+    const $ = (id) => document.getElementById(id);
+    const grid = $("productGrid");
+    const searchGrid = $("searchGrid");
+    const favGrid = $("favGrid");
+    const homeRows = $("homeRows");
+    const searchInput = $("searchInput");
+    const searchClearBtn = $("searchClearBtn");
+    const toast = $("toast");
 
-    // ── 보기 전환: 작게(초밀집 3열) / 크게(기존 카드) · localStorage(view_mode_v1)에 저장 ──
-    const VIEW_KEY = "view_mode_v1";
-    const viewBtns = document.querySelectorAll(".view-btn");
-
-    function applyViewMode(mode, persist) {
-      const m = mode === "normal" ? "normal" : "compact";
-      document.body.classList.toggle("view-compact", m === "compact");
-      document.body.classList.toggle("view-normal", m === "normal");
-      viewBtns.forEach(btn => {
-        const on = btn.dataset.view === m;
-        btn.classList.toggle("is-active", on);
-        btn.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      if (persist) {
-        try { localStorage.setItem(VIEW_KEY, m); } catch (e) { /* 저장 실패는 무시 */ }
-      }
+    // ── 유틸 ──
+    function esc(v) {
+      return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
-
-    viewBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        applyViewMode(btn.dataset.view, true);
-        trackGa("view_mode_change", { view_mode: btn.dataset.view });
-      });
-    });
-
-    (function initViewMode() {
-      let saved = "compact";
-      try {
-        const s = localStorage.getItem(VIEW_KEY);
-        if (s === "compact" || s === "normal") saved = s;
-      } catch (e) {}
-      applyViewMode(saved, false);
-    })();
-
-    // 탭별 목록 이름 (상단 제목)
-    const TAB_TITLES = {
-      all: "🔥 전체 핫딜",
-      coupang: "쿠팡 핫딜",
-      toss: "토스쇼핑 핫딜",
-      naver: "네이버쇼핑 핫딜",
-      kakao: "🎁 카카오 선물하기 핫딜",
-      cheonhaemu: "천해무 특가",
-      travel: "✈️ 여행 패키지·에어텔",
-      tips: "스타·살림 꿀팁"
-    };
-
-    function currentTitle() {
-      return TAB_TITLES[currentShop] || "핫딜";
-    }
-
+    function slug(id) { return String(id || "").replace(/\s+/g, "-"); }
     function showToast(msg) {
+      if (!toast) return;
       toast.textContent = msg;
       toast.classList.add("show");
-      setTimeout(() => {
-        toast.classList.remove("show");
-      }, 2000);
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2000);
     }
 
-    // ── 검색 정규화 ─────────────────────────────────────────────
-    // 상품 번호로 찾을 때 185 / 185번 / 185호 / 쿠팡185 / 쿠팡 185 /
-    // 021 / 021번 / 21 / 21번 이 모두 같은 카드를 찾도록 맞춰 준다.
+    // ── 검색 정규화 (기존 규칙 그대로) ──
+    // 상품 번호로 찾을 때 185 / 185번 / 185호 / 쿠팡185 / 쿠팡 185 / 021 / 021번 / 21 / 21번 이 모두 같은 카드를 찾는다.
     const SHOP_ALIASES = [
       { keys: ["쿠팡", "쿠팡파트너스", "coupang"], shop: "coupang" },
       { keys: ["토스", "토스쇼핑", "toss"], shop: "toss" },
       { keys: ["네이버", "네이버쇼핑", "naver"], shop: "naver" },
       { keys: ["카톡", "카카오", "카카오톡", "선물하기", "kakao"], shop: "kakao" },
       { keys: ["천해무", "cheonhaemu"], shop: "cheonhaemu" },
-      { keys: ["여행", "네이버여행", "패키지", "travel"], shop: "travel" },
-      { keys: ["꿀팁", "정보", "tips"], shop: "tips" }
+      { keys: ["여행", "네이버여행", "패키지", "travel"], shop: "travel" }
     ];
 
     function normalizeText(value) {
       return String(value == null ? "" : value).toLowerCase().replace(/[\s\u00a0]+/g, "");
     }
-
-    // 검색어 정리: 소문자 → 숫자 뒤의 '번'/'호' 제거 → 공백 제거
     function normalizeQuery(value) {
       return String(value == null ? "" : value)
         .toLowerCase()
         .replace(/(\d)\s*(번|호)/g, "$1")
         .replace(/[\s\u00a0]+/g, "");
     }
-
-    // "쿠팡 021" → "21" (앞자리 0을 떼어 비교)
     function idNumber(id) {
       const m = String(id || "").match(/(\d+)/);
       if (!m) return "";
       const n = Number(m[1]);
       return Number.isFinite(n) ? String(n) : m[1];
     }
-
     function buildSearchIndex() {
       productById = new Map(products.map(item => [item.id, item]));
       searchIndex = products.map((item, order) => ({
@@ -4131,41 +5405,37 @@
         regionText: normalizeText(item.region)
       }));
     }
-
-    // 검색어와 얼마나 잘 맞는지 점수로 매긴다 (점수가 높을수록 위로)
     function scoreEntry(entry, q, target) {
       let score = 0;
-
-      // 1순위: 상품 번호가 정확히 같은 카드
-      // 185·185번 → 쿠팡 185 / 21·021번 → 네이버 021
       if (target && entry.num && entry.num === target) score = 1000;
-
-      // 2순위: 상품명·번호가 검색어와 같거나 검색어로 시작
       if (entry.titleText === q) score = Math.max(score, 960);
       if (entry.idText === q) score = Math.max(score, 950);
       if (entry.titleText.startsWith(q)) score = Math.max(score, 900);
       if (entry.idText.startsWith(q)) score = Math.max(score, 880);
-
-      // 3순위: 상품명·상품 번호에 검색어가 들어 있음
       if (entry.titleText.includes(q)) score = Math.max(score, 800);
       if (entry.idText.includes(q)) score = Math.max(score, 780);
       if (entry.shopText.includes(q)) score = Math.max(score, 620);
       if (entry.regionText && entry.regionText.includes(q)) score = Math.max(score, 640);
-
-      // 4순위: 태그·스펙 등 설명에 들어 있음
       if (entry.tagText.includes(q)) score = Math.max(score, 500);
       if (entry.specsText.includes(q)) score = Math.max(score, 400);
-
       return score;
     }
 
-    // 📌 상단 첫 줄 고정 상품 순서 — 카테고리 탭 순서대로 (카카오 → 쿠팡 → 토스 → 네이버 → 여행 → 천해무)
+    // ── 📌 고정 6종 · 7번째 쿠팡 355 · 라운드 로빈 (기존 규칙 그대로) ──
     let PINNED_ORDER = ["카톡 085", "쿠팡 스토어", "토스 023", "네이버 198", "여행 013", "천해무 301"];
+    let ROUND_ROBIN_SHOPS = ["kakao", "coupang", "toss", "naver", "travel", "cheonhaemu"];
+    let TOP_AFTER_PINNED = ["쿠팡 355"];
 
-    // 📌 상단 고정 상품(pinned)은 목록 맨 앞에 PINNED_ORDER 순서대로 — 나머지는 원래 순서 그대로
+    function applyConfigToConstants(cfg) {
+      if (!cfg) return;
+      if (Array.isArray(cfg.pinnedOrder) && cfg.pinnedOrder.length) PINNED_ORDER = cfg.pinnedOrder.slice();
+      if (Array.isArray(cfg.topAfterPinned)) TOP_AFTER_PINNED = cfg.topAfterPinned.slice();
+      if (Array.isArray(cfg.roundRobinShops) && cfg.roundRobinShops.length) ROUND_ROBIN_SHOPS = cfg.roundRobinShops.slice();
+    }
+
     function pinnedFirst(list) {
       const pinned = list.filter(item => item.pinned);
-      if (!pinned.length) return list;
+      if (!pinned.length) return list.slice();
       pinned.sort((a, b) => {
         const ai = PINNED_ORDER.indexOf(a.id);
         const bi = PINNED_ORDER.indexOf(b.id);
@@ -4174,46 +5444,29 @@
       return pinned.concat(list.filter(item => !item.pinned));
     }
 
-    // 🔀 '전체' 탭 골고루 섞기 — 카테고리 버튼 순서대로 한 바퀴에 1개씩 (라운드 로빈)
-    let ROUND_ROBIN_SHOPS = ["kakao", "coupang", "toss", "naver", "travel", "cheonhaemu"];
-    // 📌 고정 6개 바로 뒤(7번째)에 먼저 배치할 당일 쇼츠 상품 — 12/26 저녁 피크 쿠팡 B형 쇼츠(쿠팡 355 과탄산소다)
-    let TOP_AFTER_PINNED = ["쿠팡 355"];
-
-    // ⚙️ data/config.json 의 고정 상품 키·라운드 로빈 순서로 덮어쓴다 (없으면 위 기본값 그대로)
-    function applyConfigToConstants(cfg) {
-      if (!cfg) return;
-      if (Array.isArray(cfg.pinnedOrder) && cfg.pinnedOrder.length) PINNED_ORDER = cfg.pinnedOrder.slice();
-      if (Array.isArray(cfg.topAfterPinned)) TOP_AFTER_PINNED = cfg.topAfterPinned.slice();
-      if (Array.isArray(cfg.roundRobinShops) && cfg.roundRobinShops.length) ROUND_ROBIN_SHOPS = cfg.roundRobinShops.slice();
-    }
-
-    function roundRobinAll(list) {
-      // 1) 상단 고정 6개는 PINNED_ORDER 순서 그대로 맨 앞에
+    // 고정 6종 → TOP_AFTER_PINNED(쿠팡 355) → shopOrder 쇼핑몰을 한 바퀴씩 번갈아
+    function roundRobin(list, shopOrder) {
       const pinned = list.filter(item => item.pinned);
       pinned.sort((a, b) => {
         const ai = PINNED_ORDER.indexOf(a.id);
         const bi = PINNED_ORDER.indexOf(b.id);
         return (ai === -1 ? PINNED_ORDER.length : ai) - (bi === -1 ? PINNED_ORDER.length : bi);
       });
-      // 1-1) 당일 쇼츠 상품(TOP_AFTER_PINNED)은 고정 6개 바로 뒤에 고정 배치 (중복 없이 큐에서는 제외)
       const boosted = TOP_AFTER_PINNED
         .map(id => list.find(item => item.id === id && !item.pinned))
         .filter(Boolean);
-      // 2) 비고정 상품은 쇼핑몰별 큐로 나눠(원래 순서 유지) 한 바퀴마다 각 큐에서 1개씩
-      const shopOrder = ROUND_ROBIN_SHOPS.slice();
-      for (const item of list) {
-        if (!shopOrder.includes(item.shop)) shopOrder.push(item.shop);
-      }
-      const queues = new Map(shopOrder.map(shop => [shop, []]));
+      const order = shopOrder.slice();
+      for (const item of list) if (!order.includes(item.shop)) order.push(item.shop);
+      const queues = new Map(order.map(shop => [shop, []]));
       for (const item of list) {
         if (!item.pinned && !boosted.includes(item)) queues.get(item.shop).push(item);
       }
-      const pos = new Map(shopOrder.map(shop => [shop, 0]));
+      const pos = new Map(order.map(shop => [shop, 0]));
       const rest = [];
       let remaining = list.length - pinned.length - boosted.length;
       while (remaining > 0) {
         let took = false;
-        for (const shop of shopOrder) {
+        for (const shop of order) {
           const q = queues.get(shop);
           const i = pos.get(shop);
           if (i < q.length) {
@@ -4228,12 +5481,67 @@
       return pinned.concat(boosted, rest);
     }
 
+    // ── 카테고리 정의: 여행 · 천해무는 네이버 안의 하위 탭 ──
+    const CATS = {
+      all: { key: "all", title: "🔥 전체 핫딜", shops: null },
+      coupang: { key: "coupang", title: "쿠팡 추천 핫딜", shops: ["coupang"] },
+      naver: { key: "naver", title: "네이버 쇼핑", shops: ["naver", "travel", "cheonhaemu"] },
+      kakao: { key: "kakao", title: "🎁 카카오톡 선물하기", shops: ["kakao"] },
+      toss: { key: "toss", title: "토스쇼핑 핫딜", shops: ["toss"] }
+    };
+    const NAVER_SUBS = [
+      { key: "all", label: "네이버 전체", title: "네이버 쇼핑 전체", shops: ["naver", "travel", "cheonhaemu"] },
+      { key: "general", label: "일반", title: "네이버 쇼핑", shops: ["naver"] },
+      { key: "travel", label: "여행", title: "✈️ 네이버 여행", shops: ["travel"] },
+      { key: "cheonhaemu", label: "천해무", title: "천해무 특가", shops: ["cheonhaemu"] }
+    ];
+
+    function categoryItems(catKey, subKey, region) {
+      if (catKey === "all") return roundRobin(products, ROUND_ROBIN_SHOPS);
+      if (catKey === "naver") {
+        const sub = NAVER_SUBS.find(s => s.key === subKey) || NAVER_SUBS[0];
+        let list = products.filter(p => sub.shops.includes(p.shop));
+        if (sub.key === "travel" && region && region !== "all") list = list.filter(p => p.region === region);
+        if (sub.key === "all") return roundRobin(list, ["naver", "travel", "cheonhaemu"]);
+        return pinnedFirst(list);
+      }
+      const cat = CATS[catKey] || CATS.all;
+      return pinnedFirst(products.filter(p => cat.shops.includes(p.shop)));
+    }
+    function categoryTitle(catKey, subKey, region) {
+      if (catKey === "naver") {
+        const sub = NAVER_SUBS.find(s => s.key === subKey) || NAVER_SUBS[0];
+        if (sub.key === "travel") return sub.title + (region && region !== "all" ? " · " + region : "");
+        return sub.title;
+      }
+      return (CATS[catKey] || CATS.all).title;
+    }
+
+    function searchItems(qRaw) {
+      const q = normalizeQuery(qRaw);
+      if (!q) return [];
+      let shopWanted = null;
+      let target = "";
+      const shopNum = q.match(/^([^\d]+)(\d+)$/);
+      if (shopNum) {
+        const alias = SHOP_ALIASES.find(a => a.keys.some(k => k.toLowerCase() === shopNum[1]));
+        if (alias) { shopWanted = alias.shop; target = String(Number(shopNum[2])); }
+      } else if (/^\d+$/.test(q)) {
+        target = String(Number(q));
+      }
+      const scored = searchIndex
+        .filter(e => !shopWanted || e.item.shop === shopWanted)
+        .map(e => ({ entry: e, score: scoreEntry(e, q, target) }))
+        .filter(x => x.score > 0);
+      scored.sort((a, b) => (b.score - a.score) || (a.entry.order - b.entry.order));
+      return scored.map(x => x.entry.item);
+    }
+
     // ── ♡ 찜하기 · 🕘 최근 본 상품 — 브라우저 localStorage에만 저장 (회원가입 없음) ──
     const FAV_KEY = "fav_ids_v1";
     const RECENT_KEY = "recent_ids_v1";
     const RECENT_MAX = 10;
     let favIds = [];
-    let favOnly = false;
     let recentIds = [];
 
     function loadIdList(key) {
@@ -4248,37 +5556,35 @@
     function isFav(id) { return favIds.indexOf(id) !== -1; }
     function visibleFavIds() { return favIds.filter(id => productById.has(id)); }
 
-    function updateFavChips() {
+    function updateFavCounts() {
       const n = visibleFavIds().length;
-      const chips = document.getElementById("favChips");
-      const chip = document.getElementById("favFilterChip");
-      const countEl = document.getElementById("favCount");
-      if (countEl) countEl.textContent = "(" + n + ")";
-      if (chips) chips.hidden = n === 0;
-      if (n === 0) favOnly = false;
-      if (chip) {
-        chip.classList.toggle("active", favOnly);
-        chip.setAttribute("aria-pressed", favOnly ? "true" : "false");
-      }
+      const badge = $("bnFavBadge");
+      if (badge) { badge.textContent = String(n); badge.hidden = n === 0; }
+      const fc = $("favCountView");
+      if (fc) fc.textContent = n + "개";
     }
-
-    function toggleFav(id, btn) {
+    function syncFavButtons(id) {
+      const on = isFav(id);
+      document.querySelectorAll(".fav-btn[data-fav-id]").forEach(b => {
+        if (b.dataset.favId !== id) return;
+        b.classList.toggle("is-fav", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.textContent = on ? "♥" : "♡";
+        b.setAttribute("aria-label", (on ? "찜 해제 " : "찜하기 ") + id);
+        b.title = on ? "찜 해제" : "찜하기";
+      });
+    }
+    function toggleFav(id) {
       if (!id || !productById.has(id)) return;
       const on = !isFav(id);
       if (on) favIds = [id].concat(favIds.filter(x => x !== id));
       else favIds = favIds.filter(x => x !== id);
       saveIdList(FAV_KEY, favIds);
-      if (btn) {
-        btn.classList.toggle("is-fav", on);
-        btn.setAttribute("aria-pressed", on ? "true" : "false");
-        btn.textContent = on ? "♥" : "♡";
-        btn.setAttribute("aria-label", (on ? "찜 해제 " : "찜하기 ") + id);
-        btn.title = on ? "찜 해제" : "찜하기";
-      }
-      updateFavChips();
+      syncFavButtons(id);
+      updateFavCounts();
       showToast(on ? "♡ 찜한 상품에 담았어요" : "찜을 해제했어요");
       trackGa("fav_toggle", { product_id: id, on: on });
-      if (favOnly) renderProducts();
+      if (currentState.v === "fav") renderFav();
     }
 
     function recordRecent(id) {
@@ -4289,8 +5595,8 @@
     }
 
     function renderRecentStrip() {
-      const strip = document.getElementById("recentStrip");
-      const listEl = document.getElementById("recentList");
+      const strip = $("recentStrip");
+      const listEl = $("recentList");
       if (!strip || !listEl) return;
       const items = recentIds.map(id => productById.get(id)).filter(Boolean);
       if (!items.length) { strip.hidden = true; listEl.innerHTML = ""; return; }
@@ -4298,180 +5604,30 @@
       listEl.innerHTML = items.map(item => {
         const rel = item.sponsored ? "noopener noreferrer sponsored" : "noopener noreferrer";
         const thumb = item.image
-          ? `<img src="${item.image}" alt="" class="recent-thumb-img" loading="lazy" onerror="this.style.display='none';">`
-          : `<span class="recent-emoji">${item.emoji || "🛍️"}</span>`;
-        return `<a class="recent-item" href="${item.link}" target="_blank" rel="${rel}" data-recent-id="${item.id}" aria-label="최근 본 상품 ${item.id} 다시 보기">
+          ? `<img src="${esc(item.image)}" alt="" class="recent-thumb-img" loading="lazy" onerror="this.style.display='none';">`
+          : `<span class="recent-emoji">${esc(item.emoji || "🛍️")}</span>`;
+        return `<a class="recent-item" href="${esc(item.link)}" target="_blank" rel="${rel}" data-recent-id="${esc(item.id)}" aria-label="최근 본 상품 ${esc(item.id)} 다시 보기">
           <span class="recent-thumb">${thumb}</span>
-          <span class="recent-label">${item.id}</span>
+          <span class="recent-label">${esc(item.id)}</span>
         </a>`;
       }).join("");
     }
 
-    const favFilterChipEl = document.getElementById("favFilterChip");
-    if (favFilterChipEl) {
-      favFilterChipEl.addEventListener("click", () => {
-        if (visibleFavIds().length === 0) { favOnly = false; updateFavChips(); renderProducts(); return; }
-        favOnly = !favOnly;
-        if (favOnly) {
-          // 찜 필터를 켜면 탭·검색은 '전체'로 돌린다
-          searchQuery = "";
-          searchInput.value = "";
-          currentShop = "all";
-          currentRegion = "all";
-          document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.shop === "all"));
-          if (regionChips) regionChips.querySelectorAll(".region-chip").forEach(ch => ch.classList.toggle("active", ch.dataset.region === "all"));
-        }
-        updateFavChips();
-        trackGa("fav_filter_toggle", { active: favOnly, count: visibleFavIds().length });
-        renderProducts();
-      });
-    }
-
-    const recentStripEl = document.getElementById("recentStrip");
-    if (recentStripEl) {
-      recentStripEl.addEventListener("click", (e) => {
-        if (e.target.closest("#recentClear")) {
-          recentIds = [];
-          saveIdList(RECENT_KEY, recentIds);
-          renderRecentStrip();
-          showToast("최근 본 상품을 지웠어요");
-          return;
-        }
-        const a = e.target.closest(".recent-item");
-        if (a && a.dataset.recentId) recordRecent(a.dataset.recentId);
-      });
-    }
-
-    function filterProducts() {
-      const q = normalizeQuery(searchQuery);
-
-      // ♡ 찜 필터: 찜 칩을 켜면 찜한 상품만 (최근에 찜한 순서)
-      if (favOnly && !q) {
-        return visibleFavIds().map(id => productById.get(id)).filter(Boolean);
-      }
-
-      // "185" 또는 "쿠팡185"처럼 번호로 찾는 검색어인지 확인
-      let shopWanted = null;
-      let target = "";
-      const shopNum = q.match(/^([^\d]+)(\d+)$/);
-      if (shopNum) {
-        const alias = SHOP_ALIASES.find(a => a.keys.some(k => k.toLowerCase() === shopNum[1]));
-        if (alias) { shopWanted = alias.shop; target = String(Number(shopNum[2])); }
-      } else if (/^\d+$/.test(q)) {
-        target = String(Number(q));
-      }
-
-      // 탭 목록 — 전체 / 제휴사별 / 꿀팁 (📌 고정 상품은 맨 위)
-      if (!q) {
-        // '전체' 탭: 고정 6개 아래는 6개 쇼핑몰을 골고루 번갈아 섞는다
-        if (currentShop === "all") return roundRobinAll(products);
-        let list = products.filter(item => item.shop === currentShop);
-        if (currentShop === "travel" && currentRegion !== "all") {
-          list = list.filter(item => item.region === currentRegion);
-        }
-        return pinnedFirst(list);
-      }
-
-      // 검색은 탭과 상관없이 전체 상품에서 찾는다.
-      // (쇼츠·블로그에 적은 "183번", "021번" 같은 번호 검색이 어느 탭에서도 그대로 동작)
-      const scored = searchIndex
-        .filter(e => (!shopWanted || e.item.shop === shopWanted) && (!favOnly || isFav(e.item.id)))
-        .map(e => ({ entry: e, score: scoreEntry(e, q, target) }))
-        .filter(x => x.score > 0);
-
-      // 가장 잘 맞는 카드가 맨 앞에 오도록 점수순 정렬 (동점이면 원래 순서)
-      scored.sort((a, b) => (b.score - a.score) || (a.entry.order - b.entry.order));
-
-      return scored.map(x => x.entry.item);
-    }
-
-    function renderProducts() {
-      const filtered = filterProducts();
-      const q = normalizeQuery(searchQuery);
-
-      listTitle.textContent = q
-        ? `🔍 '${searchInput.value.trim()}' 검색 결과`
-        : favOnly
-          ? "♡ 찜한 상품"
-          : (currentShop === "travel" && currentRegion !== "all" ? `✈️ 여행 · ${currentRegion}` : currentTitle());
-      itemCount.textContent = `${filtered.length}개`;
-      if (regionChips) regionChips.hidden = currentShop !== "travel" || favOnly;
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="empty-state">
-            <h3>검색된 상품이 없습니다</h3>
-            <p>다른 검색어를 입력하거나 필터를 변경해 보세요.<br>번호로 찾을 때는 <b>185</b>, <b>185번</b>, <b>21</b>, <b>021</b> 어느 쪽으로 입력해도 됩니다.</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(item => {
-        const shopClass = `shop-${item.shop}`;
-        const isTip = item.shop === "tips";
-        // 가격은 카드에 표시하지 않는다 — 현재가·재고는 링크에서 바로 확인
-        const metaText = isTip ? "📖 네이버 블로그 원문에서 읽기" : `✓ ${item.delivery}`;
-        const buyHTML = isTip
-          ? "원문 읽어보기 →"
-          : item.cta
-            ? `<span class="buy-full">${item.cta} →</span><span class="buy-short">${item.ctaShort || item.cta} →</span>`
-            : '<span class="buy-full">실시간 특가 확인하기 →</span><span class="buy-short">특가 확인 →</span>';
-
-        const favOn = isFav(item.id);
-        return `
-          <article class="product-card${item.pinned ? ' is-pinned' : ''}${item.shop === 'travel' ? ' is-travel' : ''}" id="item-${item.id.replace(/\s+/g, '-')}" data-product-id="${item.id}">
-            <div class="card-top">
-              <span class="item-id">${item.id}</span>
-              <span class="item-shop ${shopClass}">${item.shopBadge || item.shopName}</span>
-            </div>
-            <div class="product-img-wrapper">
-              ${item.pinned ? '<span class="pin-badge">📌 추천</span>' : ''}
-              ${item.region ? `<span class="region-badge">${item.region}</span>` : ''}
-              ${item.image ? `<img src="${item.image}" alt="${item.title}" class="product-img" loading="lazy" onerror="this.onerror=null; this.outerHTML='<span>${item.emoji || '🛍️'}</span>';">` : `<span>${item.emoji || '🛍️'}</span>`}
-              <button type="button" class="fav-btn${favOn ? ' is-fav' : ''}" data-fav-id="${item.id}" aria-pressed="${favOn ? 'true' : 'false'}" aria-label="${favOn ? '찜 해제' : '찜하기'} ${item.id}" title="${favOn ? '찜 해제' : '찜하기'}">${favOn ? '♥' : '♡'}</button>
-            </div>
-            <div class="product-info">
-              <div class="product-model-tag">${item.tag}</div>
-              <h2 class="product-title">${item.title}</h2>
-              ${item.shop === "cheonhaemu" && item.price ? `<div class="card-price">${item.price}</div>` : ""}
-              <p class="product-specs">${item.specs}</p>
-              <div class="card-meta">
-                <div class="delivery-info">${metaText}</div>
-              </div>
-            </div>
-            <div class="card-actions">
-              <a href="${item.link}" target="_blank" rel="${item.sponsored ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}" class="btn-buy" data-ga-id="${item.id}" data-ga-title="${item.title}" data-ga-shop="${item.shop}" data-ga-shop-name="${item.shopName}"${item.sponsored ? ' data-ga-event="coupang_influencer_click" data-ga-placement="pinned_card"' : ''} aria-label="${item.ariaLabel || (item.shop === 'travel' ? item.title + ' 여행 상품 보기' : item.title + ' 실시간 가격 확인')}">
-                ${buyHTML}
-              </a>
-              <button class="btn-share" onclick="copyItemLink('${item.title}', '${item.link}', '${item.id}', '${item.shop}', '${item.shopName}')" title="공유하기">
-                🔗
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    // ── GA4 이벤트 전송 도우미 (gtag가 없거나 실패해도 페이지 동작은 그대로) ──
+    // ── GA4 · Supabase 익명 클릭 통계(log_click) — 기존 그대로 ──
     function trackGa(eventName, params) {
       try {
-        if (typeof gtag === 'function') gtag('event', eventName, params);
+        if (typeof gtag === "function") gtag("event", eventName, params);
       } catch (err) { /* 통계 전송 실패는 무시 */ }
     }
 
-    // ── 자체 클릭 통계(4단계) — Supabase log_click RPC로 익명 클릭만 남긴다 ──
-    //  · data/config.json 의 enableClickTracking 이 true 일 때만 동작
-    //  · 실패해도 페이지 동작·링크 이동·GA4·recent_ids_v1 저장에는 어떤 영향도 없다 (fire-and-forget)
-    //  · anon 공개 키만 사용, 개인정보(IP·쿠키·기기ID)는 보내지 않는다
-    var CLICK_SOURCE_LABEL = { coupang: '쿠팡', toss: '토스', naver: '네이버', kakao: '카카오', travel: '여행', cheonhaemu: '천해무', tips: '꿀팁' };
+    var CLICK_SOURCE_LABEL = { coupang: "쿠팡", toss: "토스", naver: "네이버", kakao: "카카오", travel: "여행", cheonhaemu: "천해무" };
     var clickTrackTarget = null;
     function getClickTrackTarget() {
       if (clickTrackTarget !== null) return clickTrackTarget;
       var cfg = window.__SITE_CONFIG || {};
       var sb = cfg.supabase || {};
       if (!cfg.enableClickTracking || !sb.url || !sb.anonKey) { clickTrackTarget = false; return false; }
-      clickTrackTarget = { endpoint: String(sb.url).replace(/\/+$/, '') + '/rest/v1/rpc/log_click', anonKey: sb.anonKey };
+      clickTrackTarget = { endpoint: String(sb.url).replace(/\/+$/, "") + "/rest/v1/rpc/log_click", anonKey: sb.anonKey };
       return clickTrackTarget;
     }
     function logClick(id, shop, shopName, title) {
@@ -4480,38 +5636,35 @@
         if (!t || !id) return;
         var payload = JSON.stringify({
           p_product_id: String(id).slice(0, 64),
-          p_source: CLICK_SOURCE_LABEL[shop] || shopName || '기타',
-          p_title: String(title || '').slice(0, 160),
-          p_device: /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') ? 'mobile' : 'desktop'
+          p_source: CLICK_SOURCE_LABEL[shop] || shopName || "기타",
+          p_title: String(title || "").slice(0, 160),
+          p_device: /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "") ? "mobile" : "desktop"
         });
         fetch(t.endpoint, {
-          method: 'POST',
+          method: "POST",
           keepalive: true,
-          headers: { 'apikey': t.anonKey, 'Authorization': 'Bearer ' + t.anonKey, 'Content-Type': 'application/json' },
+          headers: { "apikey": t.anonKey, "Authorization": "Bearer " + t.anonKey, "Content-Type": "application/json" },
           body: payload
         }).catch(function () {});
       } catch (err) { /* 클릭 통계 실패는 조용히 무시 */ }
     }
 
     function copyItemLink(title, link, id, shop, shopName) {
-      trackGa('product_click', {
+      trackGa("product_click", {
         product_id: id,
         product_title: title,
-        platform: shopName || shop || '',
-        click_action: 'copy_link'
+        platform: shopName || shop || "",
+        click_action: "copy_link"
       });
       const textToCopy = `[지니의 핫딜 ${id}] ${title}\n👉 바로가기: ${link}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(textToCopy).then(() => {
           showToast(`[${id}] 링크가 복사되었습니다!`);
-        }).catch(() => {
-          fallbackCopy(textToCopy, id);
-        });
+        }).catch(() => { fallbackCopy(textToCopy, id); });
       } else {
         fallbackCopy(textToCopy, id);
       }
     }
-
     function fallbackCopy(text, id) {
       const temp = document.createElement("textarea");
       temp.value = text;
@@ -4522,171 +5675,616 @@
       showToast(`[${id}] 링크가 복사되었습니다!`);
     }
 
-    // Event Listeners
-    // 모바일 한글 키보드는 조합(composition) 때문에 input 이벤트가 늦거나 빠질 때가 있어
-    // change·keyup·search·compositionend도 함께 받아 검색이 항상 갱신되게 한다.
-    function handleSearchInput(e) {
-      searchQuery = (e && e.target) ? e.target.value : searchInput.value;
-      if (String(searchQuery).trim() && favOnly) { favOnly = false; updateFavChips(); }
-      renderProducts();
+    // ── 상품 카드 HTML ── (mode: "h" = 홈 가로 스크롤 카드 / "g" = 세로 그리드 카드)
+    function cardHTML(item, mode) {
+      const favOn = isFav(item.id);
+      const rel = item.sponsored ? "noopener noreferrer sponsored" : "noopener noreferrer";
+      const emoji = item.emoji || "🛍️";
+      const isGrid = mode === "g";
+      const gaAttrs = `data-ga-id="${esc(item.id)}" data-ga-title="${esc(item.title)}" data-ga-shop="${esc(item.shop)}" data-ga-shop-name="${esc(item.shopName)}"${item.sponsored ? ' data-ga-event="coupang_influencer_click" data-ga-placement="card"' : ""}`;
+      const ctaShort = item.ctaShort || (item.shop === "travel" ? "여행 보기" : "특가 확인");
+      const aria = item.ariaLabel || (item.shop === "travel" ? item.title + " 여행 상품 보기" : item.title + " 실시간 가격 확인");
+      // 카드 폭이 좁아도 잘리지 않게 짧은 CTA 문구만 쓴다 (아이디·제목으로 상품을 알 수 있음)
+      const buyInner = `<span class="buy-short">${esc(ctaShort)} →</span>`;
+      return `
+        <article class="pcard${item.pinned ? " is-pinned" : ""}${item.shop === "travel" ? " is-travel" : ""}" id="item-${slug(item.id)}" data-product-id="${esc(item.id)}" data-shop="${esc(item.shop)}">
+          <a class="pcard-media" href="${esc(item.link)}" target="_blank" rel="${rel}" ${gaAttrs} data-ga-action="card_image" aria-label="${esc(aria)}">
+            ${item.pinned ? '<span class="pcard-pin">📌 추천</span>' : ""}
+            ${item.region ? `<span class="pcard-region">${esc(item.region)}</span>` : ""}
+            <img src="${esc(item.image || "")}" alt="${esc(item.title)}" class="pcard-img" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.parentNode.classList.add('is-noimg');">
+            <span class="pcard-emoji" aria-hidden="true">${esc(emoji)}</span>
+          </a>
+          <button type="button" class="fav-btn${favOn ? " is-fav" : ""}" data-fav-id="${esc(item.id)}" aria-pressed="${favOn ? "true" : "false"}" aria-label="${favOn ? "찜 해제" : "찜하기"} ${esc(item.id)}" title="${favOn ? "찜 해제" : "찜하기"}">${favOn ? "♥" : "♡"}</button>
+          <div class="pcard-body">
+            <div class="pcard-top">
+              <span class="item-id">${esc(item.id)}</span>
+              <span class="pcard-shop shop-${esc(item.shop)}">${esc(item.shopBadge || item.shopName || "")}</span>
+            </div>
+            <h2 class="product-title">${esc(item.title)}</h2>
+            ${item.shop === "cheonhaemu" && item.price ? `<div class="card-price">${esc(item.price)}</div>` : ""}
+            <p class="product-specs">${esc(item.specs || "")}</p>
+            <div class="pcard-delivery">✓ ${esc(item.delivery || "")}</div>
+            <div class="pcard-actions">
+              <a href="${esc(item.link)}" target="_blank" rel="${rel}" class="btn-buy btn-buy--${esc(item.shop)}" ${gaAttrs} data-ga-action="buy_link" aria-label="${esc(aria)}">${buyInner}</a>
+              ${isGrid ? `<button type="button" class="btn-share" data-share-id="${esc(item.id)}" title="공유하기" aria-label="${esc(item.id)} 링크 복사">🔗</button>` : ""}
+            </div>
+          </div>
+        </article>`;
     }
-    ["input", "change", "keyup", "search", "compositionend"].forEach(evt => {
-      searchInput.addEventListener(evt, handleSearchInput);
-    });
 
-    tabsGroup.addEventListener("click", (e) => {
-      const btn = e.target.closest(".tab-btn");
-      if (!btn) return;
+    // ── 홈: 플랫폼별 가로 스크롤 상품 줄 ──
+    const HOME_ROWS = [
+      { key: "hot", title: "🔥 지금 뜨는 핫딜", cat: "all", get: () => roundRobin(products, ROUND_ROBIN_SHOPS).slice(0, 12) },
+      { key: "coupang", title: "쿠팡 추천", cat: "coupang", get: () => categoryItems("coupang", "all", "all").slice(0, 15) },
+      { key: "naver", title: "네이버 쇼핑", cat: "naver", get: () => categoryItems("naver", "all", "all").slice(0, 15) },
+      { key: "kakao", title: "카카오톡 선물하기", cat: "kakao", get: () => categoryItems("kakao", "all", "all").slice(0, 15) },
+      { key: "toss", title: "토스쇼핑", cat: "toss", get: () => categoryItems("toss", "all", "all").slice(0, 15) }
+    ];
 
-      // '스타·살림 꿀팁'은 상품 탭이 아니라 네이버 블로그 새 탭 링크 — 기본 링크 이동에 맡기고 목록/탭 상태는 그대로 둔다
-      if (btn.dataset.shop === "tips") {
-        trackGa('tab_select', {
-          tab_name: btn.textContent.trim(),
-          tab_shop: 'tips'
-        });
+    function renderHomeRows() {
+      if (!homeRows) return;
+      homeRows.innerHTML = HOME_ROWS.map(row => {
+        const list = row.get();
+        if (!list.length) return "";
+        return `<section class="cp-row" aria-labelledby="rowTitle-${row.key}">
+          <div class="cp-row-head">
+            <h2 class="cp-row-title" id="rowTitle-${row.key}">${row.title}</h2>
+            <button type="button" class="row-more" data-open-cat="${row.cat}" aria-label="${row.title} 전체 보기">전체 보기 <span aria-hidden="true">›</span></button>
+          </div>
+          <div class="hscroll" role="list" aria-label="${row.title} 가로 스크롤 상품">${list.map(it => cardHTML(it, "h")).join("")}</div>
+        </section>`;
+      }).join("");
+    }
+
+    // ── 카테고리 뷰 (세로 스크롤 그리드) ──
+    function renderCategory(catKey, subKey, region) {
+      const cat = CATS[catKey] || CATS.all;
+      const sub = cat.key === "naver" ? (NAVER_SUBS.find(s => s.key === subKey) || NAVER_SUBS[0]) : NAVER_SUBS[0];
+      const reg = (cat.key === "naver" && sub.key === "travel") ? (region || "all") : "all";
+      const list = categoryItems(cat.key, sub.key, reg);
+
+      $("catTitle").textContent = categoryTitle(cat.key, sub.key, reg);
+      $("catCount").textContent = list.length + "개";
+
+      const subWrap = $("catSubtabs");
+      subWrap.hidden = cat.key !== "naver";
+      subWrap.querySelectorAll(".cat-subtab").forEach(b => {
+        const on = b.dataset.sub === sub.key;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+
+      const regWrap = $("regionChips");
+      const showRegion = cat.key === "naver" && sub.key === "travel";
+      regWrap.hidden = !showRegion;
+      if (showRegion) regWrap.querySelectorAll(".region-chip").forEach(ch => ch.classList.toggle("active", ch.dataset.region === reg));
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state"><h3>상품이 없습니다</h3><p>다른 카테고리를 선택해 보세요.</p></div>`;
+      } else {
+        grid.innerHTML = list.map(it => cardHTML(it, "g")).join("");
+      }
+    }
+
+    // ── 검색 결과 뷰 ──
+    function renderSearch(q) {
+      searchQuery = q;
+      const list = searchItems(q);
+      $("searchTitle").textContent = q && q.trim() ? `🔍 '${q.trim()}' 검색 결과` : "검색 결과";
+      $("searchCount").textContent = list.length + "개";
+      if (!list.length) {
+        searchGrid.innerHTML = `<div class="empty-state">
+          <h3>검색된 상품이 없습니다</h3>
+          <p>다른 검색어를 입력해 보세요.<br>번호로 찾을 때는 <b>185</b>, <b>185번</b>, <b>21</b>, <b>021</b> 어느 쪽으로 입력해도 됩니다.</p>
+        </div>`;
         return;
       }
-
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      currentShop = btn.dataset.shop;
-      currentRegion = "all";
-      if (regionChips) {
-        regionChips.querySelectorAll(".region-chip").forEach(ch => ch.classList.toggle("active", ch.dataset.region === "all"));
-      }
-      if (favOnly) { favOnly = false; updateFavChips(); }
-      trackGa('tab_select', {
-        tab_name: btn.textContent.trim(),
-        tab_shop: btn.dataset.shop
-      });
-      renderProducts();
-    });
-
-    // 여행 지역 칩 (여행 탭에서만 표시)
-    if (regionChips) {
-      regionChips.addEventListener("click", (e) => {
-        const chip = e.target.closest(".region-chip");
-        if (!chip) return;
-        regionChips.querySelectorAll(".region-chip").forEach(ch => ch.classList.remove("active"));
-        chip.classList.add("active");
-        currentRegion = chip.dataset.region || "all";
-        trackGa('region_select', {
-          tab_name: "여행",
-          region: currentRegion
-        });
-        renderProducts();
-      });
+      searchGrid.innerHTML = list.map(it => cardHTML(it, "g")).join("");
     }
 
-    // 상품 카드의 '실시간 특가 확인하기' 클릭 → GA4 product_click
-    // (쿠팡 인플루언서 스토어 카드는 전용 coupang_influencer_click 이벤트도 함께 남긴다)
-    grid.addEventListener("click", (e) => {
+    // ── 찜 · 최근 본 상품 뷰 ──
+    function renderFav() {
+      const items = visibleFavIds().map(id => productById.get(id)).filter(Boolean);
+      favGrid.innerHTML = items.map(it => cardHTML(it, "g")).join("");
+      const empty = $("favEmpty");
+      if (empty) empty.hidden = items.length > 0;
+      const fc = $("favCountView");
+      if (fc) fc.textContent = items.length + "개";
+      renderRecentStrip();
+    }
+
+    // ══════════════════════════════════════════════════════════
+    //  라우터: 뷰 전환 + 해시(#home · #cat-… · #search/… · #fav · #attendance · #collab) + 브라우저 뒤로가기
+    // ══════════════════════════════════════════════════════════
+    const VIEW_IDS = { home: "viewHome", cat: "viewCat", search: "viewSearch", fav: "viewFav", attendance: "viewAtt", collab: "viewCollab" };
+    const NAV_FOR_VIEW = { home: "home", cat: "category", search: "search", fav: "fav", attendance: "more", collab: "more" };
+
+    let currentState = { v: "home" };
+    let searchQuery = "";
+
+    function normalizeState(next) {
+      next = next || { v: "home" };
+      const v = next.v || "home";
+      if (v === "cat") {
+        const cat = CATS[next.cat] ? next.cat : "all";
+        const sub = cat === "naver" ? (NAVER_SUBS.some(s => s.key === next.sub) ? next.sub : "all") : "all";
+        const region = (cat === "naver" && sub === "travel") ? (next.region || "all") : "all";
+        return { v: "cat", cat: cat, sub: sub, region: region };
+      }
+      if (v === "search") return { v: "search", q: String(next.q || "") };
+      if (v === "fav" || v === "collab") return { v: v };
+      if (v === "attendance") return { v: "attendance", source: next.source || "page" };
+      return { v: "home" };
+    }
+    function sameState(a, b) {
+      return a.v === b.v && (a.cat || "") === (b.cat || "") && (a.sub || "") === (b.sub || "") && (a.region || "") === (b.region || "") && (a.q || "") === (b.q || "");
+    }
+    function stateToHash(st) {
+      if (st.v === "home") return "#home";
+      if (st.v === "cat") return "#cat-" + st.cat + (st.cat === "naver" && st.sub && st.sub !== "all" ? "-" + st.sub : "");
+      if (st.v === "search") return "#search/" + encodeURIComponent(st.q || "");
+      if (st.v === "fav") return "#fav";
+      if (st.v === "attendance") return "#attendance";
+      if (st.v === "collab") return "#collab";
+      return "#home";
+    }
+    function hashToState(hash) {
+      const h = String(hash || "").replace(/^#/, "");
+      if (!h || h === "home") return { v: "home" };
+      if (h === "fav") return { v: "fav" };
+      if (h === "attendance") return { v: "attendance", source: "page" };
+      if (h === "collab") return { v: "collab" };
+      if (h.indexOf("search/") === 0) {
+        let q = "";
+        try { q = decodeURIComponent(h.slice(7)); } catch (e) { q = h.slice(7); }
+        return { v: "search", q: q };
+      }
+      if (h.indexOf("cat-") === 0) {
+        const parts = h.slice(4).split("-");
+        const cat = CATS[parts[0]] ? parts[0] : "all";
+        if (cat === "naver" && parts[1]) return { v: "cat", cat: "naver", sub: parts[1] };
+        return { v: "cat", cat: cat };
+      }
+      return { v: "home" };
+    }
+
+    function renderState(target, meta) {
+      meta = meta || {};
+      const prev = currentState;
+      if (prev.v === "attendance" && target.v !== "attendance") {
+        try { if (window.__attPageLeave) window.__attPageLeave(); } catch (e) {}
+      }
+      currentState = target;
+
+      Object.keys(VIEW_IDS).forEach(v => {
+        const el = $(VIEW_IDS[v]);
+        if (el) el.hidden = (v !== target.v);
+      });
+
+      const navKey = NAV_FOR_VIEW[target.v] || "home";
+      document.querySelectorAll(".bn-item").forEach(b => {
+        const on = b.dataset.nav === navKey;
+        b.classList.toggle("is-active", on);
+        if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+      });
+
+      if (target.v === "cat") renderCategory(target.cat, target.sub || "all", target.region || "all");
+      else if (target.v === "search") renderSearch(target.q || "");
+      else if (target.v === "fav") renderFav();
+      else if (target.v === "attendance") {
+        const go = () => { try { if (window.__attPageEnter) window.__attPageEnter(target.source || "page"); } catch (e) {} };
+        if (window.__attPageEnter) go(); else setTimeout(go, 150);  // 출석 스크립트 초기화가 늦을 때 대비
+      }
+      if (meta.scrollTop !== false) {
+        try { window.scrollTo(0, 0); } catch (e) {}
+      }
+    }
+
+    function openView(next, opts) {
+      opts = opts || {};
+      const target = normalizeState(next);
+      const prev = currentState;
+      const prevFrom = (history.state && history.state.__cp && history.state.__cp.from) || "home";
+      const from = (prev.v === target.v) ? prevFrom : prev.v;
+      const histState = Object.assign({ from: from }, target);
+      try {
+        if (opts.push === false || opts.replace) history.replaceState({ __cp: histState }, "", stateToHash(target));
+        else if (!opts.noHistory) history.pushState({ __cp: histState }, "", stateToHash(target));
+      } catch (e) { /* history 제한 환경 무시 */ }
+      renderState(target, { scrollTop: opts.scrollTop });
+    }
+
+    function goHome() {
+      if (currentState.v === "home") { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); } return; }
+      openView({ v: "home" });
+    }
+    // 출석체크 · 협업 페이지의 "← 홈으로": 직전 화면이 홈이면 한 번에 뒤로, 아니면 홈으로 교체 이동
+    function goHomeFromSub() {
+      if (currentState.v === "home") return;
+      const st = history.state && history.state.__cp;
+      if (st && st.from === "home") {
+        try { history.back(); return; } catch (e) {}
+      }
+      openView({ v: "home" }, { replace: true });
+    }
+
+    window.addEventListener("popstate", (e) => {
+      const raw = (e.state && e.state.__cp) || hashToState(location.hash);
+      renderState(normalizeState(raw), { scrollTop: false });
+    });
+    window.addEventListener("hashchange", () => {
+      // 해시를 직접 바꾼 경우(popstate가 오지 않는 환경) 대비
+      const st = normalizeState(hashToState(location.hash));
+      if (!sameState(st, currentState)) renderState(st, { scrollTop: false });
+    });
+
+    window.__cp = {
+      openView: function (next, opts) { openView(next, opts); },
+      isView: function (v) { return currentState.v === v; },
+      goHome: goHome,
+      goHomeFromSub: goHomeFromSub,
+      openAttendance: function (source) {
+        const src = source === "pill" ? "pill" : "cta";
+        if (currentState.v === "attendance") {
+          if (window.__attPageEnter) window.__attPageEnter(src);
+          return;
+        }
+        openView({ v: "attendance", source: src });
+      },
+      openCollab: function () {
+        if (currentState.v === "collab") return;
+        openView({ v: "collab" });
+      }
+    };
+
+    // ── 바텀시트 (카테고리 · 더보기) ──
+    function openSheet(id) {
+      closeAllSheets();
+      const m = $(id);
+      if (!m) return;
+      m.hidden = false;
+      document.body.classList.add("sheet-lock");
+      const first = m.querySelector(".sheet-item");
+      if (first) { try { first.focus(); } catch (e) {} }
+      trackGa("nav_sheet_open", { sheet: id });
+    }
+    function closeAllSheets() {
+      document.querySelectorAll(".sheet-modal").forEach(m => { m.hidden = true; });
+      document.body.classList.remove("sheet-lock");
+    }
+
+    // ── 문서 전체 클릭 위임 (상품 링크 · 찜 · 공유 · 카테고리 · 시트 · 뒤로가기) ──
+    document.addEventListener("click", (e) => {
+      if (!e.target || !e.target.closest) return;
+
       // ♡ 찜 버튼 — 링크 이동·카드 클릭으로 번지지 않게 막는다
       const favBtn = e.target.closest(".fav-btn");
       if (favBtn) {
         e.preventDefault();
         e.stopPropagation();
-        toggleFav(favBtn.dataset.favId, favBtn);
+        toggleFav(favBtn.dataset.favId);
         return;
       }
-      // 카드(구매 버튼 포함)를 누르면 최근 본 상품에 기록 (공유 버튼 제외)
-      const card = e.target.closest(".product-card");
-      if (card && card.dataset.productId && !e.target.closest(".btn-share")) {
-        recordRecent(card.dataset.productId);
+      // 🔗 공유(링크 복사)
+      const shareBtn = e.target.closest(".btn-share");
+      if (shareBtn) {
+        e.preventDefault();
+        const it = productById.get(shareBtn.dataset.shareId);
+        if (it) copyItemLink(it.title, it.link, it.id, it.shop, it.shopName);
+        return;
       }
-      const buy = e.target.closest(".btn-buy");
-      if (!buy) return;
-      if (buy.dataset.gaEvent) {
-        trackGa(buy.dataset.gaEvent, {
-          placement: buy.dataset.gaPlacement || 'pinned_card',
-          link_url: buy.getAttribute('href') || ''
+      // 상품 링크(이미지·구매 버튼) → 최근 본 상품 기록 + GA4 + Supabase log_click
+      const buy = e.target.closest("a[data-ga-id]");
+      if (buy) {
+        const card = buy.closest(".pcard");
+        if (card && card.dataset.productId) recordRecent(card.dataset.productId);
+        if (buy.dataset.gaEvent) {
+          trackGa(buy.dataset.gaEvent, { placement: buy.dataset.gaPlacement || "card", link_url: buy.getAttribute("href") || "" });
+        }
+        trackGa("product_click", {
+          product_id: buy.dataset.gaId || "",
+          product_title: buy.dataset.gaTitle || "",
+          platform: buy.dataset.gaShopName || buy.dataset.gaShop || "",
+          click_action: buy.dataset.gaAction || "buy_link"
         });
+        logClick(buy.dataset.gaId || "", buy.dataset.gaShop || "", buy.dataset.gaShopName || "", buy.dataset.gaTitle || "");
+        return;
       }
-      trackGa('product_click', {
-        product_id: buy.dataset.gaId || '',
-        product_title: buy.dataset.gaTitle || '',
-        platform: buy.dataset.gaShopName || buy.dataset.gaShop || '',
-        click_action: 'buy_link'
-      });
-      // 자체 클릭 통계(4단계): Supabase log_click — 비동기·fire-and-forget, 실패해도 조용히 무시
-      logClick(buy.dataset.gaId || '', buy.dataset.gaShop || '', buy.dataset.gaShopName || '', buy.dataset.gaTitle || '');
+      // 상단 워드마크 → 홈
+      if (e.target.closest("#homeWordmark")) {
+        e.preventDefault();
+        goHome();
+        return;
+      }
+      // 자동 롤링 카테고리 배너 카드 → 해당 카테고리
+      const hero = e.target.closest(".hero-card");
+      if (hero) {
+        e.preventDefault();
+        openView({ v: "cat", cat: hero.dataset.cat });
+        return;
+      }
+      // 바텀시트 닫기
+      if (e.target.closest("[data-sheet-close]")) { closeAllSheets(); return; }
+      // 카테고리 열기 (전체 보기 버튼 · 카테고리 시트 항목 · 네이버 하위 칩)
+      const catBtn = e.target.closest("[data-open-cat]");
+      if (catBtn) {
+        closeAllSheets();
+        const c = catBtn.dataset.openCat;
+        const s = catBtn.dataset.openSub || "all";
+        openView({ v: "cat", cat: c, sub: s });
+        return;
+      }
+      // 하위 페이지 열기 (출석체크 · 협업)
+      const pageBtn = e.target.closest("[data-open-page]");
+      if (pageBtn) {
+        closeAllSheets();
+        openView({ v: pageBtn.dataset.openPage });
+        return;
+      }
+      // 뒤로가기 버튼들
+      if (e.target.closest("#catBackBtn") || e.target.closest("#searchBackBtn") || e.target.closest("#favBackBtn") || e.target.closest("#collabBackBtn")) {
+        goHome();
+        return;
+      }
+      // 최근 본 상품 지우기 / 다시 보기
+      if (e.target.closest("#recentClear")) {
+        recentIds = [];
+        saveIdList(RECENT_KEY, recentIds);
+        renderRecentStrip();
+        showToast("최근 본 상품을 지웠어요");
+        return;
+      }
+      const rec = e.target.closest(".recent-item");
+      if (rec && rec.dataset.recentId) recordRecent(rec.dataset.recentId);
     });
 
-    // 🤝 협업 버튼(출석체크 배너 줄 오른쪽) → 하단 '브랜드·업체 협업 제안' 박스로 부드럽게 이동 + 잠깐 강조
+    // ── 출석체크 · 협업 버튼 (하단 허브) ──
     (function () {
-      var collabBtn = document.getElementById('attCollabBtn');
-      if (!collabBtn) return;
-      collabBtn.addEventListener('click', function () {
-        var box = document.querySelector('.footer-collab');
-        if (!box) return;
-        try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-        catch (err) { box.scrollIntoView(); }
-        box.classList.remove('is-highlight');
-        void box.offsetWidth;   // 강조 애니메이션 재시작
-        box.classList.add('is-highlight');
-        window.setTimeout(function () { box.classList.remove('is-highlight'); }, 1900);
-        trackGa('collab_click', { from: 'att_band' });
+      var collabBtn = $("attCollabBtn");
+      if (collabBtn) {
+        collabBtn.addEventListener("click", function () {
+          trackGa("collab_click", { from: "hub" });
+          if (window.__cp && window.__cp.openCollab) window.__cp.openCollab();
+        });
+      }
+      // 출석체크 띠 카드의 아무 곳이나 눌러도 '출석체크' 버튼과 같게
+      var attCta = $("attCta");
+      var attOpenBtn = $("attOpenBtn");
+      if (attCta && attOpenBtn) {
+        attCta.addEventListener("click", function (e) {
+          if (e.target && e.target.closest && e.target.closest("#attOpenBtn")) return;
+          attOpenBtn.click();
+        });
+      }
+    })();
+
+    // ── 하단 아이콘 내비게이션 바 ──
+    (function () {
+      var nav = document.querySelector(".bottom-nav");
+      if (!nav) return;
+      nav.addEventListener("click", function (e) {
+        var b = e.target.closest(".bn-item");
+        if (!b) return;
+        var key = b.dataset.nav;
+        if (key === "home") {
+          if (currentState.v === "home") { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) { window.scrollTo(0, 0); } }
+          else openView({ v: "home" });
+        } else if (key === "category") {
+          openSheet("catSheet");
+        } else if (key === "search") {
+          try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) { window.scrollTo(0, 0); }
+          try { searchInput.focus(); searchInput.select(); } catch (err) {}
+          trackGa("search_focus", { from: "bottom_nav" });
+        } else if (key === "fav") {
+          if (currentState.v !== "fav") openView({ v: "fav" });
+          else { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) { window.scrollTo(0, 0); } }
+        } else if (key === "more") {
+          openSheet("moreSheet");
+        }
       });
     })();
 
-    // Check URL parameters (e.g. ?shop=toss or ?q=021)
-    function applyUrlParams() {
+    // ── 검색 입력 ──
+    function handleSearchInput(e) {
+      const val = (e && e.target) ? e.target.value : searchInput.value;
+      searchQuery = val;
+      if (searchClearBtn) searchClearBtn.hidden = !val;
+      const q = String(val || "").trim();
+      if (!q) {
+        if (currentState.v === "search") openView({ v: "home" }, { replace: true });
+        return;
+      }
+      if (currentState.v === "search") openView({ v: "search", q: q }, { replace: true, scrollTop: false });
+      else openView({ v: "search", q: q }, { replace: true });
+    }
+    ["input", "change", "keyup", "search", "compositionend"].forEach(evt => {
+      searchInput.addEventListener(evt, handleSearchInput);
+    });
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); searchInput.blur(); }
+    });
+    if (searchClearBtn) {
+      searchClearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        handleSearchInput();
+        try { searchInput.focus(); } catch (e) {}
+      });
+    }
+
+    // ── 네이버 하위 탭 (네이버 전체 | 일반 | 여행 | 천해무) ──
+    const subTabs = $("catSubtabs");
+    if (subTabs) {
+      subTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".cat-subtab");
+        if (!btn) return;
+        const sub = btn.dataset.sub || "all";
+        trackGa("cat_subtab_select", { cat: "naver", sub: sub });
+        openView({ v: "cat", cat: "naver", sub: sub }, { replace: true });
+      });
+    }
+    // ── 여행 지역 칩 (여행 하위 탭에서만 표시) ──
+    const regionChips = $("regionChips");
+    if (regionChips) {
+      regionChips.addEventListener("click", (e) => {
+        const chip = e.target.closest(".region-chip");
+        if (!chip) return;
+        const region = chip.dataset.region || "all";
+        trackGa("region_select", { tab_name: "여행", region: region });
+        openView({ v: "cat", cat: "naver", sub: "travel", region: region }, { replace: true });
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.querySelector(".sheet-modal:not([hidden])")) closeAllSheets();
+    });
+
+    // ── 숫자 뱃지(상품 수) 갱신 ──
+    function updateCountTexts() {
+      const n = (shops) => products.filter(p => shops.includes(p.shop)).length;
+      const counts = {
+        all: products.length,
+        coupang: n(["coupang"]),
+        naver: n(["naver", "travel", "cheonhaemu"]),
+        "naver-general": n(["naver"]),
+        travel: n(["travel"]),
+        cheonhaemu: n(["cheonhaemu"]),
+        kakao: n(["kakao"]),
+        toss: n(["toss"])
+      };
+      document.querySelectorAll("[data-count-for]").forEach(el => {
+        const k = el.dataset.countFor;
+        if (!(k in counts)) return;
+        const suffix = el.dataset.countSuffix != null ? el.dataset.countSuffix : "개";
+        el.textContent = counts[k].toLocaleString("ko-KR") + suffix;
+      });
+    }
+
+    // ── 자동 롤링 카테고리 배너 (3.8초마다 자동 전환 · 좌우 스와이프 · 점 인디케이터 · 클릭 이동) ──
+    function initHeroCarousel() {
+      const roll = $("heroRoll");
+      const viewport = $("heroViewport");
+      const track = $("heroTrack");
+      const dotsWrap = $("heroDots");
+      if (!roll || !viewport || !track || !dotsWrap) return;
+      const slides = Array.from(track.querySelectorAll(".hero-card"));
+      const total = slides.length;
+      if (!total) return;
+
+      dotsWrap.innerHTML = slides.map((s, i) =>
+        `<button type="button" class="hero-dot${i === 0 ? " active" : ""}" data-slide="${i}" role="tab" aria-selected="${i === 0 ? "true" : "false"}" aria-label="${i + 1}번째 배너 ${esc(s.querySelector(".hero-title") ? s.querySelector(".hero-title").textContent : "")} 보기"></button>`
+      ).join("");
+      const dots = Array.from(dotsWrap.querySelectorAll(".hero-dot"));
+
+      let index = 0;
+      let timer = null;
+      let suppressClick = false;
+      const AUTO_MS = 3800;
+
+      function goTo(i) {
+        index = ((i % total) + total) % total;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((d, di) => {
+          const on = di === index;
+          d.classList.toggle("active", on);
+          d.setAttribute("aria-selected", on ? "true" : "false");
+        });
+      }
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+      function start() {
+        stop();
+        timer = setInterval(() => { if (!document.hidden) goTo(index + 1); }, AUTO_MS);
+      }
+      function step(dir) { goTo(index + dir); start(); }
+
+      dotsWrap.addEventListener("click", (e) => {
+        const d = e.target.closest(".hero-dot");
+        if (!d) return;
+        goTo(Number(d.dataset.slide));
+        start();
+      });
+      roll.addEventListener("mouseenter", stop);
+      roll.addEventListener("mouseleave", start);
+      roll.addEventListener("focusin", stop);
+      roll.addEventListener("focusout", start);
+
+      let startX = null;
+      let startY = null;
+      viewport.addEventListener("touchstart", (e) => {
+        const t = e.touches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        stop();
+      }, { passive: true });
+      viewport.addEventListener("touchend", (e) => {
+        if (startX === null) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        startX = null;
+        startY = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 400);
+          goTo(index + (dx < 0 ? 1 : -1));
+          start();
+        } else {
+          start();
+        }
+      }, { passive: true });
+      viewport.addEventListener("click", (e) => {
+        if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+
+      goTo(0);
+      start();
+    }
+    initHeroCarousel();
+
+    // ── 시작: data/config.json + data/products.json 로드 → 검색 인덱스 → 홈 줄 · 라우트 렌더 ──
+    function showProductsLoadError() {
+      if (homeRows) {
+        homeRows.innerHTML = `<div class="empty-state"><h3>상품 목록을 불러오지 못했어요</h3><p>잠시 후 새로고침해 주세요.<br>계속 안 되면 페이지를 다시 열어 주세요.</p></div>`;
+      }
+      if (grid) grid.innerHTML = "";
+    }
+
+    function applyInitRoute() {
       const params = new URLSearchParams(window.location.search);
       const shopParam = params.get("shop");
       const queryParam = params.get("q");
 
-      const tabBtn = shop => document.querySelector(`.tab-btn[data-shop="${shop}"]`);
-
-      if (shopParam) {
-        // 꿀팁 탭은 상품 목록이 아니라 네이버 블로그로 연결 — 예전 ?shop=tips 링크도 블로그로 보낸다
-        if (shopParam === "tips") {
-          window.location.replace("https://blog.naver.com/geniehd68");
-          return;
-        }
-        // 예전 ?shop=all·today·past 링크는 모두 전체 목록으로
-        const shop = (shopParam === "all" || shopParam === "today" || shopParam === "past") ? "all" : shopParam;
-        const targetBtn = tabBtn(shop);
-        if (targetBtn) {
-          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-          targetBtn.classList.add("active");
-          currentShop = shop;
-        }
+      // 예전 ?shop=tips 링크는 네이버 블로그로
+      if (shopParam === "tips") {
+        window.location.replace("https://blog.naver.com/geniehd68");
+        return;
       }
-
+      let state = hashToState(location.hash);
+      if (shopParam) {
+        if (shopParam === "travel") state = { v: "cat", cat: "naver", sub: "travel" };
+        else if (shopParam === "cheonhaemu") state = { v: "cat", cat: "naver", sub: "cheonhaemu" };
+        else if (shopParam === "naver") state = { v: "cat", cat: "naver", sub: "all" };
+        else if (CATS[shopParam]) state = { v: "cat", cat: shopParam };
+        else state = { v: "cat", cat: "all" };   // 예전 ?shop=all·today·past 등
+      }
       if (queryParam) {
         searchInput.value = queryParam;
-        searchQuery = queryParam;
-      } else if (window.location.hash && window.location.hash.indexOf("#item-") === 0) {
+        if (searchClearBtn) searchClearBtn.hidden = false;
+        state = { v: "search", q: queryParam };
+      } else if (!shopParam && location.hash && location.hash.indexOf("#item-") === 0) {
         // 예전 카드 고유 주소(#item-쿠팡-183)로 들어와도 그 카드가 보이게: 번호로 검색
-        const want = decodeURIComponent(window.location.hash.slice(6)).replace(/-/g, " ");
+        const want = decodeURIComponent(location.hash.slice(6)).replace(/-/g, " ");
         const hit = products.find(p => p.id === want);
         if (hit) {
-          // 전체 목록이 기본이라 카드가 그대로 보인다
-          currentShop = "all";
-          const targetBtn = tabBtn(currentShop);
-          if (targetBtn) {
-            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-            targetBtn.classList.add("active");
-          }
           searchInput.value = hit.id;
-          searchQuery = hit.id;
+          if (searchClearBtn) searchClearBtn.hidden = false;
+          state = { v: "search", q: hit.id };
         }
       }
-
+      const target = normalizeState(state);
+      try { history.replaceState({ __cp: Object.assign({ from: "home" }, target) }, "", stateToHash(target)); } catch (e) {}
+      renderState(target, { scrollTop: true });
     }
 
-    function showProductsLoadError() {
-      itemCount.textContent = "0개";
-      grid.innerHTML = `
-        <div class="empty-state">
-          <h3>상품 목록을 불러오지 못했어요</h3>
-          <p>잠시 후 새로고침해 주세요.<br>계속 안 되면 페이지를 다시 열어 주세요.</p>
-        </div>
-      `;
-    }
-
-    // ── 시작: data/config.json + data/products.json 로드 → 검색 인덱스 → 첫 렌더 ──
     let __productsLoadStarted = false;
     async function initProductsAndRender() {
       if (__productsLoadStarted) return;
@@ -4707,10 +6305,11 @@
       buildSearchIndex();
       favIds = loadIdList(FAV_KEY).filter(id => productById.has(id));
       recentIds = loadIdList(RECENT_KEY).filter(id => productById.has(id)).slice(0, RECENT_MAX);
-      applyUrlParams();
-      updateFavChips();
+      updateCountTexts();
+      updateFavCounts();
+      renderHomeRows();
       renderRecentStrip();
-      renderProducts();
+      applyInitRoute();
       window.__products = products;
       window.__PRODUCTS_READY = true;
       try { document.dispatchEvent(new CustomEvent("productsready")); } catch (e) {}
@@ -5231,25 +6830,6 @@
     })();
   </script>
 
-  <!-- ===== 📅 출석체크 모달 ===== -->
-  <div class="att-modal" id="attModal" role="dialog" aria-modal="true" aria-labelledby="attTitle" hidden>
-    <div class="att-backdrop" data-att-close></div>
-    <div class="att-sheet" role="document">
-      <button type="button" class="att-close" id="attClose" aria-label="닫기">✕</button>
-      <div class="att-head">
-        <span class="att-head-ico" aria-hidden="true">📅</span>
-        <div>
-          <h2 id="attTitle">오늘의 출석체크</h2>
-          <span class="att-sub" id="attSub">매일 1번, 버튼 한 번으로 출석!</span>
-        </div>
-      </div>
-      <div id="attBody"></div>
-      <div class="att-board" id="attBoard" aria-live="polite"></div>
-      <p class="att-event" id="attEvent">☕ 월간 출석왕 TOP 10 커피 추첨 이벤트도 계획 중이에요!</p>
-      <p class="att-foot" id="attFoot">닉네임 외에 이메일·전화번호는 받지 않아요. 같은 기기에서만 출석할 수 있어요.</p>
-    </div>
-  </div>
-
   <!-- ===== 📅 출석체크 스크립트 (Supabase RPC · anon public 키만 사용) ===== -->
   <!-- Supabase 프로젝트: genie-attendance (ap-northeast-2 · Free). URL·anon(public) 키·안내 문구는 data/config.json 에서 읽는다. -->
   <!-- ※ anon(public) 키만 쓴다. service_role 키는 절대 이 파일에 넣지 않는다. -->
@@ -5586,6 +7166,11 @@
           if (imc) imc.click();
         }
 
+        // 출석체크는 모달이 아니라 전용 하위 페이지(#attendance)로 연다 (2026-12-27 리뉴얼)
+        if (window.__cp && window.__cp.openAttendance) {
+          window.__cp.openAttendance(source === 'pill' ? 'pill' : 'cta');
+          return;
+        }
         currentNick = storeGet(K_NICK) || '';
         modal.hidden = false;
         document.body.classList.add('im-lock');
@@ -5597,7 +7182,30 @@
         loadBoard();
       }
 
+      function attSrcLabel(source) { return source === 'pill' ? 'pill' : 'cta'; }
+
+      // 라우터가 출석체크 페이지를 열 때(해시 #attendance 직접 진입·뒤로가기 포함) 호출한다
+      window.__attPageEnter = function (source) {
+        if (modal) modal.hidden = false;
+        document.body.classList.remove('im-lock');
+        currentNick = storeGet(K_NICK) || '';
+        if (currentNick) { renderStateB(null); focusPrimary(); }
+        else { renderStateA(); focusInput(); }
+        track('attendance_open', { source: attSrcLabel(source) });
+        loadBoard();
+      };
+      window.__attPageLeave = function () {
+        refreshEntrypoints();
+      };
+      function isAttPageOpen() {
+        return !!(window.__cp && window.__cp.isView && window.__cp.isView('attendance'));
+      }
+
       function closeModal() {
+        if (isAttPageOpen()) {
+          if (window.__cp && window.__cp.goHomeFromSub) window.__cp.goHomeFromSub();
+          return;
+        }
         if (modal.hidden) return;
         modal.hidden = true;
         document.body.classList.remove('im-lock');
@@ -5618,15 +7226,17 @@
         if (act === 'checkin') {
           if (document.getElementById('attNick')) submitA(); else submitB();
         } else if (act === 'gogrid') {
-          // 완료 버튼: 같은 페이지 상품 목록으로 스크롤만 한다 (제휴 링크·제휴 GA 이벤트 없음)
+          // 완료 버튼: 출석 페이지를 닫고 홈의 '지금 뜨는 핫딜'로 이동 (제휴 링크·제휴 GA 이벤트 없음)
           closeModal();
-          var grid = document.getElementById('productGrid');
-          if (grid && grid.scrollIntoView) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(function () {
+            var rows = document.getElementById('homeRows');
+            if (rows && rows.scrollIntoView) rows.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 150);
         }
       });
 
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !modal.hidden) closeModal();
+        if (e.key === 'Escape' && (window.__cp && window.__cp.isView && window.__cp.isView('attendance'))) closeModal();
       });
 
       window.addEventListener('storage', function (e) {
@@ -5675,8 +7285,10 @@
         var p = String(v).split('@');
         EMAIL_PARTS = [p[0], p.slice(1).join('@')];
         EMAIL = EMAIL_PARTS.join('@');
-        var el = document.getElementById('footerContactEmail');
-        if (el) el.textContent = EMAIL_PARTS[0] + ' [at] ' + EMAIL_PARTS[1];
+        ['footerContactEmail', 'footerContactEmail2'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = EMAIL_PARTS[0] + ' [at] ' + EMAIL_PARTS[1];
+        });
       }
       setContactEmail(window.__SITE_CONFIG && window.__SITE_CONFIG.contactEmail);
       if (window.__CONFIG_PROMISE && window.__CONFIG_PROMISE.then) {
@@ -5741,6 +7353,7 @@
       }
     })();
   </script>
+
   <!-- ===== ⚙️ 사이트 설정(data/config.json) 반영: 제목·부제·OG·헤더 버튼·푸터 고지 ===== -->
   <script>
     (function () {

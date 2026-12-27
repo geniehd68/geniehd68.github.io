@@ -5347,13 +5347,13 @@
           <button type="button" class="collab-btn collab-btn-mail" id="collabMailBtn">✉️ 협업·제휴 제안 메일 보내기</button>
           <button type="button" class="collab-btn collab-btn-copy" id="collabCopyBtn">📋 주소 복사</button>
         </div>
-        <p class="collab-page-mail">이메일: <span class="footer-contact-email" id="footerContactEmail">geniehd68 [at] naver.com</span></p>
+        <p class="collab-page-mail">이메일: <span class="footer-contact-email" id="footerContactEmail">geniehd68@naver.com</span></p>
         <ul class="collab-page-info">
           <li>제휴 내용·브랜드명·연락처를 적어 보내 주시면 확인 후 답장드려요.</li>
           <li>쿠팡 파트너스·쿠팡 인플루언서, 토스쇼핑 쉐어링크, 네이버 쇼핑 커넥트, 카카오톡 선물하기 큐레이터 제휴를 함께 운영하고 있어요.</li>
           <li>상품 협찬·원고 검수 및 대가성 표기 기준은 미리 협의해 주세요.</li>
         </ul>
-        <noscript><p class="footer-collab-noscript">메일 주소: geniehd68 [at] naver.com</p></noscript>
+        <noscript><p class="footer-collab-noscript">메일 주소: geniehd68@naver.com</p></noscript>
       </div>
     </section>
   </main>
@@ -5394,7 +5394,7 @@
         </div>
         <div class="footer-info-row footer-info-contact">
           <p class="footer-info-title">✉️ 문의</p>
-          <p>이메일: <span class="footer-contact-email" id="footerContactEmail2">geniehd68 [at] naver.com</span></p>
+          <p>이메일: <span class="footer-contact-email" id="footerContactEmail2">geniehd68@naver.com</span></p>
         </div>
       </div>
     </div>
@@ -5872,7 +5872,8 @@
     //  · 상품 100개 이상 카테고리는 상단 고정 포함 최대 10개, 100개 미만 카테고리는 최대 5개
     //  · 고정 6종(PINNED_ORDER) → 쿠팡 355(TOP_AFTER_PINNED) 순서는 그대로 맨 앞에 두고, 남는 자리를 최근 상품으로 채운다
     //  · '최근에 올린' 기준: 같은 쇼핑몰 안에서 상품 번호가 클수록 최근에 올린 상품 (쿠팡 366 → 365 → …, 여행 056 → 055 → …)
-    //  · 여러 쇼핑몰을 묶은 줄(지금 뜨는 핫딜 · 네이버 쇼핑)은 쇼핑몰별 최근 순 목록을 한 개씩 번갈아 채운다
+    //  · 여러 쇼핑몰을 묶은 줄(네이버 쇼핑)은 쇼핑몰별 최근 순 목록을 한 개씩 번갈아 채운다
+    //  · 🔥 지금 뜨는 핫딜 줄만 아래 hotRowItems()로 카테고리별 할당량(쿠팡 10·네이버 10·카톡 5·토스 5)을 라운드 로빈으로 채운다
     const HOME_ROW_MAX_LARGE = 10;
     const HOME_ROW_MAX_SMALL = 5;
     const HOME_ROW_LARGE_MIN = 100;
@@ -5919,8 +5920,85 @@
       return head.concat(tail);
     }
 
+    // ── 🔥 지금 뜨는 핫딜 줄: 맨 앞 고정 6종 + 쿠팡 355(TOP_AFTER_PINNED) 뒤에 카테고리별 최신 상품을 할당량만큼 채워
+    //    카테고리끼리 한 개씩 번갈아(라운드 로빈) 골고루 섞는다 → 총 30개 내외
+    //  · 할당량(고정·우선 배치 포함 최대): 쿠팡 10 · 네이버(일반/여행/천해무 합산) 10 · 카톡 5 · 토스 5
+    //  · 네이버 계열은 일반/여행/천해무 최근 순 목록을 한 개씩 번갈아 채우고, 카테고리 순서는 ROUND_ROBIN_SHOPS 순서를 따른다
+    const HOT_ROW_QUOTA = { coupang: 10, naver: 10, kakao: 5, toss: 5 };
+    const HOT_NAVER_SHOPS = ["naver", "travel", "cheonhaemu"];
+    function hotCategory(shop) {
+      return HOT_NAVER_SHOPS.includes(shop) ? "naver" : shop;
+    }
+    function hotRowItems() {
+      const pinned = products.filter(item => item.pinned);
+      pinned.sort((a, b) => {
+        const ai = PINNED_ORDER.indexOf(a.id);
+        const bi = PINNED_ORDER.indexOf(b.id);
+        return (ai === -1 ? PINNED_ORDER.length : ai) - (bi === -1 ? PINNED_ORDER.length : bi);
+      });
+      const boosted = TOP_AFTER_PINNED
+        .map(id => products.find(item => item.id === id && !item.pinned))
+        .filter(Boolean);
+      const head = pinned.concat(boosted);
+      const used = new Set(head.map(item => item.id));
+
+      // 고정·우선 배치는 해당 카테고리 할당량에 포함
+      const left = {};
+      for (const key of Object.keys(HOT_ROW_QUOTA)) left[key] = HOT_ROW_QUOTA[key];
+      for (const item of head) {
+        const key = hotCategory(item.shop);
+        if (left[key] !== undefined) left[key] = Math.max(0, left[key] - 1);
+      }
+
+      // 카테고리 순서: ROUND_ROBIN_SHOPS 순서를 따르되 네이버 계열 3개는 하나로 묶는다
+      const order = [];
+      for (const shop of ROUND_ROBIN_SHOPS) {
+        const key = hotCategory(shop);
+        if (left[key] !== undefined && !order.includes(key)) order.push(key);
+      }
+      // 네이버 계열 안에서는 일반·여행·천해무 최근 순 목록을 한 개씩 번갈아 한 줄로 만든다
+      const naverShopOrder = ROUND_ROBIN_SHOPS.filter(s => HOT_NAVER_SHOPS.includes(s));
+      function interleaveRecent(shops) {
+        const subQueues = shops.map(shop => recentFirst(products.filter(p => p.shop === shop && !used.has(p.id))));
+        const out = [];
+        const total = subQueues.reduce((n, q) => n + q.length, 0);
+        for (let round = 0; out.length < total; round++) {
+          let took = false;
+          for (const q of subQueues) {
+            if (round < q.length) { out.push(q[round]); took = true; }
+          }
+          if (!took) break;
+        }
+        return out;
+      }
+      const queues = {};
+      for (const key of order) {
+        queues[key] = key === "naver"
+          ? interleaveRecent(naverShopOrder)
+          : recentFirst(products.filter(p => p.shop === key && !used.has(p.id)));
+      }
+
+      // 카테고리끼리 한 바퀴씩 돌아가며 한 개씩 (할당량이 남은 카테고리만)
+      const tail = [];
+      const pos = {};
+      for (const key of order) pos[key] = 0;
+      let remaining = order.reduce((n, key) => n + Math.min(left[key], queues[key].length), 0);
+      while (remaining > 0) {
+        let took = false;
+        for (const key of order) {
+          if (left[key] <= 0 || pos[key] >= queues[key].length) continue;
+          tail.push(queues[key][pos[key]++]);
+          left[key]--;
+          remaining--;
+          took = true;
+        }
+        if (!took) break;
+      }
+      return head.concat(tail);
+    }
+
     const HOME_ROWS = [
-      { key: "hot", title: "🔥 지금 뜨는 핫딜", cat: "all", get: () => homeRowItems(products, ROUND_ROBIN_SHOPS) },
+      { key: "hot", title: "🔥 지금 뜨는 핫딜", cat: "all", get: () => hotRowItems() },
       { key: "coupang", title: "쿠팡 추천", cat: "coupang", get: () => homeRowItems(products.filter(p => p.shop === "coupang"), ["coupang"]) },
       { key: "naver", title: "네이버 쇼핑", cat: "naver", get: () => homeRowItems(products.filter(p => p.shop === "naver" || p.shop === "travel" || p.shop === "cheonhaemu"), ["naver", "travel", "cheonhaemu"]) },
       { key: "kakao", title: "카카오톡 선물하기", cat: "kakao", get: () => homeRowItems(products.filter(p => p.shop === "kakao"), ["kakao"]) },
@@ -7517,7 +7595,7 @@
     })();
   </script>
 
-  <!-- ===== 협업·제휴 제안 버튼 (이메일 주소는 조각내어 조합 — HTML 소스에 평문으로 남기지 않는다) ===== -->
+  <!-- ===== 협업·제휴 제안 버튼 (문의 이메일은 data/config.json 의 contactEmail — 화면에는 geniehd68@naver.com 그대로 표시) ===== -->
   <script>
     (function () {
       var mailBtn = document.getElementById('collabMailBtn');
@@ -7536,7 +7614,7 @@
       });
       if (!mailBtn && !copyBtn) return;
 
-      // 문의 이메일은 data/config.json 의 contactEmail — 조각내어 조합해 HTML 소스에 평문으로 남기지 않는다
+      // 문의 이메일은 data/config.json 의 contactEmail — 화면에는 geniehd68@naver.com 형태로 그대로 표시한다
       var EMAIL_PARTS = ['geniehd68', 'naver.com'];
       var EMAIL = EMAIL_PARTS.join('@');
       function setContactEmail(v) {
@@ -7546,7 +7624,7 @@
         EMAIL = EMAIL_PARTS.join('@');
         ['footerContactEmail', 'footerContactEmail2'].forEach(function (id) {
           var el = document.getElementById(id);
-          if (el) el.textContent = EMAIL_PARTS[0] + ' [at] ' + EMAIL_PARTS[1];
+          if (el) el.textContent = EMAIL_PARTS.join('@');
         });
       }
       setContactEmail(window.__SITE_CONFIG && window.__SITE_CONFIG.contactEmail);
@@ -7584,7 +7662,7 @@
         copyBtn.addEventListener('click', function () {
           track('copy_email');
           var done = function () { showToast('이메일 주소가 복사됐어요!'); };
-          var failMsg = '주소 복사가 안 되면 이메일: geniehd68 [at] naver.com';
+          var failMsg = '주소 복사가 안 되면 이메일: ' + EMAIL;
           var fallback = function () {
             try {
               var ta = document.createElement('textarea');

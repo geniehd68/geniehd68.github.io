@@ -4039,6 +4039,24 @@
     .hero-kakao { background: linear-gradient(135deg, #FEE500 0%, #FFD500 100%); color: #191600; }
     .hero-kakao::before, .hero-kakao::after { background: rgba(0, 0, 0, 0.06); }
     .hero-toss { background: linear-gradient(135deg, #0064FF 0%, #0041B8 100%); }
+    /* 토스쇼핑 슬라이드 강조 배지: 0원 뽑기 · 최저가 보상 */
+    .hero-toss-badge {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #FFEC6E 0%, #FFD83D 100%);
+      color: #0B2A6B;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      line-height: 1.25;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(3, 24, 82, 0.28), 0 0 0 2px rgba(255, 255, 255, 0.55);
+    }
+    .hero-toss .hero-sub { font-weight: 800; }
     .hero-deco {
       position: absolute;
       right: 16px;
@@ -4105,6 +4123,27 @@
       justify-content: space-between;
       gap: 8px;
       padding: 0 16px 8px;
+    }
+    .cp-row-heading {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      min-width: 0;
+    }
+    .cp-row-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid #F2C200;
+      background: linear-gradient(180deg, #FFEC6E 0%, #FFD83D 100%);
+      color: #0B2A6B;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      line-height: 1.3;
+      white-space: nowrap;
     }
     .cp-row-title {
       font-size: 20px;
@@ -4424,6 +4463,40 @@
       font-size: 14px;
       font-weight: 800;
       color: var(--cp-sub);
+      white-space: nowrap;
+    }
+    /* 토스쇼핑 카테고리 상단: 0원 뽑기 · 최저가 보상 안내 바 (콤팩트 한 줄) */
+    .toss-benefit {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 14px 10px;
+      box-sizing: border-box;
+    }
+    .toss-benefit-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid #F2C200;
+      background: linear-gradient(135deg, #FFEC6E 0%, #FFD83D 100%);
+      color: #0B2A6B;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.3;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(242, 194, 0, 0.22);
+    }
+    .toss-benefit-inner b {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #0B2A6B;
+      color: #FFE14D;
+      font-weight: 900;
       white-space: nowrap;
     }
     .cat-subtabs {
@@ -5009,6 +5082,7 @@
       .hero-count, .hero-go { font-size: 14.5px; }
       .hero-deco { width: 108px; height: 108px; font-size: 52px; right: 26px; top: 20px; border-radius: 28px; }
       .hero-deco svg { width: 56px; height: 56px; }
+      .hero-toss-badge { padding: 7px 15px; font-size: 15px; margin-bottom: 9px; }
       .cp-row-title { font-size: 22px; }
       .hscroll { gap: 14px; padding: 2px 16px 12px; }
       .hscroll > .pcard { flex: 0 0 232px; }
@@ -5020,6 +5094,7 @@
       .cp-wordmark { font-size: 28px; }
       .hero-title { font-size: 30px; }
       .hero-sub { font-size: 13.5px; }
+      .hero-toss-badge { padding: 4px 9px; font-size: 12px; margin-bottom: 6px; }
       .att-cta-txt b { font-size: 15px; }
       .cp-row-title { font-size: 18.5px; }
       .pcard .product-title { font-size: 14.5px; }
@@ -5100,11 +5175,12 @@
               <span class="hero-sub">마음을 전하는 선물 특가 모음</span>
               <span class="hero-foot"><span class="hero-count" data-count-for="kakao" data-count-suffix="개 상품">48개 상품</span><span class="hero-go">바로 보기 →</span></span>
             </a>
-            <a class="hero-card hero-toss" href="#cat-toss" data-cat="toss" aria-label="토스쇼핑 카테고리 열기">
+            <a class="hero-card hero-toss" href="#cat-toss" data-cat="toss" aria-label="토스쇼핑 카테고리 열기 — 0원 뽑기 · 최저가 보상">
               <span class="hero-deco" aria-hidden="true">₩</span>
+              <span class="hero-toss-badge">🎁 0원 뽑기 · 최저가 보상</span>
               <span class="hero-kicker">토스쇼핑 쉐어링크</span>
               <span class="hero-title">토스쇼핑</span>
-              <span class="hero-sub">최저가 보상 · 오늘의 토스 특가</span>
+              <span class="hero-sub">매일 0원 뽑기 5회 · 최저가 10배 보상 · 선착순 특가</span>
               <span class="hero-foot"><span class="hero-count" data-count-for="toss" data-count-suffix="개 상품">27개 상품</span><span class="hero-go">바로 보기 →</span></span>
             </a>
           </div>
@@ -5167,6 +5243,9 @@
         <button type="button" class="page-back" id="catBackBtn" aria-label="홈으로 돌아가기">‹ 홈으로</button>
         <h1 class="page-title" id="catTitle">전체 핫딜</h1>
         <span class="page-count" id="catCount">0개</span>
+      </div>
+      <div class="toss-benefit" id="tossBenefit" role="note" aria-label="토스쇼핑 0원 뽑기 · 최저가 보상 혜택 안내" hidden>
+        <div class="toss-benefit-inner"><span aria-hidden="true">🎁</span><span>토스쇼핑 <b>0원 뽑기 · 최저가 보상</b> 혜택까지!</span></div>
       </div>
       <div class="cat-subtabs" id="catSubtabs" role="tablist" aria-label="네이버 하위 카테고리" hidden>
         <button type="button" class="cat-subtab active" role="tab" data-sub="all" aria-selected="true">네이버 전체</button>
@@ -5795,7 +5874,7 @@
       { key: "coupang", title: "쿠팡 추천", cat: "coupang", get: () => categoryItems("coupang", "all", "all").slice(0, 15) },
       { key: "naver", title: "네이버 쇼핑", cat: "naver", get: () => categoryItems("naver", "all", "all").slice(0, 15) },
       { key: "kakao", title: "카카오톡 선물하기", cat: "kakao", get: () => categoryItems("kakao", "all", "all").slice(0, 15) },
-      { key: "toss", title: "토스쇼핑", cat: "toss", get: () => categoryItems("toss", "all", "all").slice(0, 15) }
+      { key: "toss", title: "토스쇼핑", cat: "toss", chip: "🎁 0원 뽑기 · 최저가 보상", get: () => categoryItems("toss", "all", "all").slice(0, 15) }
     ];
 
     function renderHomeRows() {
@@ -5805,7 +5884,10 @@
         if (!list.length) return "";
         return `<section class="cp-row" aria-labelledby="rowTitle-${row.key}">
           <div class="cp-row-head">
-            <h2 class="cp-row-title" id="rowTitle-${row.key}">${row.title}</h2>
+            <div class="cp-row-heading">
+              <h2 class="cp-row-title" id="rowTitle-${row.key}">${row.title}</h2>
+              ${row.chip ? `<span class="cp-row-chip">${row.chip}</span>` : ""}
+            </div>
             <button type="button" class="row-more" data-open-cat="${row.cat}" aria-label="${row.title} 전체 보기">전체 보기 <span aria-hidden="true">›</span></button>
           </div>
           <div class="hscroll" role="list" aria-label="${row.title} 가로 스크롤 상품">${list.map(it => cardHTML(it, "h")).join("")}</div>
@@ -5824,6 +5906,9 @@
 
       $("catTitle").textContent = categoryTitle(cat.key, sub.key, reg);
       $("catCount").textContent = list.length + "개";
+
+      const tossBenefit = $("tossBenefit");
+      if (tossBenefit) tossBenefit.hidden = cat.key !== "toss";
 
       const subWrap = $("catSubtabs");
       const showNaverSubs = cat.key === "naver";

@@ -5226,7 +5226,7 @@
               <span class="hero-kicker">네이버 쇼핑 커넥트</span>
               <span class="hero-title">네이버</span>
               <span class="hero-sub">일반 · 여행 · 천해무까지 한곳에</span>
-              <span class="hero-foot"><span class="hero-count" data-count-for="naver" data-count-suffix="개 상품">200개 상품</span><span class="hero-go">바로 보기 →</span></span>
+              <span class="hero-foot"><span class="hero-count" data-count-for="naver" data-count-suffix="개 상품">209개 상품</span><span class="hero-go">바로 보기 →</span></span>
             </a>
             <a class="hero-card hero-kakao" href="#cat-kakao" data-cat="kakao" aria-label="카카오톡 선물하기 카테고리 열기">
               <span class="hero-deco" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="8" width="17" height="4" rx="1"></rect><path d="M5 12v7.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V12M12 8v12.5M12 8c-1.2-2.8-3-4.2-4.6-4-1.5.2-2 1.9-1.1 3.2C7 8 9 8 12 8zm0 0c1.2-2.8 3-4.2 4.6-4 1.5.2 2 1.9 1.1 3.2C17 8 15 8 12 8z"></path></svg></span>
@@ -5494,7 +5494,7 @@
       <button type="button" class="sheet-close" data-sheet-close aria-label="닫기">✕</button>
       <h2 class="sheet-title" id="catSheetTitle">카테고리</h2>
       <div class="sheet-list">
-        <button type="button" class="sheet-item" data-open-cat="all"><span class="si-ico" style="background:#111827">ALL</span><span>전체 핫딜</span><span class="si-count" data-count-for="all" data-count-suffix="개">504개</span></button>
+        <button type="button" class="sheet-item" data-open-cat="all"><span class="si-ico" style="background:#111827">ALL</span><span>전체 핫딜</span><span class="si-count" data-count-for="all" data-count-suffix="개">513개</span></button>
         <button type="button" class="sheet-item" data-open-cat="coupang"><span class="si-ico" style="background:#E52528">🛒</span><span>쿠팡</span><span class="si-count" data-count-for="coupang" data-count-suffix="개">229개</span></button>
         <div class="sheet-sub" id="coupangSheetSubs" aria-label="쿠팡 하위 카테고리">
           <button type="button" class="sheet-subbtn" data-open-cat="coupang" data-open-sub="food">식품·건강 <span data-count-for="coupang-food" data-count-suffix="">91</span></button>
@@ -5504,9 +5504,9 @@
           <button type="button" class="sheet-subbtn" data-open-cat="coupang" data-open-sub="fashion">패션·잡화 <span data-count-for="coupang-fashion" data-count-suffix="">15</span></button>
           <button type="button" class="sheet-subbtn" data-open-cat="coupang" data-open-sub="etc">기획전·기타 <span data-count-for="coupang-etc" data-count-suffix="">7</span></button>
         </div>
-        <button type="button" class="sheet-item" data-open-cat="naver"><span class="si-ico" style="background:#03C75A">N</span><span>네이버 쇼핑</span><span class="si-count" data-count-for="naver" data-count-suffix="개">200개</span></button>
+        <button type="button" class="sheet-item" data-open-cat="naver"><span class="si-ico" style="background:#03C75A">N</span><span>네이버 쇼핑</span><span class="si-count" data-count-for="naver" data-count-suffix="개">209개</span></button>
         <div class="sheet-sub" aria-label="네이버 하위 카테고리">
-          <button type="button" class="sheet-subbtn" data-open-cat="naver" data-open-sub="general">일반 <span data-count-for="naver-general" data-count-suffix="">98</span></button>
+          <button type="button" class="sheet-subbtn" data-open-cat="naver" data-open-sub="general">일반 <span data-count-for="naver-general" data-count-suffix="">107</span></button>
           <button type="button" class="sheet-subbtn" data-open-cat="naver" data-open-sub="travel">✈️ 여행 <span data-count-for="travel" data-count-suffix="">56</span></button>
           <button type="button" class="sheet-subbtn" data-open-cat="naver" data-open-sub="cheonhaemu">천해무 <span data-count-for="cheonhaemu" data-count-suffix="">46</span></button>
         </div>
@@ -5930,13 +5930,13 @@
     }
 
     // ── 홈: 플랫폼별 가로 스크롤 상품 줄 — 상단 고정 + 카테고리별 '최근에 올린 상품' ──
-    //  · 상품 100개 이상 카테고리는 상단 고정 포함 최대 10개, 100개 미만 카테고리는 최대 5개
+    //  · 상품 100개 이상 카테고리는 상단 고정 포함 최대 20개, 100개 미만 카테고리는 최대 10개 (2026-12-28 확장)
     //  · 고정 6종(PINNED_ORDER) → 쿠팡 355(TOP_AFTER_PINNED) 순서는 그대로 맨 앞에 두고, 남는 자리를 최근 상품으로 채운다
     //  · '최근에 올린' 기준: 같은 쇼핑몰 안에서 상품 번호가 클수록 최근에 올린 상품 (쿠팡 366 → 365 → …, 여행 056 → 055 → …)
     //  · 여러 쇼핑몰을 묶은 줄(네이버 쇼핑)은 쇼핑몰별 최근 순 목록을 한 개씩 번갈아 채운다
-    //  · 🔥 지금 뜨는 핫딜 줄만 아래 hotRowItems()로 카테고리별 할당량(쿠팡 10·네이버 10·카톡 5·토스 5)을 라운드 로빈으로 채운다
-    const HOME_ROW_MAX_LARGE = 10;
-    const HOME_ROW_MAX_SMALL = 5;
+    //  · 🔥 지금 뜨는 핫딜 줄만 아래 hotRowItems()로 카테고리별 할당량(쿠팡 17·네이버 17·카톡 8·토스 8)을 라운드 로빈으로 채운다
+    const HOME_ROW_MAX_LARGE = 20;
+    const HOME_ROW_MAX_SMALL = 10;
     const HOME_ROW_LARGE_MIN = 100;
 
     function productNum(item) {
@@ -5982,10 +5982,10 @@
     }
 
     // ── 🔥 지금 뜨는 핫딜 줄: 맨 앞 고정 6종 + 쿠팡 355(TOP_AFTER_PINNED) 뒤에 카테고리별 최신 상품을 할당량만큼 채워
-    //    카테고리끼리 한 개씩 번갈아(라운드 로빈) 골고루 섞는다 → 총 30개 내외
-    //  · 할당량(고정·우선 배치 포함 최대): 쿠팡 10 · 네이버(일반/여행/천해무 합산) 10 · 카톡 5 · 토스 5
+    //    카테고리끼리 한 개씩 번갈아(라운드 로빈) 골고루 섞는다 → 총 50개 (2026-12-28 확장)
+    //  · 할당량(고정·우선 배치 포함 최대): 쿠팡 17 · 네이버(일반/여행/천해무 합산) 17 · 카톡 8 · 토스 8
     //  · 네이버 계열은 일반/여행/천해무 최근 순 목록을 한 개씩 번갈아 채우고, 카테고리 순서는 ROUND_ROBIN_SHOPS 순서를 따른다
-    const HOT_ROW_QUOTA = { coupang: 10, naver: 10, kakao: 5, toss: 5 };
+    const HOT_ROW_QUOTA = { coupang: 17, naver: 17, kakao: 8, toss: 8 };
     const HOT_NAVER_SHOPS = ["naver", "travel", "cheonhaemu"];
     function hotCategory(shop) {
       return HOT_NAVER_SHOPS.includes(shop) ? "naver" : shop;

@@ -3884,6 +3884,31 @@
       opacity: 0;
       cursor: default;
     }
+    /* 💬 카톡 채팅방 버튼: 상단 헤더 워드마크 줄 오른쪽 끝 (노란색 둥근 버튼) */
+    .cp-top .cp-kakao-btn {
+      margin-left: auto;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: #FEE500;
+      color: #191919;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
+      -webkit-tap-highlight-color: transparent;
+      transition: filter 0.15s, transform 0.15s;
+    }
+    .cp-top .cp-kakao-btn:hover { filter: brightness(0.95); }
+    .cp-top .cp-kakao-btn:active { transform: scale(0.97); }
 
     .cp-search {
       display: flex;
@@ -4185,6 +4210,39 @@
       flex: 0 0 calc((100% - 20px) / 2.3);
       min-width: 0;
       scroll-snap-align: start;
+    }
+    /* PC(768px↑) 홈 가로 스크롤 줄: ‹ › 화살표 버튼 + 드래그 스크롤 (모바일에서는 숨김) */
+    .cp-row-scroll { position: relative; }
+    .cp-row-arrow { display: none; }
+    @media (min-width: 768px) {
+      .hscroll { scroll-snap-type: none; }
+      .cp-row-scroll.is-scrollable .cp-row-arrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 3;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid #e2e6ec;
+        background: rgba(255, 255, 255, 0.96);
+        color: #374151;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(16, 24, 40, 0.16);
+        transition: opacity 0.15s, background 0.15s, box-shadow 0.15s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .cp-row-arrow svg { width: 20px; height: 20px; display: block; }
+      .cp-row-arrow:hover:not(:disabled) { background: #ffffff; box-shadow: 0 4px 12px rgba(16, 24, 40, 0.22); }
+      .cp-row-arrow:active:not(:disabled) { transform: translateY(-50%) scale(0.94); }
+      .cp-row-arrow:disabled { opacity: 0.3; cursor: default; box-shadow: none; }
+      .cp-row-arrow-prev { left: 4px; }
+      .cp-row-arrow-next { right: 4px; }
+      .hscroll.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
     }
 
     /* ── 상품 카드 (공통) ── */
@@ -5092,6 +5150,7 @@
     }
     @media (max-width: 360px) {
       .cp-wordmark { font-size: 28px; }
+      .cp-top .cp-kakao-btn { height: 31px; padding: 0 10px; font-size: 12px; }
       .hero-title { font-size: 30px; }
       .hero-sub { font-size: 13.5px; }
       .hero-toss-badge { padding: 4px 9px; font-size: 12px; margin-bottom: 6px; }
@@ -5116,6 +5175,7 @@
         </a>
         <!-- 희철 님만 아는 투명 버튼: 워드마크 바로 오른쪽, 누르면 GA4 대시보드가 새 탭으로 열린다 -->
         <button type="button" class="ga-hotspot" id="gaHotspot" aria-hidden="true" tabindex="-1"></button>
+        <a href="https://open.kakao.com/o/ghP8bkXi" target="_blank" rel="noopener noreferrer" class="cp-kakao-btn" id="headerKakaoBtn" aria-label="카카오톡 채팅방 열기">💬 카톡 채팅방</a>
       </div>
       <div class="cp-search" role="search">
         <svg class="cp-search-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M20.2 20.2 16.1 16.1"></path></svg>
@@ -5376,6 +5436,7 @@
         <a href="https://www.instagram.com/kimhc6807/" target="_blank" class="footer-channel-link" rel="noopener">📸 인스타그램</a>
         <a href="https://www.threads.com/@kimhc6807" target="_blank" class="footer-channel-link" rel="noopener">🧵 스레드</a>
         <a href="https://www.youtube.com/@지니의핫딜" target="_blank" class="footer-channel-link" rel="noopener">🎬 유튜브 쇼츠</a>
+        <a href="https://www.youtube.com/@jiniekdrama" target="_blank" class="footer-channel-link" id="footerKdramaBtn" rel="noopener noreferrer">📺 유튜브 K-드라마</a>
       </div>
       <div class="footer-mini">
         <a href="https://influencers.coupang.com/s/jenie_store" target="_blank" rel="noopener noreferrer sponsored" class="footer-mini-link" id="footerStoreBtn" aria-label="쿠팡 인플루언서 스토어 열기">🛒 쿠팡 인플루언서 스토어</a>
@@ -6018,10 +6079,199 @@
             </div>
             <button type="button" class="row-more" data-open-cat="${row.cat}" aria-label="${row.title} 전체 보기">전체 보기 <span aria-hidden="true">›</span></button>
           </div>
-          <div class="hscroll" role="list" aria-label="${row.title} 가로 스크롤 상품">${list.map(it => cardHTML(it, "h")).join("")}</div>
+          <div class="cp-row-scroll">
+            <button type="button" class="cp-row-arrow cp-row-arrow-prev" aria-label="${row.title} 이전 상품"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+            <div class="hscroll" role="list" aria-label="${row.title} 가로 스크롤 상품">${list.map(it => cardHTML(it, "h")).join("")}</div>
+            <button type="button" class="cp-row-arrow cp-row-arrow-next" aria-label="${row.title} 다음 상품"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+          </div>
         </section>`;
       }).join("");
     }
+
+    // ── PC(768px↑ · 마우스 환경) 홈 가로 스크롤 줄: 부드러운 자동 스크롤 + ‹ › 화살표 + 드래그 (2026-12-28) ──
+    const homeRowScrollers = [];
+    let homeRowRafId = 0;
+    const HR_MQ_DESKTOP = window.matchMedia("(min-width: 768px)");
+    const HR_MQ_HOVER = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const HR_MQ_REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const HR_AUTO_SPEED = 46;      // px/초 (한 카드를 5~6초에 걸쳐 천천히)
+    const HR_RESUME_DELAY = 1500;  // hover 이탈·터치·포커스·직접 스크롤 뒤 재개까지(ms)
+    const HR_END_HOLD = 1300;      // 오른쪽 끝에 닿았을 때 잠시 멈추는 시간(ms)
+    const HR_RETURN_MS = 900;      // 맨 앞으로 부드럽게 돌아가는 동안 자동 스크롤 정지(ms)
+
+    function hrCanAuto() {
+      return HR_MQ_DESKTOP.matches && HR_MQ_HOVER.matches && !HR_MQ_REDUCE.matches;
+    }
+    function hrMax(sc) { return Math.max(0, sc.scrollWidth - sc.clientWidth); }
+    function hrStep(sc) {
+      const card = sc.querySelector(".pcard");
+      if (!card) return 240;
+      const cs = getComputedStyle(sc);
+      const gap = parseFloat(cs.columnGap || cs.gap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    }
+    function hrUpdateArrows(st) {
+      const sc = st.sc;
+      const max = hrMax(sc);
+      const scrollable = HR_MQ_DESKTOP.matches && max > 4;
+      st.wrap.classList.toggle("is-scrollable", scrollable);
+      st.prevBtn.disabled = sc.scrollLeft <= 2;
+      st.nextBtn.disabled = sc.scrollLeft >= max - 2;
+    }
+    function hrHold(st, ms) {
+      st.holdUntil = Math.max(st.holdUntil, performance.now() + ms);
+      st.endHold = false;
+      st.returning = false;
+      st.lastTs = 0;
+    }
+    function hrTick(now) {
+      homeRowRafId = 0;
+      if (document.hidden || !hrCanAuto()) return;
+      for (let i = 0; i < homeRowScrollers.length; i++) {
+        const st = homeRowScrollers[i];
+        const sc = st.sc;
+        if (!sc.offsetParent) continue;          // 홈이 아닌 화면
+        const max = hrMax(sc);
+        if (max <= 4) continue;                  // 넘칠 내용이 없는 줄은 건너뜀
+        if (st.returning) {
+          if (sc.scrollLeft <= 1 || now >= st.returningUntil) { st.returning = false; st.lastTs = 0; }
+          continue;
+        }
+        if (st.hover || st.focus || st.dragging || now < st.holdUntil) { st.lastTs = 0; continue; }
+        if (st.endHold) {
+          if (now < st.endHoldUntil) continue;
+          st.endHold = false;
+          st.returning = true;
+          st.returningUntil = now + HR_RETURN_MS;
+          st.progUntil = now + HR_RETURN_MS;
+          st.lastAuto = now;
+          st.lastTs = 0;
+          try { sc.scrollTo({ left: 0, behavior: "smooth" }); } catch (e) { sc.scrollLeft = 0; }
+          continue;
+        }
+        if (sc.scrollLeft >= max - 0.5) {
+          st.endHold = true;
+          st.endHoldUntil = now + HR_END_HOLD;
+          continue;
+        }
+        if (!st.lastTs) { st.lastTs = now; continue; }
+        const dt = Math.min(60, now - st.lastTs);
+        st.lastTs = now;
+        st.lastAuto = now;
+        st.progUntil = now + 100;
+        sc.scrollLeft = Math.min(max, sc.scrollLeft + HR_AUTO_SPEED * dt / 1000);
+      }
+      homeRowRafId = requestAnimationFrame(hrTick);
+    }
+    function hrKick() {
+      if (!homeRowRafId && hrCanAuto()) homeRowRafId = requestAnimationFrame(hrTick);
+    }
+    function hrSetupRow(wrap) {
+      const sc = wrap.querySelector(".hscroll");
+      const prevBtn = wrap.querySelector(".cp-row-arrow-prev");
+      const nextBtn = wrap.querySelector(".cp-row-arrow-next");
+      if (!sc || !prevBtn || !nextBtn) return;
+      const st = { wrap, sc, prevBtn, nextBtn, hover: false, focus: false, dragging: false,
+                   holdUntil: 0, endHold: false, endHoldUntil: 0, returning: false, returningUntil: 0,
+                   progUntil: 0, lastAuto: -1e9, lastTs: 0, suppressClick: false, drag: null };
+      homeRowScrollers.push(st);
+
+      wrap.addEventListener("mouseenter", () => { st.hover = true; st.lastTs = 0; });
+      wrap.addEventListener("mouseleave", () => { st.hover = false; hrHold(st, HR_RESUME_DELAY); });
+      // 키보드 포커스(:focus-visible)일 때만 정지 — 마우스로 화살표·카드를 눌러 포커스가 남아도 계속 흐르게
+      wrap.addEventListener("focusin", (e) => {
+        let kb = false;
+        try { kb = !!(e.target && e.target.matches && e.target.matches(":focus-visible")); } catch (err) { kb = true; }
+        if (kb) { st.focus = true; st.lastTs = 0; }
+      });
+      wrap.addEventListener("focusout", (e) => { if (st.focus && !wrap.contains(e.relatedTarget)) { st.focus = false; hrHold(st, HR_RESUME_DELAY); } });
+      wrap.addEventListener("wheel", () => { hrHold(st, HR_RESUME_DELAY); }, { passive: true });
+
+      sc.addEventListener("scroll", () => {
+        const now = performance.now();
+        if (now - st.lastAuto > 120 && now > st.progUntil) hrHold(st, HR_RESUME_DELAY);
+        hrUpdateArrows(st);
+      }, { passive: true });
+
+      const go = (dir) => {
+        const max = hrMax(sc);
+        const cardStep = hrStep(sc);
+        const perScreen = Math.max(1, Math.floor(sc.clientWidth / cardStep));
+        const n = Math.min(3, Math.max(2, perScreen - 1));
+        let target = sc.scrollLeft + dir * cardStep * n;
+        if (dir > 0 && target > max - 4) target = max;
+        if (dir < 0 && target < 4) target = 0;
+        target = Math.max(0, Math.min(max, target));
+        const smooth = !HR_MQ_REDUCE.matches;
+        const now = performance.now();
+        st.lastAuto = now;
+        st.progUntil = now + (smooth ? 800 : 120);
+        hrHold(st, HR_RESUME_DELAY);
+        try { sc.scrollTo({ left: target, behavior: smooth ? "smooth" : "auto" }); } catch (e) { sc.scrollLeft = target; }
+      };
+      prevBtn.addEventListener("click", () => go(-1));
+      nextBtn.addEventListener("click", () => go(1));
+
+      // 데스크톱 마우스 드래그로도 자연스럽게 가로 스크롤 (카드 링크 클릭은 그대로 동작)
+      sc.addEventListener("dragstart", (e) => { if (HR_MQ_DESKTOP.matches && HR_MQ_HOVER.matches) e.preventDefault(); });
+      sc.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0 || !HR_MQ_DESKTOP.matches || !HR_MQ_HOVER.matches) return;
+        st.drag = { id: e.pointerId, x: e.clientX, left: sc.scrollLeft, moved: false };
+        st.dragging = true;
+        st.lastTs = 0;
+      });
+      sc.addEventListener("pointermove", (e) => {
+        const d = st.drag;
+        if (!d || e.pointerId !== d.id) return;
+        const dx = e.clientX - d.x;
+        if (!d.moved) {
+          if (Math.abs(dx) < 6) return;
+          d.moved = true;
+          sc.classList.add("is-dragging");
+          try { sc.setPointerCapture(d.id); } catch (err) {}
+        }
+        st.endHold = false;
+        st.returning = false;
+        st.progUntil = performance.now() + 120;
+        sc.scrollLeft = d.left - dx;
+        e.preventDefault();
+      });
+      const endDrag = (e) => {
+        const d = st.drag;
+        if (!d || (e && e.pointerId !== undefined && e.pointerId !== d.id)) return;
+        if (d.moved) {
+          st.suppressClick = true;
+          setTimeout(() => { st.suppressClick = false; }, 80);
+          sc.classList.remove("is-dragging");
+          try { sc.releasePointerCapture(d.id); } catch (err) {}
+        }
+        st.drag = null;
+        st.dragging = false;
+        hrHold(st, HR_RESUME_DELAY);
+      };
+      sc.addEventListener("pointerup", endDrag);
+      sc.addEventListener("pointercancel", endDrag);
+      sc.addEventListener("lostpointercapture", endDrag);
+      wrap.addEventListener("click", (e) => {
+        if (st.suppressClick) { e.preventDefault(); e.stopPropagation(); st.suppressClick = false; }
+      }, true);
+
+      hrUpdateArrows(st);
+    }
+    function initHomeRowScrollers() {
+      if (!homeRows) return;
+      homeRows.querySelectorAll(".cp-row-scroll").forEach((w) => {
+        if (w.__hrInit) return;
+        w.__hrInit = true;
+        hrSetupRow(w);
+      });
+      hrKick();
+    }
+    window.addEventListener("resize", () => { for (const st of homeRowScrollers) hrUpdateArrows(st); });
+    [HR_MQ_DESKTOP, HR_MQ_HOVER, HR_MQ_REDUCE].forEach((mq) => {
+      if (!mq.addEventListener) return;
+      mq.addEventListener("change", () => { for (const st of homeRowScrollers) hrUpdateArrows(st); hrKick(); });
+    });
 
     // ── 카테고리 뷰 (세로 스크롤 그리드) ──
     function renderCategory(catKey, subKey, region) {
@@ -6645,6 +6895,7 @@
       updateCountTexts();
       updateFavCounts();
       renderHomeRows();
+      initHomeRowScrollers();
       renderRecentStrip();
       applyInitRoute();
       window.__products = products;

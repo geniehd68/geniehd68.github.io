@@ -3910,6 +3910,48 @@
     .cp-top .cp-kakao-btn:hover { filter: brightness(0.95); }
     .cp-top .cp-kakao-btn:active { transform: scale(0.97); }
 
+    /* 최상단 빠른 버튼: 출석체크(파랑) · 🤝 협업(연노랑) — 워드마크 줄 아래 · 검색창 위 */
+    .cp-quick {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .cp-quick-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 13px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .cp-quick-btn:active { transform: translateY(1px); }
+    .cp-quick-att {
+      border: 0;
+      background: var(--cp-blue);
+      color: #ffffff;
+      box-shadow: 0 6px 14px -8px rgba(30, 107, 255, 0.9);
+    }
+    .cp-quick-att:hover { filter: brightness(0.96); }
+    .cp-quick-collab {
+      border: 1px solid #f5d488;
+      background: #fff8e6;
+      color: #8a4b00;
+      font-weight: 900;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.10);
+    }
+
     .cp-search {
       display: flex;
       align-items: center;
@@ -5131,6 +5173,7 @@
     @media (min-width: 760px) {
       .cp-header-inner { padding: 12px 20px 14px; }
       .cp-wordmark { font-size: 34px; }
+      .cp-quick { justify-content: flex-start; margin-top: 10px; }
       .cp-search { height: 54px; max-width: 720px; }
       .hero-viewport { border-radius: 26px; }
       .hero-card { min-height: 212px; padding: 24px 28px 48px; border-radius: 26px; }
@@ -5176,6 +5219,11 @@
         <!-- 희철 님만 아는 투명 버튼: 워드마크 바로 오른쪽, 누르면 GA4 대시보드가 새 탭으로 열린다 -->
         <button type="button" class="ga-hotspot" id="gaHotspot" aria-hidden="true" tabindex="-1"></button>
         <a href="https://open.kakao.com/o/ghP8bkXi" target="_blank" rel="noopener noreferrer" class="cp-kakao-btn" id="headerKakaoBtn" aria-label="카카오톡 채팅방 열기">💬 카톡 채팅방</a>
+      </div>
+      <!-- 최상단 빠른 버튼: 출석체크 · 🤝 협업 (하단 허브 버튼과 같은 동작, id 중복 없이 class 로 바인딩) -->
+      <div class="cp-quick" id="cpQuick" hidden>
+        <button type="button" class="cp-quick-btn cp-quick-att" aria-label="오늘의 출석체크 열기">출석체크</button>
+        <button type="button" class="cp-quick-btn cp-quick-collab" aria-label="브랜드·업체 협업 제안 페이지 열기">🤝 협업</button>
       </div>
       <div class="cp-search" role="search">
         <svg class="cp-search-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M20.2 20.2 16.1 16.1"></path></svg>
@@ -6626,6 +6674,18 @@
           attOpenBtn.click();
         });
       }
+      // 최상단 헤더의 출석체크 · 🤝 협업 버튼: 하단 허브 버튼과 똑같이 동작
+      Array.prototype.forEach.call(document.querySelectorAll(".cp-quick-att"), function (b) {
+        b.addEventListener("click", function () {
+          if (attOpenBtn) attOpenBtn.click();
+        });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll(".cp-quick-collab"), function (b) {
+        b.addEventListener("click", function () {
+          trackGa("collab_click", { from: "header" });
+          if (window.__cp && window.__cp.openCollab) window.__cp.openCollab();
+        });
+      });
     })();
 
     // ── 하단 아이콘 내비게이션 바 ──
@@ -7550,6 +7610,8 @@
         cta.hidden = false;
         var band = document.getElementById('attBand');
         if (band) band.hidden = false;
+        var quick = document.getElementById('cpQuick');
+        if (quick) quick.hidden = false;
         pill.hidden = false;
         var done = !!currentNick && storeGet(K_DATE) === attKstToday();
         pill.textContent = done ? TXT.pillDone : TXT.pill;
